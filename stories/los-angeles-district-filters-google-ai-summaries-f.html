@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>Los Angeles district filters Google AI summaries from student searches - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>Los Angeles district filters Google AI summaries from student searches</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> AI</p>
+
+
+
+
+
+
+
+<div class='summary'><p>Los Angeles Unified (LAUSD) used a third-party filter to remove Google’s AI Overviews summaries from student searches, enforcing its restrictions on student AI use while keeping Google Search available <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo" class="footnote-ref">[2]</a><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc" class="footnote-ref">[3]</a>. The district, which serves about half a million students, described the suspension as temporary and said it was intended to keep students’ online experiences “age-appropriate and safe” <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc" class="footnote-ref">[3]</a><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOcVJzbWFTQ1A1X0h1Mi1VY1lUMlotdndSWXRxZExzRUFYSm8xanlvWUtrVUpCamUzbFhMSlNRRGhob0FzZ1N2c1huZVBpYVNTSHpZZ2FQT3kwYlYyTE51MXdiaFl0eVdhcHIxOTU5OWJwTnczUDN3Q2Q2bmRuOFI0cmFlUFpSRWlkbWU1X0N5MTU1LVMtUFo5V21kZ1FGSkEwaGU5YnpvNjU0cnRLYVZr0gG0AUFVX3lxTFA1MXpyRmVNOWgtb2tXRUJvRkdWaWJGcWxsdm1kZWZNaUh5c2FSMUZzOWpWVU5aaUxKNE1TUHBwdEJPX2pibFN3Uk05Y3ZLY0huZ2FUVUYzNDNuUjhHejlka0NSNTdyTUZMT1pvc0xiWS1yT0ZuQzlDQ0c1R2lDVWh6cVB1MGNhbGJkQTR6X2pfTnVJNEl2eUE0WVpnT0s4SndROGFlcUVtVDRjWFFFRkVkMW5Ccw" class="footnote-ref">[6]</a>.
+
+AI Overviews appear within ordinary search results, so students can receive generated responses without choosing to open a separate chatbot <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDlkekFnUEFhWjRWVkRzWi1XZ1VXSWdNcXlmcnhCSjZha1pfUWVXZExlNDlLUzc5Q3FESjZEa3FnSjhDbWJuS19tckVIa3c1dE9HX1JyNXBaaFBZRWdpa1VaenNwdHV0cXRXek9Qc0g2VUt5bU1oSGlLRWcyOHdQQmJBekRxN0hwc1BZ" class="footnote-ref">[13]</a><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc" class="footnote-ref">[3]</a>. LAUSD had already disabled Google’s separate AI Mode for students, while educators and staff retained access <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc" class="footnote-ref">[3]</a>.
+
+Education researchers cited in the coverage questioned whether generated answers support learning when they replace students’ initial effort. Google says its tools should encourage “productive struggle” and is developing Guided Learning to coach students through problems rather than immediately provide answers <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo" class="footnote-ref">[2]</a>. The district has not said how long its temporary filter will remain in place <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc" class="footnote-ref">[3]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNNnE4YTNPcXRIQ2ZUWTZodGZ4S2VKM0dEWWw0Y0hlanBOa1lEVEdNeUZ0cmpOSnk0WHU1YWNuMTBXMmhEM1I2MUlYUTNndXljajhTWl9MYVFqbTg5amx4T2ZzcXVUZi1LVDNfV1dLVDVkN2NURmlpbWRjYVRFUTRXWlFncHNCaGdmQTB1blpZNWJBcGNQM2JDcQ">View original article</a></p>
+
+
+
+
+
+
+<blockquote><p>There is no evidence that AI-enabled search is better, and in many instances, there is evidence that it can undermine the necessary friction needed to teach digital literacy and critical thinking</p>
+
+<cite>— Stephen J. Aguilar, associate professor at the USC Rossier School of Education (Los Angeles Times)</cite>
+
+</blockquote>
+
+
+
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Employee petition: More than 550 Google employees signed a petition urging the company to let schools disable AI features without losing access to Search <a href="https://time.news/lausd-blocks-google-ai-features-amid-googles-search-ai-policy" class="footnote-ref">[7]</a>.</li>
+
+<li>Federal criticism: Sen. Ed Markey of Massachusetts wrote to Alphabet CEO Sundar Pichai, arguing that Google’s policy forces schools to choose between using technology he described as potentially harmful and losing a primary research tool <a href="https://time.news/lausd-blocks-google-ai-features-amid-googles-search-ai-policy" class="footnote-ref">[7]</a>.</li>
+
+<li>District alternatives: Chicago Public Schools said it was considering search options including Bing and DuckDuckGo <a href="https://time.news/lausd-blocks-google-ai-features-amid-googles-search-ai-policy" class="footnote-ref">[7]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Perspectives</h2>
+
+
+<div class='perspective'><p>Kelly Gonez, LAUSD board member: Gonez called Google&#x27;s timing a “very cynical effort” to hold school districts hostage after major districts took a stand against student AI <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo" class="footnote-ref">[2]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo">Los Angeles Times</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Schools Beyond Screens LA: Parent-group leader Bridie Lee said the district’s action showed that a public school system could set its own AI policy rather than accept a technology company’s terms <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo" class="footnote-ref">[2]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo">Los Angeles Times</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Fanna Gamal, assistant professor at UCLA School of Law: Gamal said Google&#x27;s effort to build brand loyalty in education makes acclimating students to Google increasingly synonymous with acclimating them to AI <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo" class="footnote-ref">[2]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo">Los Angeles Times</a>
+
+
+</p>
+
+</div>
+
+
+
+
+
+
+<h2>Timeline</h2><ul>
+
+
+<li><strong>August 2026:</strong> Google said Gemini had been enabled for many K-12 Classroom users <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc" class="footnote-ref">[3]</a></li>
+
+
+
+<li><strong>September 2026:</strong> Los Angeles and New York announced one-year student AI moratoriums <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc" class="footnote-ref">[3]</a></li>
+
+
+
+<li><strong>3 November 2026:</strong> Google announced K-12 AI tools and Search would be off by default <a href="https://time.news/lausd-blocks-google-ai-features-amid-googles-search-ai-policy" class="footnote-ref">[7]</a></li>
+
+
+
+<li><strong>13 November 2026:</strong> Parent advocates addressed the district AI committee before summaries disappeared <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc" class="footnote-ref">[3]</a><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOcVJzbWFTQ1A1X0h1Mi1VY1lUMlotdndSWXRxZExzRUFYSm8xanlvWUtrVUpCamUzbFhMSlNRRGhob0FzZ1N2c1huZVBpYVNTSHpZZ2FQT3kwYlYyTE51MXdiaFl0eVdhcHIxOTU5OWJwTnczUDN3Q2Q2bmRuOFI0cmFlUFpSRWlkbWU1X0N5MTU1LVMtUFo5V21kZ1FGSkEwaGU5YnpvNjU0cnRLYVZr0gG0AUFVX3lxTFA1MXpyRmVNOWgtb2tXRUJvRkdWaWJGcWxsdm1kZWZNaUh5c2FSMUZzOWpWVU5aaUxKNE1TUHBwdEJPX2pibFN3Uk05Y3ZLY0huZ2FUVUYzNDNuUjhHejlka0NSNTdyTUZMT1pvc0xiWS1yT0ZuQzlDQ0c1R2lDVWh6cVB1MGNhbGJkQTR6X2pfTnVJNEl2eUE0WVpnT0s4SndROGFlcUVtVDRjWFFFRkVkMW5Ccw" class="footnote-ref">[6]</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPci10V0tEQ25fa0gtd3Q0OXpqZ2thWmNzbFg0ZW5ZUTlCdFJNYVp4OHRtSVlkNEZjeXNSLTVpMWFiY3B6aE5PcFVZNDhDZm5ZdGdqcmdjWG1ZMDNhOTRWeDNpNHdkaTZmWXUyZlFhdUNXaXlNdkJta1Q3M3EtNUYycWEwaEJ1dGpldk00WEJHd3FwMnRPMlpad2NxZHQ2Vk00WG9KNkx4alFPY2lx">https://news.google.com/rss/articles/CBMirAFBVV95cUxPci10V0tEQ25fa0gtd3Q0OXpqZ2thWmNzbFg0ZW5ZUTlCdFJNYVp4OHRtSVlkNEZjeXNSLTVpMWFiY3B6aE5PcFVZNDhDZm5ZdGdqcmdjWG1ZMDNhOTRWeDNpNHdkaTZmWXUyZlFhdUNXaXlNdkJta1Q3M3EtNUYycWEwaEJ1dGpldk00WEJHd3FwMnRPMlpad2NxZHQ2Vk00WG9KNkx4alFPY2lx</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPOVBGbUJUMDhCTWg1eFpsSHA0OURVeDk1QnRCTzdVamx4U3VtWEZPUmdvUklmdjBQV2c5YjhPODVtaU9jdEVKandCc0ZRdkpvdF8xTGRqZlp5bE9oV0NFaTJadHNZOXhKNXkzSGYzc2RibkxKN19uaHotUVpMUm1ielMzSkI0bWtWTXFiVkozVVg3a0Zw">https://news.google.com/rss/articles/CBMilAFBVV95cUxPOVBGbUJUMDhCTWg1eFpsSHA0OURVeDk1QnRCTzdVamx4U3VtWEZPUmdvUklmdjBQV2c5YjhPODVtaU9jdEVKandCc0ZRdkpvdF8xTGRqZlp5bE9oV0NFaTJadHNZOXhKNXkzSGYzc2RibkxKN19uaHotUVpMUm1ielMzSkI0bWtWTXFiVkozVVg3a0Zw</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc">https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDlkekFnUEFhWjRWVkRzWi1XZ1VXSWdNcXlmcnhCSjZha1pfUWVXZExlNDlLUzc5Q3FESjZEa3FnSjhDbWJuS19tckVIa3c1dE9HX1JyNXBaaFBZRWdpa1VaenNwdHV0cXRXek9Qc0g2VUt5bU1oSGlLRWcyOHdQQmJBekRxN0hwc1BZ">https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDlkekFnUEFhWjRWVkRzWi1XZ1VXSWdNcXlmcnhCSjZha1pfUWVXZExlNDlLUzc5Q3FESjZEa3FnSjhDbWJuS19tckVIa3c1dE9HX1JyNXBaaFBZRWdpa1VaenNwdHV0cXRXek9Qc0g2VUt5bU1oSGlLRWcyOHdQQmJBekRxN0hwc1BZ</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo">https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNeHg2T09iaURrWGVzdFFYWkVvNHpLZFRocVNPNHBxQURWVmpiLWZzR3NZRnlwamdWNzJCWVRrWHV0bWR5eFdUZDd1LVdrMC1xZjNXQlREaUVrUGFwZ0xXQm1DYkZBelNTUjVsdEJGRXVMQlpoVm1kb1IxWV9tN2l0SjBxMGtVTloyQk54MEc3R01jNHBZS0M3WURYVmJpREtKSmc">https://news.google.com/rss/articles/CBMiogFBVV95cUxNeHg2T09iaURrWGVzdFFYWkVvNHpLZFRocVNPNHBxQURWVmpiLWZzR3NZRnlwamdWNzJCWVRrWHV0bWR5eFdUZDd1LVdrMC1xZjNXQlREaUVrUGFwZ0xXQm1DYkZBelNTUjVsdEJGRXVMQlpoVm1kb1IxWV9tN2l0SjBxMGtVTloyQk54MEc3R01jNHBZS0M3WURYVmJpREtKSmc</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0xzNzVCQTNjOTJpYWlEUXJNZFVnNDdSbHVyRzJqakRCdGpvOElWeXpuY0xKZHZoTVc0NGpjUTFlUTR5TnNHUTl6TjJseWNDWVo5cmZqMUYxcWRMX21GZUEzTFlIOU56RDBPUnNPZEpPVE10RGZFT0tsdzBNV0lEaUVSWVgzRVRlU2dmUA">https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0xzNzVCQTNjOTJpYWlEUXJNZFVnNDdSbHVyRzJqakRCdGpvOElWeXpuY0xKZHZoTVc0NGpjUTFlUTR5TnNHUTl6TjJseWNDWVo5cmZqMUYxcWRMX21GZUEzTFlIOU56RDBPUnNPZEpPVE10RGZFT0tsdzBNV0lEaUVSWVgzRVRlU2dmUA</a></li>
+
+
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOcVJzbWFTQ1A1X0h1Mi1VY1lUMlotdndSWXRxZExzRUFYSm8xanlvWUtrVUpCamUzbFhMSlNRRGhob0FzZ1N2c1huZVBpYVNTSHpZZ2FQT3kwYlYyTE51MXdiaFl0eVdhcHIxOTU5OWJwTnczUDN3Q2Q2bmRuOFI0cmFlUFpSRWlkbWU1X0N5MTU1LVMtUFo5V21kZ1FGSkEwaGU5YnpvNjU0cnRLYVZr0gG0AUFVX3lxTFA1MXpyRmVNOWgtb2tXRUJvRkdWaWJGcWxsdm1kZWZNaUh5c2FSMUZzOWpWVU5aaUxKNE1TUHBwdEJPX2pibFN3Uk05Y3ZLY0huZ2FUVUYzNDNuUjhHejlka0NSNTdyTUZMT1pvc0xiWS1yT0ZuQzlDQ0c1R2lDVWh6cVB1MGNhbGJkQTR6X2pfTnVJNEl2eUE0WVpnT0s4SndROGFlcUVtVDRjWFFFRkVkMW5Ccw">https://news.google.com/rss/articles/CBMirwFBVV95cUxOcVJzbWFTQ1A1X0h1Mi1VY1lUMlotdndSWXRxZExzRUFYSm8xanlvWUtrVUpCamUzbFhMSlNRRGhob0FzZ1N2c1huZVBpYVNTSHpZZ2FQT3kwYlYyTE51MXdiaFl0eVdhcHIxOTU5OWJwTnczUDN3Q2Q2bmRuOFI0cmFlUFpSRWlkbWU1X0N5MTU1LVMtUFo5V21kZ1FGSkEwaGU5YnpvNjU0cnRLYVZr0gG0AUFVX3lxTFA1MXpyRmVNOWgtb2tXRUJvRkdWaWJGcWxsdm1kZWZNaUh5c2FSMUZzOWpWVU5aaUxKNE1TUHBwdEJPX2pibFN3Uk05Y3ZLY0huZ2FUVUYzNDNuUjhHejlka0NSNTdyTUZMT1pvc0xiWS1yT0ZuQzlDQ0c1R2lDVWh6cVB1MGNhbGJkQTR6X2pfTnVJNEl2eUE0WVpnT0s4SndROGFlcUVtVDRjWFFFRkVkMW5Ccw</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNQXhqQWIydWp0NGctRTEtcDAzanc2VEl1Z0dzUUd4Y1RoRVpwUGZyeGp0VUloT3JtWFRQeVI4MG10TUJmd0cwLUhNNktEM3JJdjNYMzE5bnpoQ3QybEVuYTN6U184WWJtTUc1QV9EQ3p1LThqVG9VN0J6d1V4Z0xfeWZKMXdjVzhvaWlBTVhSZEVGeVctdmpUSi1Kb01Id01R">https://news.google.com/rss/articles/CBMioAFBVV95cUxNQXhqQWIydWp0NGctRTEtcDAzanc2VEl1Z0dzUUd4Y1RoRVpwUGZyeGp0VUloT3JtWFRQeVI4MG10TUJmd0cwLUhNNktEM3JJdjNYMzE5bnpoQ3QybEVuYTN6U184WWJtTUc1QV9EQ3p1LThqVG9VN0J6d1V4Z0xfeWZKMXdjVzhvaWlBTVhSZEVGeVctdmpUSi1Kb01Id01R</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxOUUpqeEVuZWJ1TW1pN192X0Jpc0J2NUw1bkRCSzZtay12NTY0Y3hZcUZHblljR0R0VVZSWWN4NTNBOWM3Z0FvREdIRkQxbkdLcUFULUNfY0NmSk9CeTJSSExQT1ZtMjhBdUh3YWpuR2N3cE84QS01SHdiOGQyZ0tOQW1icm85cFJCNDVIR01R">https://news.google.com/rss/articles/CBMijgFBVV95cUxOUUpqeEVuZWJ1TW1pN192X0Jpc0J2NUw1bkRCSzZtay12NTY0Y3hZcUZHblljR0R0VVZSWWN4NTNBOWM3Z0FvREdIRkQxbkdLcUFULUNfY0NmSk9CeTJSSExQT1ZtMjhBdUh3YWpuR2N3cE84QS01SHdiOGQyZ0tOQW1icm85cFJCNDVIR01R</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMi9gFBVV95cUxOY1NIdlJSM1BMTGRqVDhlY0hlSmIxbHN1SmlhVFllcGlsMFZ1MU81T3lmR21TbDJjSDBLMkU2SVdBckRSNmE5N3RERUFVeFZoY2hsRXVNZEx5dTVhZFd4c09PcUJoOXFwc1NtOTRpNHFxeHk4NDFvMFlnbmkybUFPdEFDLU9mMnVKZ25YU0htMi0wVXljeFBJMWF4bXA0czZCZGVPUWsxYlg0WFNYemhRNzBEV1NpVEl2cjc4UERjdzRWV0xMbnllR0RTQkdHbTFpckFYelByeGFnMUZJYjJDZGRNbGF5LXBkVWt5RUZnd0UwUWU4T1E">https://news.google.com/rss/articles/CBMi9gFBVV95cUxOY1NIdlJSM1BMTGRqVDhlY0hlSmIxbHN1SmlhVFllcGlsMFZ1MU81T3lmR21TbDJjSDBLMkU2SVdBckRSNmE5N3RERUFVeFZoY2hsRXVNZEx5dTVhZFd4c09PcUJoOXFwc1NtOTRpNHFxeHk4NDFvMFlnbmkybUFPdEFDLU9mMnVKZ25YU0htMi0wVXljeFBJMWF4bXA0czZCZGVPUWsxYlg0WFNYemhRNzBEV1NpVEl2cjc4UERjdzRWV0xMbnllR0RTQkdHbTFpckFYelByeGFnMUZJYjJDZGRNbGF5LXBkVWt5RUZnd0UwUWU4T1E</a></li>
+
+
+
+<li><a href="https://www.fastcompany.com/91649464/it-was-talk-playground-googles-ai-features-blocked-la-school-officials">https://www.fastcompany.com/91649464/it-was-talk-playground-googles-ai-features-blocked-la-school-officials</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxOTVF4dVA4dHBsX3BIdzBqb3RKbzNLWWg4bWkzMUpfMGZSWFdjenh3bkdIYmktY05ldEdyZHh0dnAwSlM5SUZsR3lnTDVPWlp1a2xLc0tPYmJpRmswSnFSMDdkd1B3VzVSeHFockVtT0dpano3N1pRTFFZTzRZTTNmZXhBRQ">https://news.google.com/rss/articles/CBMigwFBVV95cUxOTVF4dVA4dHBsX3BIdzBqb3RKbzNLWWg4bWkzMUpfMGZSWFdjenh3bkdIYmktY05ldEdyZHh0dnAwSlM5SUZsR3lnTDVPWlp1a2xLc0tPYmJpRmswSnFSMDdkd1B3VzVSeHFockVtT0dpano3N1pRTFFZTzRZTTNmZXhBRQ</a></li>
+
+
+
+<li><a href="https://time.news/lausd-blocks-google-ai-features-amid-googles-search-ai-policy">https://time.news/lausd-blocks-google-ai-features-amid-googles-search-ai-policy</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPdHZCeTV5enNvTlZCb2x1c0dWLUt0OWVSdkZtQTl2UjJMUFN5dVZod2c4VFQ1Q1RtMVNCTW84X2VtUzhkQlhiSWMtNmtGUks5SHEyT1dOR2IwdUZQcFJIdFdVTi1jaDg3aUJxLXZXMzJUSV9nOXdvS091b3kwSDRFLWhPU2ppOGRNaFplQVZ3">https://news.google.com/rss/articles/CBMijgFBVV95cUxPdHZCeTV5enNvTlZCb2x1c0dWLUt0OWVSdkZtQTl2UjJMUFN5dVZod2c4VFQ1Q1RtMVNCTW84X2VtUzhkQlhiSWMtNmtGUks5SHEyT1dOR2IwdUZQcFJIdFdVTi1jaDg3aUJxLXZXMzJUSV9nOXdvS091b3kwSDRFLWhPU2ppOGRNaFplQVZ3</a></li>
+
+
+
+<li><a href="https://thenextweb.com/news/la-schools-disable-google-ai-overviews-search-standoff">https://thenextweb.com/news/la-schools-disable-google-ai-overviews-search-standoff</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> yahoo.com, shattered.io, telegraphherald.com, latimes.com, apnews.com, lamag.com, abc7.com, time.news, starbeacon.com, fastcompany.com, t2conline.com, mezha.net, journalarta.com, thenextweb.com, engadget.com, explainx.ai, arise.tv</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #3, 17 unique domains, 17 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "date": "2026-11-28T06:30:00.000Z",
+      "domain": "telegraphherald.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNnE4YTNPcXRIQ2ZUWTZodGZ4S2VKM0dEWWw0Y0hlanBOa1lEVEdNeUZ0cmpOSnk0WHU1YWNuMTBXMmhEM1I2MUlYUTNndXljajhTWl9MYVFqbTg5amx4T2ZzcXVUZi1LVDNfV1dLVDVkN2NURmlpbWRjYVRFUTRXWlFncHNCaGdmQTB1blpZNWJBcGNQM2JDcQ",
+      "title": "Los Angeles schools block Google\u0027s AI features, consider dropping tech giant\u0027s products"
+    },
+    {
+      "date": "2026-11-27T11:00:00.000Z",
+      "domain": "latimes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo",
+      "title": "LAUSD blocks Google AI, despite tech giant\u2019s move to pressure schools to go all in"
+    },
+    {
+      "date": "2026-11-27T06:51:32.000Z",
+      "domain": "apnews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc",
+      "title": "Los Angeles schools block Google\u2019s AI features, consider dropping tech giant\u2019s products"
+    },
+    {
+      "date": "2026-11-27T22:57:45.000Z",
+      "domain": "lamag.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNeHg2T09iaURrWGVzdFFYWkVvNHpLZFRocVNPNHBxQURWVmpiLWZzR3NZRnlwamdWNzJCWVRrWHV0bWR5eFdUZDd1LVdrMC1xZjNXQlREaUVrUGFwZ0xXQm1DYkZBelNTUjVsdEJGRXVMQlpoVm1kb1IxWV9tN2l0SjBxMGtVTloyQk54MEc3R01jNHBZS0M3WURYVmJpREtKSmc",
+      "title": "LAUSD Blocks Google\u2019s AI Overview Despite New AI Policy"
+    },
+    {
+      "date": "2026-11-28T03:50:07.000Z",
+      "domain": "shattered.io",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUUpqeEVuZWJ1TW1pN192X0Jpc0J2NUw1bkRCSzZtay12NTY0Y3hZcUZHblljR0R0VVZSWWN4NTNBOWM3Z0FvREdIRkQxbkdLcUFULUNfY0NmSk9CeTJSSExQT1ZtMjhBdUh3YWpuR2N3cE84QS01SHdiOGQyZ0tOQW1icm85cFJCNDVIR01R",
+      "title": "LAUSD Bans Google AI Overviews for 1 Year in Schools"
+    },
+    {
+      "date": "2026-11-27T21:09:43.000Z",
+      "domain": "abc7.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcVJzbWFTQ1A1X0h1Mi1VY1lUMlotdndSWXRxZExzRUFYSm8xanlvWUtrVUpCamUzbFhMSlNRRGhob0FzZ1N2c1huZVBpYVNTSHpZZ2FQT3kwYlYyTE51MXdiaFl0eVdhcHIxOTU5OWJwTnczUDN3Q2Q2bmRuOFI0cmFlUFpSRWlkbWU1X0N5MTU1LVMtUFo5V21kZ1FGSkEwaGU5YnpvNjU0cnRLYVZr0gG0AUFVX3lxTFA1MXpyRmVNOWgtb2tXRUJvRkdWaWJGcWxsdm1kZWZNaUh5c2FSMUZzOWpWVU5aaUxKNE1TUHBwdEJPX2pibFN3Uk05Y3ZLY0huZ2FUVUYzNDNuUjhHejlka0NSNTdyTUZMT1pvc0xiWS1yT0ZuQzlDQ0c1R2lDVWh6cVB1MGNhbGJkQTR6X2pfTnVJNEl2eUE0WVpnT0s4SndROGFlcUVtVDRjWFFFRkVkMW5Ccw",
+      "title": "LAUSD blocks Google AI features as tech giant threatens to cut schools\u0027 search access"
+    },
+    {
+      "author": "Business Desk",
+      "date": "2026-11-27T15:50:55.000Z",
+      "domain": "time.news",
+      "image": "",
+      "image_caption": "",
+      "link": "https://time.news/lausd-blocks-google-ai-features-amid-googles-search-ai-policy",
+      "title": "LAUSD Blocks Google AI Features Amid Google\u0027s Search/AI Policy"
+    },
+    {
+      "date": "2026-11-27T17:48:07.000Z",
+      "domain": "yahoo.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0xzNzVCQTNjOTJpYWlEUXJNZFVnNDdSbHVyRzJqakRCdGpvOElWeXpuY0xKZHZoTVc0NGpjUTFlUTR5TnNHUTl6TjJseWNDWVo5cmZqMUYxcWRMX21GZUEzTFlIOU56RDBPUnNPZEpPVE10RGZFT0tsdzBNV0lEaUVSWVgzRVRlU2dmUA",
+      "title": "As Google threatens to cut schools\u0027 search access, LAUSD blocks AI features"
+    },
+    {
+      "date": "2026-11-27T05:01:06.000Z",
+      "domain": "starbeacon.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOY1NIdlJSM1BMTGRqVDhlY0hlSmIxbHN1SmlhVFllcGlsMFZ1MU81T3lmR21TbDJjSDBLMkU2SVdBckRSNmE5N3RERUFVeFZoY2hsRXVNZEx5dTVhZFd4c09PcUJoOXFwc1NtOTRpNHFxeHk4NDFvMFlnbmkybUFPdEFDLU9mMnVKZ25YU0htMi0wVXljeFBJMWF4bXA0czZCZGVPUWsxYlg0WFNYemhRNzBEV1NpVEl2cjc4UERjdzRWV0xMbnllR0RTQkdHbTFpckFYelByeGFnMUZJYjJDZGRNbGF5LXBkVWt5RUZnd0UwUWU4T1E",
+      "title": "As Google threatens to cut schools\u0027 search access, Los Angeles blocks AI features"
+    },
+    {
+      "author": "Associated Press",
+      "date": "2026-11-27T15:31:06.000Z",
+      "domain": "fastcompany.com",
+      "image": "https://kagiproxy.com/img/K5ZhDoyaXVcPu73P9wpCopxgkWs_kGBet_MJf-cF6ai1PKrTYd7WSmwlD8pyF0DI_yLRhDP5bEMLVcIaVoBg86vqysQtaoArsZOM-T4a6yTnvpMDhcV_DbjRH2dxEELrI8qETB8cpok7njKwNO03qNkRGZEMnHkBbaanqlNnl4ofmvRjo4ItZ54lby3DHr-XUcM-xv0odo0FeO8bzoID",
+      "image_caption": "",
+      "link": "https://www.fastcompany.com/91649464/it-was-talk-playground-googles-ai-features-blocked-la-school-officials",
+      "title": "\u2018It was the talk of the playground\u2019: Google\u2019s AI features blocked by L.A. school officials"
+    },
+    {
+      "date": "2026-11-28T05:01:47.000Z",
+      "domain": "t2conline.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQXhqQWIydWp0NGctRTEtcDAzanc2VEl1Z0dzUUd4Y1RoRVpwUGZyeGp0VUloT3JtWFRQeVI4MG10TUJmd0cwLUhNNktEM3JJdjNYMzE5bnpoQ3QybEVuYTN6U184WWJtTUc1QV9EQ3p1LThqVG9VN0J6d1V4Z0xfeWZKMXdjVzhvaWlBTVhSZEVGeVctdmpUSi1Kb01Id01R",
+      "title": "Los Angeles Schools Are Blocking Google\u2019s AI. Google Says Search Comes With It."
+    },
+    {
+      "date": "2026-11-27T22:09:42.000Z",
+      "domain": "mezha.net",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTVF4dVA4dHBsX3BIdzBqb3RKbzNLWWg4bWkzMUpfMGZSWFdjenh3bkdIYmktY05ldEdyZHh0dnAwSlM5SUZsR3lnTDVPWlp1a2xLc0tPYmJpRmswSnFSMDdkd1B3VzVSeHFockVtT0dpano3N1pRTFFZTzRZTTNmZXhBRQ",
+      "title": "LA school district disables Google\u0027s AI Overviews on school devices"
+    },
+    {
+      "date": "2026-11-28T03:16:10.000Z",
+      "domain": "journalarta.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDlkekFnUEFhWjRWVkRzWi1XZ1VXSWdNcXlmcnhCSjZha1pfUWVXZExlNDlLUzc5Q3FESjZEa3FnSjhDbWJuS19tckVIa3c1dE9HX1JyNXBaaFBZRWdpa1VaenNwdHV0cXRXek9Qc0g2VUt5bU1oSGlLRWcyOHdQQmJBekRxN0hwc1BZ",
+      "title": "Los Angeles disables Google AI search features as school pushback grows"
+    },
+    {
+      "author": "Ana Maria Constantin",
+      "date": "2026-11-27T18:00:27.000Z",
+      "domain": "thenextweb.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://thenextweb.com/news/la-schools-disable-google-ai-overviews-search-standoff",
+      "title": "Los Angeles schools switch off Google\u2019s AI Overviews on student laptops"
+    },
+    {
+      "date": "2026-11-27T22:00:08.000Z",
+      "domain": "engadget.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdHZCeTV5enNvTlZCb2x1c0dWLUt0OWVSdkZtQTl2UjJMUFN5dVZod2c4VFQ1Q1RtMVNCTW84X2VtUzhkQlhiSWMtNmtGUks5SHEyT1dOR2IwdUZQcFJIdFdVTi1jaDg3aUJxLXZXMzJUSV9nOXdvS091b3kwSDRFLWhPU2ppOGRNaFplQVZ3",
+      "title": "LA School District Blocks Google\u0027s AI Search Features"
+    },
+    {
+      "date": "2026-11-27T00:00:00.000Z",
+      "domain": "explainx.ai",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOVBGbUJUMDhCTWg1eFpsSHA0OURVeDk1QnRCTzdVamx4U3VtWEZPUmdvUklmdjBQV2c5YjhPODVtaU9jdEVKandCc0ZRdkpvdF8xTGRqZlp5bE9oV0NFaTJadHNZOXhKNXkzSGYzc2RibkxKN19uaHotUVpMUm1ielMzSkI0bWtWTXFiVkozVVg3a0Zw",
+      "title": "LAUSD Blocks Google AI Overviews on School Chromebooks Despite Google Policy"
+    },
+    {
+      "date": "2026-11-27T11:31:15.000Z",
+      "domain": "arise.tv",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPci10V0tEQ25fa0gtd3Q0OXpqZ2thWmNzbFg0ZW5ZUTlCdFJNYVp4OHRtSVlkNEZjeXNSLTVpMWFiY3B6aE5PcFVZNDhDZm5ZdGdqcmdjWG1ZMDNhOTRWeDNpNHdkaTZmWXUyZlFhdUNXaXlNdkJta1Q3M3EtNUYycWEwaEJ1dGpldk00WEJHd3FwMnRPMlpad2NxZHQ2Vk00WG9KNkx4alFPY2lx",
+      "title": "Los Angeles Schools Disable Google\u2019s AI Search Features Over Growing Education Concerns"
+    }
+  ],
+  "business_angle": "",
+  "category": "AI",
+  "cluster_number": 3,
+  "did_you_know": "",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=yahoo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "yahoo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=shattered.io\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "shattered.io"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=telegraphherald.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "telegraphherald.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=latimes.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "latimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=apnews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "apnews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=lamag.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "lamag.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=abc7.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "abc7.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=time.news\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "time.news"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=starbeacon.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "starbeacon.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=fastcompany.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "fastcompany.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=t2conline.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "t2conline.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=mezha.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "mezha.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=journalarta.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "journalarta.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thenextweb.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thenextweb.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=engadget.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "engadget.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=explainx.ai\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "explainx.ai"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=arise.tv\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "arise.tv"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\ud83c\udf93",
+  "feed_category": "AI",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "",
+  "humanitarian_impact": "",
+  "industry_impact": [],
+  "international_reactions": [],
+  "item_category": "Ai In Education",
+  "key_players": [],
+  "location": "",
+  "number_of_titles": 17,
+  "perspectives": [
+    {
+      "sources": [
+        {
+          "name": "Los Angeles Times",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo"
+        }
+      ],
+      "text": "Kelly Gonez, LAUSD board member: Gonez called Google\u0027s timing a \u201cvery cynical effort\u201d to hold school districts hostage after major districts took a stand against student AI [latimes.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Los Angeles Times",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo"
+        }
+      ],
+      "text": "Schools Beyond Screens LA: Parent-group leader Bridie Lee said the district\u2019s action showed that a public school system could set its own AI policy rather than accept a technology company\u2019s terms [latimes.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Los Angeles Times",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo"
+        }
+      ],
+      "text": "Fanna Gamal, assistant professor at UCLA School of Law: Gamal said Google\u0027s effort to build brand loyalty in education makes acclimating students to Google increasingly synonymous with acclimating them to AI [latimes.com#1]."
+    }
+  ],
+  "primary_image": null,
+  "published": "2026-11-28T12:00:13.149Z",
+  "quote": "There is no evidence that AI-enabled search is better, and in many instances, there is evidence that it can undermine the necessary friction needed to teach digital literacy and critical thinking",
+  "quote_attribution": "Los Angeles Times",
+  "quote_author": "Stephen J. Aguilar, associate professor at the USC Rossier School of Education",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxPci10V0tEQ25fa0gtd3Q0OXpqZ2thWmNzbFg0ZW5ZUTlCdFJNYVp4OHRtSVlkNEZjeXNSLTVpMWFiY3B6aE5PcFVZNDhDZm5ZdGdqcmdjWG1ZMDNhOTRWeDNpNHdkaTZmWXUyZlFhdUNXaXlNdkJta1Q3M3EtNUYycWEwaEJ1dGpldk00WEJHd3FwMnRPMlpad2NxZHQ2Vk00WG9KNkx4alFPY2lx",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOVBGbUJUMDhCTWg1eFpsSHA0OURVeDk1QnRCTzdVamx4U3VtWEZPUmdvUklmdjBQV2c5YjhPODVtaU9jdEVKandCc0ZRdkpvdF8xTGRqZlp5bE9oV0NFaTJadHNZOXhKNXkzSGYzc2RibkxKN19uaHotUVpMUm1ielMzSkI0bWtWTXFiVkozVVg3a0Zw",
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc",
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWDlkekFnUEFhWjRWVkRzWi1XZ1VXSWdNcXlmcnhCSjZha1pfUWVXZExlNDlLUzc5Q3FESjZEa3FnSjhDbWJuS19tckVIa3c1dE9HX1JyNXBaaFBZRWdpa1VaenNwdHV0cXRXek9Qc0g2VUt5bU1oSGlLRWcyOHdQQmJBekRxN0hwc1BZ",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTlJ3VFNJbUdYeU02NnZtcUJPLVhmNWpZNU4wX21lNks1ZHRJMDFwNkZNdTlFenJKRF93cG1JZkt3d1BKUU13SEo1czNteWRCM0FZWW00SURyMldnNVBoS2hlMERQb3ZkM09JODJJWDVRUFoycUdJUjFNTmVMUVA4cGpINEQ0YlFo",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxNeHg2T09iaURrWGVzdFFYWkVvNHpLZFRocVNPNHBxQURWVmpiLWZzR3NZRnlwamdWNzJCWVRrWHV0bWR5eFdUZDd1LVdrMC1xZjNXQlREaUVrUGFwZ0xXQm1DYkZBelNTUjVsdEJGRXVMQlpoVm1kb1IxWV9tN2l0SjBxMGtVTloyQk54MEc3R01jNHBZS0M3WURYVmJpREtKSmc",
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT0xzNzVCQTNjOTJpYWlEUXJNZFVnNDdSbHVyRzJqakRCdGpvOElWeXpuY0xKZHZoTVc0NGpjUTFlUTR5TnNHUTl6TjJseWNDWVo5cmZqMUYxcWRMX21GZUEzTFlIOU56RDBPUnNPZEpPVE10RGZFT0tsdzBNV0lEaUVSWVgzRVRlU2dmUA",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNnE4YTNPcXRIQ2ZUWTZodGZ4S2VKM0dEWWw0Y0hlanBOa1lEVEdNeUZ0cmpOSnk0WHU1YWNuMTBXMmhEM1I2MUlYUTNndXljajhTWl9MYVFqbTg5amx4T2ZzcXVUZi1LVDNfV1dLVDVkN2NURmlpbWRjYVRFUTRXWlFncHNCaGdmQTB1blpZNWJBcGNQM2JDcQ",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcVJzbWFTQ1A1X0h1Mi1VY1lUMlotdndSWXRxZExzRUFYSm8xanlvWUtrVUpCamUzbFhMSlNRRGhob0FzZ1N2c1huZVBpYVNTSHpZZ2FQT3kwYlYyTE51MXdiaFl0eVdhcHIxOTU5OWJwTnczUDN3Q2Q2bmRuOFI0cmFlUFpSRWlkbWU1X0N5MTU1LVMtUFo5V21kZ1FGSkEwaGU5YnpvNjU0cnRLYVZr0gG0AUFVX3lxTFA1MXpyRmVNOWgtb2tXRUJvRkdWaWJGcWxsdm1kZWZNaUh5c2FSMUZzOWpWVU5aaUxKNE1TUHBwdEJPX2pibFN3Uk05Y3ZLY0huZ2FUVUYzNDNuUjhHejlka0NSNTdyTUZMT1pvc0xiWS1yT0ZuQzlDQ0c1R2lDVWh6cVB1MGNhbGJkQTR6X2pfTnVJNEl2eUE0WVpnT0s4SndROGFlcUVtVDRjWFFFRkVkMW5Ccw",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQXhqQWIydWp0NGctRTEtcDAzanc2VEl1Z0dzUUd4Y1RoRVpwUGZyeGp0VUloT3JtWFRQeVI4MG10TUJmd0cwLUhNNktEM3JJdjNYMzE5bnpoQ3QybEVuYTN6U184WWJtTUc1QV9EQ3p1LThqVG9VN0J6d1V4Z0xfeWZKMXdjVzhvaWlBTVhSZEVGeVctdmpUSi1Kb01Id01R",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUUpqeEVuZWJ1TW1pN192X0Jpc0J2NUw1bkRCSzZtay12NTY0Y3hZcUZHblljR0R0VVZSWWN4NTNBOWM3Z0FvREdIRkQxbkdLcUFULUNfY0NmSk9CeTJSSExQT1ZtMjhBdUh3YWpuR2N3cE84QS01SHdiOGQyZ0tOQW1icm85cFJCNDVIR01R",
+    "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOY1NIdlJSM1BMTGRqVDhlY0hlSmIxbHN1SmlhVFllcGlsMFZ1MU81T3lmR21TbDJjSDBLMkU2SVdBckRSNmE5N3RERUFVeFZoY2hsRXVNZEx5dTVhZFd4c09PcUJoOXFwc1NtOTRpNHFxeHk4NDFvMFlnbmkybUFPdEFDLU9mMnVKZ25YU0htMi0wVXljeFBJMWF4bXA0czZCZGVPUWsxYlg0WFNYemhRNzBEV1NpVEl2cjc4UERjdzRWV0xMbnllR0RTQkdHbTFpckFYelByeGFnMUZJYjJDZGRNbGF5LXBkVWt5RUZnd0UwUWU4T1E",
+    "https://www.fastcompany.com/91649464/it-was-talk-playground-googles-ai-features-blocked-la-school-officials",
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTVF4dVA4dHBsX3BIdzBqb3RKbzNLWWg4bWkzMUpfMGZSWFdjenh3bkdIYmktY05ldEdyZHh0dnAwSlM5SUZsR3lnTDVPWlp1a2xLc0tPYmJpRmswSnFSMDdkd1B3VzVSeHFockVtT0dpano3N1pRTFFZTzRZTTNmZXhBRQ",
+    "https://time.news/lausd-blocks-google-ai-features-amid-googles-search-ai-policy",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdHZCeTV5enNvTlZCb2x1c0dWLUt0OWVSdkZtQTl2UjJMUFN5dVZod2c4VFQ1Q1RtMVNCTW84X2VtUzhkQlhiSWMtNmtGUks5SHEyT1dOR2IwdUZQcFJIdFdVTi1jaDg3aUJxLXZXMzJUSV9nOXdvS091b3kwSDRFLWhPU2ppOGRNaFplQVZ3",
+    "https://thenextweb.com/news/la-schools-disable-google-ai-overviews-search-standoff"
+  ],
+  "suggested_qna": [],
+  "summary": "Los Angeles Unified (LAUSD) used a third-party filter to remove Google\u2019s AI Overviews summaries from student searches, enforcing its restrictions on student AI use while keeping Google Search available [latimes.com#1][apnews.com#1]. The district, which serves about half a million students, described the suspension as temporary and said it was intended to keep students\u2019 online experiences \u201cage-appropriate and safe\u201d [apnews.com#1][abc7.com#1].\n\nAI Overviews appear within ordinary search results, so students can receive generated responses without choosing to open a separate chatbot [journalarta.com#1][apnews.com#1]. LAUSD had already disabled Google\u2019s separate AI Mode for students, while educators and staff retained access [apnews.com#1].\n\nEducation researchers cited in the coverage questioned whether generated answers support learning when they replace students\u2019 initial effort. Google says its tools should encourage \u201cproductive struggle\u201d and is developing Guided Learning to coach students through problems rather than immediately provide answers [latimes.com#1]. The district has not said how long its temporary filter will remain in place [apnews.com#1].",
+  "talking_points": [
+    "Employee petition: More than 550 Google employees signed a petition urging the company to let schools disable AI features without losing access to Search [time.news#1].",
+    "Federal criticism: Sen. Ed Markey of Massachusetts wrote to Alphabet CEO Sundar Pichai, arguing that Google\u2019s policy forces schools to choose between using technology he described as potentially harmful and losing a primary research tool [time.news#1].",
+    "District alternatives: Chicago Public Schools said it was considering search options including Bing and DuckDuckGo [time.news#1]."
+  ],
+  "technical_details": [],
+  "timeline": [
+    {
+      "content": "Google said Gemini had been enabled for many K-12 Classroom users [apnews.com#1]",
+      "date": "August 2026",
+      "date_iso": "2026-08"
+    },
+    {
+      "content": "Los Angeles and New York announced one-year student AI moratoriums [apnews.com#1]",
+      "date": "September 2026",
+      "date_iso": "2026-09"
+    },
+    {
+      "content": "Google announced K-12 AI tools and Search would be off by default [time.news#1]",
+      "date": "3 November 2026",
+      "date_iso": "2026-11-03"
+    },
+    {
+      "content": "Parent advocates addressed the district AI committee before summaries disappeared [apnews.com#1][abc7.com#1]",
+      "date": "13 November 2026",
+      "date_iso": "2026-11-13"
+    }
+  ],
+  "title": "Los Angeles district filters Google AI summaries from student searches",
+  "travel_advisory": "",
+  "unique_domains": 17,
+  "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNnE4YTNPcXRIQ2ZUWTZodGZ4S2VKM0dEWWw0Y0hlanBOa1lEVEdNeUZ0cmpOSnk0WHU1YWNuMTBXMmhEM1I2MUlYUTNndXljajhTWl9MYVFqbTg5amx4T2ZzcXVUZi1LVDNfV1dLVDVkN2NURmlpbWRjYVRFUTRXWlFncHNCaGdmQTB1blpZNWJBcGNQM2JDcQ",
+  "user_action_items": []
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>
