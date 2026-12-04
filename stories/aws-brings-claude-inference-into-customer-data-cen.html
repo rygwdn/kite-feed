@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>AWS brings Claude inference into customer data centers for regulated workloads - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>AWS brings Claude inference into customer data centers for regulated workloads</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> AI</p>
+
+
+
+
+<figure class='image'>
+
+<a href="https://www.geekwire.com/2026/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/"><img src="https://kagiproxy.com/img/LseUZluJzB-dwC6UzjQIzQLPEA2Lc-ELBWlN0B33XnBtV8XBldBGIxN9nBdClqywM2oq3Vt6oGD7p4oBrI9OmST95XQp1pMCMPjrMLB6ZV4khPfu1C-mt12F0_UOowDLlHdFJZwqCt50JLgSEN9FDA1IPis" alt="AWS brings Claude inference into customer data centers for regulated workloads" title=" (geekwire.com)" style="max-width: 100%; height: auto;" /></a>
+
+
+<figcaption class='caption'>
+ <span class='credit'>(geekwire.com)</span>
+</figcaption>
+
+</figure>
+
+
+
+
+<div class='summary'><p>Amazon Web Services and Anthropic announced on Dec. 2 that companies can run Claude inside their own data centers through AWS AI Factories and the Amazon Bedrock service. Customers supply the site and power, while AWS installs and operates the AI infrastructure. Customers do not install or operate the software themselves <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA" class="footnote-ref">[21]</a><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGREYWJVN05CNUlxR3hhTFkzRVdlU1FYVkZ6QnQ4Zjlpd25VU3RkeXZ0MjRiQjFCTmJrWEpyVy16OUw5Y3M1SW1KbnRGemdBanJMVThZeVR5NGhTal9uUGhMc08tOGR5WUd4RjlVTUFaSjlGWms1SmtTYlprUDdtSGZjTGdaMHdtVXZsNnJYdVJnak42Z1pzNVhnN3pEemEwWlZpM242S1Vkdw" class="footnote-ref">[5]</a><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFB1ZDBfWnlYM28wYkxrcTNYb2hORzhvdTNuRXJfaHBSVDlCYlM3VDRMV2VmUXRla3o5dml4cDBqTjRKMXFoQXdLZUtSLUc3ekVRanIxeFYtclk5RHpCNTl0TnB2LVVfVUtDbC02MVpUZ04" class="footnote-ref">[6]</a>.
+
+The offering targets organizations whose rules or internal policies restrict sending sensitive information to public cloud systems. AWS says its Nitro v7 isolation and Bedrock controls keep inference inside the customer’s security perimeter, prevent operator access to prompts and outputs, and bar AWS and model providers from using customer content to train models <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA" class="footnote-ref">[21]</a><a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxNM05CazlEanp2WUJRS1hJLUFWbk54WFY3dFI0WUZHc0hFa2JWaDNFVFctZUhxRmw1WWZaMXNvdVNwYzJDWGJwcERWbzZ3Q0E5akJqdnc3LW9rQjlVLTk0ODBvRkF6cDE1QUNLNTVraTZqd0I2VzMyWmtuLUNwdnRFM0tReUJTa2xaNjl2RU5MdXBIenN1dHQ2SkFOSTg2ZFlqTTh1VlAxeVpSRGx4dklVaHk5WEFzVHdvaVdrNGpFaW9fMzVsbl9PcVdfN0x3ZUdLSW9KdXhwdVJiMEk" class="footnote-ref">[12]</a>. Turkish bank Akbank and Brazilian legal technology firm Forlex are among the organizations interested; Brazil’s state-controlled energy company Petrobras is evaluating technical feasibility and costs <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA" class="footnote-ref">[21]</a><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO" class="footnote-ref">[19]</a>.
+
+The companies also made Claude Managed Agents for Amazon Bedrock available in preview. It is a separate AWS-operated agent service, not the on-premises model installation; AWS says agent tools and code remain in customers’ AWS accounts <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA" class="footnote-ref">[21]</a><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO" class="footnote-ref">[19]</a>. The companies have not identified a federal customer or government security approval for the on-site option. Its near-term availability to U.S. agencies remains unclear <a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQSkx5bTFOX1I1dXFsVE9Tdm5VRnl6V2tFRGFob1RFSnJNVXZGU0UxS0N2WWxzbzBFamhLTy03eXNid0ZIWWQ3QkstOU0yNkJiMUFMOGxFVGY5NjdOTFhFNkNGSklQOVNoNkMwR0FxeVRlQ18zb0xlSTFPUUxSdlF3M1M0UjNMVGlBd3B0NmpUdXhHUklPeW95aVlNY29jdjhkbWtmcHc2NDUxTGFLd3Q4Z2dtdTRCVEV6c3kydW9hNUxtSFRhMl9JUmcyQ3hrWngzVjRVbzFGMTlHVzBXTDVV" class="footnote-ref">[30]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPTEZTVjBGYllraV93U2szcFRVbXExcTNuZUNCR1l6TXptbE5yMkdOLTBtaEtSSGhJWkduN2I0SVBFVllFTVU4LS1QUnpoZm52c2ktSm5aQS1mek95S1hZOHRqUlZyT19hbExVRzQtLXBOaUJMd1E1dTBBSm1fR1pacEJZRmtVbnhaaUIyN25fcHFidnNqb2hqWGlJY2w0TWhVRElCeW9CMl9ieEZDelVuTVZB">View original article</a></p>
+
+
+
+
+
+
+<blockquote><p>We see AWS AI Factories as an important opportunity to build the sovereign infrastructure we need in Türkiye to help shape the future of AI-powered banking in our region</p>
+
+<cite>— Gökhan Gökçay, executive vice president at Akbank (About Amazon)</cite>
+
+</blockquote>
+
+
+
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Model access: Customers can access Claude Opus, Sonnet, Haiku and Fable through Bedrock; Claude Code and Claude Cowork can also use the on-site models. Fable availability is limited in some regions <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA" class="footnote-ref">[21]</a><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNRmVKT19QVVBiNkgxWjVqU3Q5QmRuN3BTZGdYWDFUVzAzdVBFTUtiOEJJVXhZTVNPa3Q4MWtfd1JZcTgxUkhRaGQtTjh3WF9iUEpoRWUtRld6dzY0cE83eUtvaFhESzVBMUJNUDZTcTlzQVVGYk44VllwdFg4azdRaXhPb0pCd2JlLVdxdFZoekpOTlgyZ0tfSS1FMDc5ZkxwTThCQURvLU55b0NJc01B" class="footnote-ref">[8]</a>.</li>
+
+<li>Site requirements: The New Stack estimated that an AI Factory may require 5–10 megawatts of power. The deployment is designed for a data center, not a single server <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNTGs2Z0RNSXBVR2F0akhMallvejRzWmhQNmljbkdqM2JoT1pSTkkwUG82REpJVFpTN0NaMnZZRWI5Zm9nS0dJWHBwREJPQ1BGeVlTOGpmTU5HZ1R5Zk9veVUyR2paTTl2SDdkcng3N0pOSWI0QzBLSVR1c2hsVm5DNE42NTZBZ3lUbVFTM08wR2o0cXQ5NUU2X1UxNVdSZW5y" class="footnote-ref">[17]</a>.</li>
+
+<li>Pricing details: AWS says it sets AI Factory infrastructure pricing after an initial assessment, with costs varying by site and configuration; Anthropic’s on-premises model pricing was not disclosed <a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxOTU9xbVVrcml3UG5nN1N6UnlRMGc3SzdUUnc0aWNvbi1BdEl5bG91VjBHSTFTa01NdTh4VHFNV2piOHNPRVNXZUN0M1VBWjdubnNhWmF4ZnR4QUE1TVVYZlJSb3lPMjZMN05idFprRzZNS1pSc2VieWhQV3NzU3pUSm9B" class="footnote-ref">[18]</a><a href="https://news.cnyes.com/news/id/6678852" class="footnote-ref">[28]</a>.</li>
+
+<li>Agent preview: Claude Managed Agents is in preview across 14 AWS Regions. Customers pay for model and AWS resource use rather than a separate agent-service fee <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO" class="footnote-ref">[19]</a><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFB1ZDBfWnlYM28wYkxrcTNYb2hORzhvdTNuRXJfaHBSVDlCYlM3VDRMV2VmUXRla3o5dml4cDBqTjRKMXFoQXdLZUtSLUc3ekVRanIxeFYtclk5RHpCNTl0TnB2LVVfVUtDbC02MVpUZ04" class="footnote-ref">[6]</a>.</li>
+
+<li>Deployment contrast: Google’s Gemini option runs on the air-gapped version of Google Distributed Cloud, while AWS runs a partner’s model on AWS-managed hardware at a customer site <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNTGs2Z0RNSXBVR2F0akhMallvejRzWmhQNmljbkdqM2JoT1pSTkkwUG82REpJVFpTN0NaMnZZRWI5Zm9nS0dJWHBwREJPQ1BGeVlTOGpmTU5HZ1R5Zk9veVUyR2paTTl2SDdkcng3N0pOSWI0QzBLSVR1c2hsVm5DNE42NTZBZ3lUbVFTM08wR2o0cXQ5NUU2X1UxNVdSZW5y" class="footnote-ref">[17]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Perspectives</h2>
+
+
+<div class='perspective'><p>Forlex: Co-CEO and CTO Daniel Bichuetti said Brazilian law firms’ confidentiality and data-protection obligations require many to keep sensitive client information in their own data centers <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA" class="footnote-ref">[21]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA">About Amazon</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Petrobras: Head of cloud architecture Fabiano Sanches said the company is exploring AI Factories to bring cloud capabilities and AI into its data centers while meeting its digital-sovereignty requirements <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA" class="footnote-ref">[21]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA">About Amazon</a>
+
+
+</p>
+
+</div>
+
+
+
+
+
+
+<h2>Timeline</h2><ul>
+
+
+<li><strong>August 2025:</strong> Google made Gemini available inside customer data centers <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO" class="footnote-ref">[19]</a></li>
+
+
+
+<li><strong>December 2025:</strong> AWS introduced its managed AI Factory infrastructure <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxPVC1tamY0RkNSeTRQZ1ktR2FqbGJwdkhfWTUybmpROElSd3JWbndEbDR1UmplZ0dacHNUcE5wSU9laGhpSmMxcmtpN0tYbzU5eUg0MVF5WGFJTjJUVjNWbHNENGJxLXloc1VLbGNkX3R1MFFoUUtZMGJEa3Utc1lSV3R3ckdkUm5XbV9HaWFPeTY" class="footnote-ref">[9]</a></li>
+
+
+
+<li><strong>September 2026:</strong> OpenAI agents gained a similar Bedrock service, Next Web reported <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFB1ZDBfWnlYM28wYkxrcTNYb2hORzhvdTNuRXJfaHBSVDlCYlM3VDRMV2VmUXRla3o5dml4cDBqTjRKMXFoQXdLZUtSLUc3ekVRanIxeFYtclk5RHpCNTl0TnB2LVVfVUtDbC02MVpUZ04" class="footnote-ref">[6]</a></li>
+
+
+
+<li><strong>2 December 2026:</strong> AWS and Anthropic announced on-site Claude inference at re:Invent <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA" class="footnote-ref">[21]</a><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGREYWJVN05CNUlxR3hhTFkzRVdlU1FYVkZ6QnQ4Zjlpd25VU3RkeXZ0MjRiQjFCTmJrWEpyVy16OUw5Y3M1SW1KbnRGemdBanJMVThZeVR5NGhTal9uUGhMc08tOGR5WUd4RjlVTUFaSjlGWms1SmtTYlprUDdtSGZjTGdaMHdtVXZsNnJYdVJnak42Z1pzNVhnN3pEemEwWlZpM242S1Vkdw" class="footnote-ref">[5]</a></li>
+
+
+</ul>
+
+
+
+
+<h2>Technical Details</h2><ul>
+
+<li>Agent memory and permissions: For Claude Managed Agents, Bedrock stores memory and session histories, while AWS Identity and Access Management controls the agent’s access. The agent’s tools and the code it executes remain in the customer’s AWS account <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFB1ZDBfWnlYM28wYkxrcTNYb2hORzhvdTNuRXJfaHBSVDlCYlM3VDRMV2VmUXRla3o5dml4cDBqTjRKMXFoQXdLZUtSLUc3ekVRanIxeFYtclk5RHpCNTl0TnB2LVVfVUtDbC02MVpUZ04" class="footnote-ref">[6]</a><a href="https://datacenternews.asia/story/aws-anthropic-bring-claude-on-premises-for-clients" class="footnote-ref">[22]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Industry Impact</h2><ul>
+
+<li>Cloud competition and partnerships: Google and Microsoft have invested in Anthropic and, like AWS, sell Claude through their cloud services <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO" class="footnote-ref">[19]</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+<h2>Historical Background</h2><p>Amazon said earlier in 2026 that it would invest up to an additional $25 billion in Anthropic and provide more computing capacity <a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxORUM0N0dKUGtobkp3ZDFsVzVDZlhqS1d0aFF1OTdCeloyb2VHODVHeEx4aUc0N3dCRlRyZVpNVTdpa29tbURzMWl4YW1CbV9UcjB6WGZJN05GTHJ1TzlXRnFjQ1FpWHZXTXZOWUtUR2JuRDlYUzlJMGMwN0RBM29tWldTV3VnU01xVjQtd21ldHhXR2p6dS1rTm9KblZ6aFVwVWxXb09iQWY0THhhRkszSXdSMUJmYVFHMFlka1FXTU15dnVpdTZrandpSGV4Y0Vr" class="footnote-ref">[13]</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Business Angle</h2>
+<ul><li>The infrastructure service could attract customers that avoid public-cloud inference, but the size of that market remains unclear, according to the reporting <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPVUxlSDdFMGVqUTk5bVptUnNiRU5LT2JlTFNKaDZwWG5uMEMwcmRjcFpDMVotZVUzS201TWdhQjR0eWZTOGR5YzRRRTdDdE5TTXRHYmJ6Tk1SWDNtdl85NFhIRHpvWHRUUEdqZHktSWxQNmNvV2lsUGZ2aWhNeTVveWU1WTFrOEd1c0dCdk4zQThZVEdYMEVPdGcwd251dDVX" class="footnote-ref">[15]</a>.</li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Q&A</h2>
+
+
+<div class='qna'><p><strong>Q:</strong> What would a customer need to do before an AI Factory could be installed?</p>
+
+<p><strong>A:</strong> AWS first assesses the site and configuration; the customer must provide a ready data center and power. AWS estimates about three to six months from site handover, depending on complexity and component availability <a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxOTU9xbVVrcml3UG5nN1N6UnlRMGc3SzdUUnc0aWNvbi1BdEl5bG91VjBHSTFTa01NdTh4VHFNV2piOHNPRVNXZUN0M1VBWjdubnNhWmF4ZnR4QUE1TVVYZlJSb3lPMjZMN05idFprRzZNS1pSc2VieWhQV3NzU3pUSm9B" class="footnote-ref">[18]</a>.</p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+<li><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPVUxlSDdFMGVqUTk5bVptUnNiRU5LT2JlTFNKaDZwWG5uMEMwcmRjcFpDMVotZVUzS201TWdhQjR0eWZTOGR5YzRRRTdDdE5TTXRHYmJ6Tk1SWDNtdl85NFhIRHpvWHRUUEdqZHktSWxQNmNvV2lsUGZ2aWhNeTVveWU1WTFrOEd1c0dCdk4zQThZVEdYMEVPdGcwd251dDVX">https://news.google.com/rss/articles/CBMioAFBVV95cUxPVUxlSDdFMGVqUTk5bVptUnNiRU5LT2JlTFNKaDZwWG5uMEMwcmRjcFpDMVotZVUzS201TWdhQjR0eWZTOGR5YzRRRTdDdE5TTXRHYmJ6Tk1SWDNtdl85NFhIRHpvWHRUUEdqZHktSWxQNmNvV2lsUGZ2aWhNeTVveWU1WTFrOEd1c0dCdk4zQThZVEdYMEVPdGcwd251dDVX</a></li>
+
+
+
+<li><a href="https://news.cnyes.com/news/id/6678852">https://news.cnyes.com/news/id/6678852</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxNM05CazlEanp2WUJRS1hJLUFWbk54WFY3dFI0WUZHc0hFa2JWaDNFVFctZUhxRmw1WWZaMXNvdVNwYzJDWGJwcERWbzZ3Q0E5akJqdnc3LW9rQjlVLTk0ODBvRkF6cDE1QUNLNTVraTZqd0I2VzMyWmtuLUNwdnRFM0tReUJTa2xaNjl2RU5MdXBIenN1dHQ2SkFOSTg2ZFlqTTh1VlAxeVpSRGx4dklVaHk5WEFzVHdvaVdrNGpFaW9fMzVsbl9PcVdfN0x3ZUdLSW9KdXhwdVJiMEk">https://news.google.com/rss/articles/CBMi2wFBVV95cUxNM05CazlEanp2WUJRS1hJLUFWbk54WFY3dFI0WUZHc0hFa2JWaDNFVFctZUhxRmw1WWZaMXNvdVNwYzJDWGJwcERWbzZ3Q0E5akJqdnc3LW9rQjlVLTk0ODBvRkF6cDE1QUNLNTVraTZqd0I2VzMyWmtuLUNwdnRFM0tReUJTa2xaNjl2RU5MdXBIenN1dHQ2SkFOSTg2ZFlqTTh1VlAxeVpSRGx4dklVaHk5WEFzVHdvaVdrNGpFaW9fMzVsbl9PcVdfN0x3ZUdLSW9KdXhwdVJiMEk</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQSkx5bTFOX1I1dXFsVE9Tdm5VRnl6V2tFRGFob1RFSnJNVXZGU0UxS0N2WWxzbzBFamhLTy03eXNid0ZIWWQ3QkstOU0yNkJiMUFMOGxFVGY5NjdOTFhFNkNGSklQOVNoNkMwR0FxeVRlQ18zb0xlSTFPUUxSdlF3M1M0UjNMVGlBd3B0NmpUdXhHUklPeW95aVlNY29jdjhkbWtmcHc2NDUxTGFLd3Q4Z2dtdTRCVEV6c3kydW9hNUxtSFRhMl9JUmcyQ3hrWngzVjRVbzFGMTlHVzBXTDVV">https://news.google.com/rss/articles/CBMi3wFBVV95cUxQSkx5bTFOX1I1dXFsVE9Tdm5VRnl6V2tFRGFob1RFSnJNVXZGU0UxS0N2WWxzbzBFamhLTy03eXNid0ZIWWQ3QkstOU0yNkJiMUFMOGxFVGY5NjdOTFhFNkNGSklQOVNoNkMwR0FxeVRlQ18zb0xlSTFPUUxSdlF3M1M0UjNMVGlBd3B0NmpUdXhHUklPeW95aVlNY29jdjhkbWtmcHc2NDUxTGFLd3Q4Z2dtdTRCVEV6c3kydW9hNUxtSFRhMl9JUmcyQ3hrWngzVjRVbzFGMTlHVzBXTDVV</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxOUGp1NS1JLXR0TmFGMm1iU2RBQXZLY0FiX1JUaTg0QXlaYktUQWdWOWo4RVduWDdUcEtucGk0dkpPN2hieGx3LUd0cWtiZllMdUNuOG5mZkMxMkttREx4WUtXd0UzckxFUUhoQnBzSlFoaUxrVkJwQUFTaTF1bWtYVkRicGxXMUlIbXFJRXpaaHdzSWZOVnVmZ1FYYlJRbnR0dHRySjJldGltWTFhazNWakozenJpSTRnekNxX08zdVR6dy1yWlVxRk1vVDJuS3QxUmJGRXlDcEs2YXlNUHBoQWptWGI3X2h5SEE">https://news.google.com/rss/articles/CBMi6gFBVV95cUxOUGp1NS1JLXR0TmFGMm1iU2RBQXZLY0FiX1JUaTg0QXlaYktUQWdWOWo4RVduWDdUcEtucGk0dkpPN2hieGx3LUd0cWtiZllMdUNuOG5mZkMxMkttREx4WUtXd0UzckxFUUhoQnBzSlFoaUxrVkJwQUFTaTF1bWtYVkRicGxXMUlIbXFJRXpaaHdzSWZOVnVmZ1FYYlJRbnR0dHRySjJldGltWTFhazNWakozenJpSTRnekNxX08zdVR6dy1yWlVxRk1vVDJuS3QxUmJGRXlDcEs2YXlNUHBoQWptWGI3X2h5SEE</a></li>
+
+
+
+<li><a href="https://www.ithome.com/1/036/266.htm">https://www.ithome.com/1/036/266.htm</a></li>
+
+
+
+<li><a href="https://www.neowin.net/news/enterprises-can-now-run-anthropics-claude-inside-their-own-data-centers/">https://www.neowin.net/news/enterprises-can-now-run-anthropics-claude-inside-their-own-data-centers/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxORUM0N0dKUGtobkp3ZDFsVzVDZlhqS1d0aFF1OTdCeloyb2VHODVHeEx4aUc0N3dCRlRyZVpNVTdpa29tbURzMWl4YW1CbV9UcjB6WGZJN05GTHJ1TzlXRnFjQ1FpWHZXTXZOWUtUR2JuRDlYUzlJMGMwN0RBM29tWldTV3VnU01xVjQtd21ldHhXR2p6dS1rTm9KblZ6aFVwVWxXb09iQWY0THhhRkszSXdSMUJmYVFHMFlka1FXTU15dnVpdTZrandpSGV4Y0Vr">https://news.google.com/rss/articles/CBMi0AFBVV95cUxORUM0N0dKUGtobkp3ZDFsVzVDZlhqS1d0aFF1OTdCeloyb2VHODVHeEx4aUc0N3dCRlRyZVpNVTdpa29tbURzMWl4YW1CbV9UcjB6WGZJN05GTHJ1TzlXRnFjQ1FpWHZXTXZOWUtUR2JuRDlYUzlJMGMwN0RBM29tWldTV3VnU01xVjQtd21ldHhXR2p6dS1rTm9KblZ6aFVwVWxXb09iQWY0THhhRkszSXdSMUJmYVFHMFlka1FXTU15dnVpdTZrandpSGV4Y0Vr</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNTGs2Z0RNSXBVR2F0akhMallvejRzWmhQNmljbkdqM2JoT1pSTkkwUG82REpJVFpTN0NaMnZZRWI5Zm9nS0dJWHBwREJPQ1BGeVlTOGpmTU5HZ1R5Zk9veVUyR2paTTl2SDdkcng3N0pOSWI0QzBLSVR1c2hsVm5DNE42NTZBZ3lUbVFTM08wR2o0cXQ5NUU2X1UxNVdSZW5y">https://news.google.com/rss/articles/CBMioAFBVV95cUxNTGs2Z0RNSXBVR2F0akhMallvejRzWmhQNmljbkdqM2JoT1pSTkkwUG82REpJVFpTN0NaMnZZRWI5Zm9nS0dJWHBwREJPQ1BGeVlTOGpmTU5HZ1R5Zk9veVUyR2paTTl2SDdkcng3N0pOSWI0QzBLSVR1c2hsVm5DNE42NTZBZ3lUbVFTM08wR2o0cXQ5NUU2X1UxNVdSZW5y</a></li>
+
+
+
+<li><a href="https://datacenternews.asia/story/aws-anthropic-bring-claude-on-premises-for-clients">https://datacenternews.asia/story/aws-anthropic-bring-claude-on-premises-for-clients</a></li>
+
+
+
+<li><a href="https://www.ithome.com.tw/news/180990">https://www.ithome.com.tw/news/180990</a></li>
+
+
+
+<li><a href="https://www.geekwire.com/2026/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/">https://www.geekwire.com/2026/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/</a></li>
+
+
+
+<li><a href="https://highload.tech/uk/aws-dozvolyt-zapuskaty-claude-lokalno-na-vlasnyh-serverah/#new_tab">https://highload.tech/uk/aws-dozvolyt-zapuskaty-claude-lokalno-na-vlasnyh-serverah/#new_tab</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA">https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNR1kzYlVzUldIYXNWRU1yNm1mZGFNWG9vVE9aamd2RjdlZ3BnNGJDNGdhVUg3OC1YV2Vmd0FPdHNIcnFKRmJ5WkpaaEY0bDV0YlJUVU1CaTdEUHBmbmdNVnVjZGJ4MFppcXRINW92RW1aekN3QkRGQ3FZMnE3R3JIUUZXZVpaU3k5">https://news.google.com/rss/articles/CBMiiAFBVV95cUxNR1kzYlVzUldIYXNWRU1yNm1mZGFNWG9vVE9aamd2RjdlZ3BnNGJDNGdhVUg3OC1YV2Vmd0FPdHNIcnFKRmJ5WkpaaEY0bDV0YlJUVU1CaTdEUHBmbmdNVnVjZGJ4MFppcXRINW92RW1aekN3QkRGQ3FZMnE3R3JIUUZXZVpaU3k5</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQmp6aVMxSi05MWpMYTBmcGtvb0JjZWVpaHE3dU55U056eWRGWVNwLU1FVkhNMjE2eGpXbmZfRnEyUnpDWVJFUnVWZ1RmQlFfZzZSZjBrdkg0U0xja2NkaGZ3b1pTbnpFTlEtR3NRTHZfSjcwNWF1WjBYdEJGREJZMTdQaTI0T2J3Y0NTRkRDaXBDaVp1ZXBtaFlOeTR1dE90aDk0YTVKZFl5QQ">https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQmp6aVMxSi05MWpMYTBmcGtvb0JjZWVpaHE3dU55U056eWRGWVNwLU1FVkhNMjE2eGpXbmZfRnEyUnpDWVJFUnVWZ1RmQlFfZzZSZjBrdkg0U0xja2NkaGZ3b1pTbnpFTlEtR3NRTHZfSjcwNWF1WjBYdEJGREJZMTdQaTI0T2J3Y0NTRkRDaXBDaVp1ZXBtaFlOeTR1dE90aDk0YTVKZFl5QQ</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5qbGpLMzR2RlFwLVRaNVBBQ3g4aEhMRkZ4SkZ5dkxldWdhLVptZTFZb3JTRFFCOUdQd2EwOFFGMmFvTTNyNGJYbHBxRFhFRmc1Wkp4ZlFwN1ppWFlKZjNJRnRYaXJtZVNLd0ZxNVRsZ1JSSTFpQ2c">https://news.google.com/rss/articles/CBMidkFVX3lxTE5qbGpLMzR2RlFwLVRaNVBBQ3g4aEhMRkZ4SkZ5dkxldWdhLVptZTFZb3JTRFFCOUdQd2EwOFFGMmFvTTNyNGJYbHBxRFhFRmc1Wkp4ZlFwN1ppWFlKZjNJRnRYaXJtZVNLd0ZxNVRsZ1JSSTFpQ2c</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxOTU9xbVVrcml3UG5nN1N6UnlRMGc3SzdUUnc0aWNvbi1BdEl5bG91VjBHSTFTa01NdTh4VHFNV2piOHNPRVNXZUN0M1VBWjdubnNhWmF4ZnR4QUE1TVVYZlJSb3lPMjZMN05idFprRzZNS1pSc2VieWhQV3NzU3pUSm9B">https://news.google.com/rss/articles/CBMiggFBVV95cUxOTU9xbVVrcml3UG5nN1N6UnlRMGc3SzdUUnc0aWNvbi1BdEl5bG91VjBHSTFTa01NdTh4VHFNV2piOHNPRVNXZUN0M1VBWjdubnNhWmF4ZnR4QUE1TVVYZlJSb3lPMjZMN05idFprRzZNS1pSc2VieWhQV3NzU3pUSm9B</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPMGxzazVSRkpWc04zNFQ3ajJUYy1WQlhfRWdlYUtFVXNsWkxyYXc4eG9mNmt2bmNXbVZGWEttbkRJZ3V4VW1YU2tuYzNIY0FSN3Vhb2pyNzBwZV9MdVgtN3FIM01FcklhZjlHV29Zd00td3BVZmdEVkdCNmRKSFlRQ1RrR2J3ZDhEQVVrMVhUeVFKRHhieHVhZFNKUVM1UjJ2Zlo4OE9zN05HN0NVYVFSTW5B">https://news.google.com/rss/articles/CBMisgFBVV95cUxPMGxzazVSRkpWc04zNFQ3ajJUYy1WQlhfRWdlYUtFVXNsWkxyYXc4eG9mNmt2bmNXbVZGWEttbkRJZ3V4VW1YU2tuYzNIY0FSN3Vhb2pyNzBwZV9MdVgtN3FIM01FcklhZjlHV29Zd00td3BVZmdEVkdCNmRKSFlRQ1RrR2J3ZDhEQVVrMVhUeVFKRHhieHVhZFNKUVM1UjJ2Zlo4OE9zN05HN0NVYVFSTW5B</a></li>
+
+
+
+<li><a href="https://habr.com/ru/companies/bothub/articles/1115352/">https://habr.com/ru/companies/bothub/articles/1115352/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGREYWJVN05CNUlxR3hhTFkzRVdlU1FYVkZ6QnQ4Zjlpd25VU3RkeXZ0MjRiQjFCTmJrWEpyVy16OUw5Y3M1SW1KbnRGemdBanJMVThZeVR5NGhTal9uUGhMc08tOGR5WUd4RjlVTUFaSjlGWms1SmtTYlprUDdtSGZjTGdaMHdtVXZsNnJYdVJnak42Z1pzNVhnN3pEemEwWlZpM242S1Vkdw">https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGREYWJVN05CNUlxR3hhTFkzRVdlU1FYVkZ6QnQ4Zjlpd25VU3RkeXZ0MjRiQjFCTmJrWEpyVy16OUw5Y3M1SW1KbnRGemdBanJMVThZeVR5NGhTal9uUGhMc08tOGR5WUd4RjlVTUFaSjlGWms1SmtTYlprUDdtSGZjTGdaMHdtVXZsNnJYdVJnak42Z1pzNVhnN3pEemEwWlZpM242S1Vkdw</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPTmlIWEpyUkRRN2ZacEswYlkzOUlIbzVmb202eFNhX2J2dW9TeTNPMFJBTnk2aEp2c1o1UHNxU0pTQzcwMEtJTTZ6NGxCcS1hYXpkaDE0UXAxa2JPMmlMRTRqTHpXQnh6T1d1eGpTTTZpdk5TcUJxd2l6T2xkQjgwZ2RmZ3lQa0NONnh4LWdOYmY1eklP">https://news.google.com/rss/articles/CBMilAFBVV95cUxPTmlIWEpyUkRRN2ZacEswYlkzOUlIbzVmb202eFNhX2J2dW9TeTNPMFJBTnk2aEp2c1o1UHNxU0pTQzcwMEtJTTZ6NGxCcS1hYXpkaDE0UXAxa2JPMmlMRTRqTHpXQnh6T1d1eGpTTTZpdk5TcUJxd2l6T2xkQjgwZ2RmZ3lQa0NONnh4LWdOYmY1eklP</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxNb3pibHJUaWw1YXV3MjNqSERZZTlWX0pUWWh0MUdoUlNnejNWaEYxd1BKN2tVUVpNZzgzanNIN1RtWUtFZkw2X1lhSzhpZDgxcTgwaExISm93eEtWMDRUUmJ2cncwUEdjRElUVkxMbG1QUUdGQndYWUJMd3BSVjI3ZjlfTWY2blc2NEJsMnN6dWV3cTNpakE">https://news.google.com/rss/articles/CBMilgFBVV95cUxNb3pibHJUaWw1YXV3MjNqSERZZTlWX0pUWWh0MUdoUlNnejNWaEYxd1BKN2tVUVpNZzgzanNIN1RtWUtFZkw2X1lhSzhpZDgxcTgwaExISm93eEtWMDRUUmJ2cncwUEdjRElUVkxMbG1QUUdGQndYWUJMd3BSVjI3ZjlfTWY2blc2NEJsMnN6dWV3cTNpakE</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO">https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO</a></li>
+
+
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPb1V3NmVFcHdmRnhYeUx4b0hENEM1RjZlQ3ZKNTV6RGhDT3RkMlpwdFV4blRpLXd0aUttdV9CN1p4dkk2OXJIZjJkNEstdGlHblFDLUVCbmRJeUpMMUFjdnJvbHljeDFBRU1ISTN5OGZtbjQwbVg3ekM3X29ZZUljNkhhclUzeHVXLTI2MFhkeWJxQzVYUHV3MUtUSloybzg">https://news.google.com/rss/articles/CBMinwFBVV95cUxPb1V3NmVFcHdmRnhYeUx4b0hENEM1RjZlQ3ZKNTV6RGhDT3RkMlpwdFV4blRpLXd0aUttdV9CN1p4dkk2OXJIZjJkNEstdGlHblFDLUVCbmRJeUpMMUFjdnJvbHljeDFBRU1ISTN5OGZtbjQwbVg3ekM3X29ZZUljNkhhclUzeHVXLTI2MFhkeWJxQzVYUHV3MUtUSloybzg</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE9GWWRVdnN1MXgyeXBtemRhN3JJaUVIOW1vQ0o5T3JDQkhMM19ZZnc4dDd4b0pHWlhoaXpGQ29vMi1UQktWdmJ0ZC1WZzQ0cUpnT2c5aw">https://news.google.com/rss/articles/CBMiVEFVX3lxTE9GWWRVdnN1MXgyeXBtemRhN3JJaUVIOW1vQ0o5T3JDQkhMM19ZZnc4dDd4b0pHWlhoaXpGQ29vMi1UQktWdmJ0ZC1WZzQ0cUpnT2c5aw</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFB1ZDBfWnlYM28wYkxrcTNYb2hORzhvdTNuRXJfaHBSVDlCYlM3VDRMV2VmUXRla3o5dml4cDBqTjRKMXFoQXdLZUtSLUc3ekVRanIxeFYtclk5RHpCNTl0TnB2LVVfVUtDbC02MVpUZ04">https://news.google.com/rss/articles/CBMicEFVX3lxTFB1ZDBfWnlYM28wYkxrcTNYb2hORzhvdTNuRXJfaHBSVDlCYlM3VDRMV2VmUXRla3o5dml4cDBqTjRKMXFoQXdLZUtSLUc3ekVRanIxeFYtclk5RHpCNTl0TnB2LVVfVUtDbC02MVpUZ04</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNRmVKT19QVVBiNkgxWjVqU3Q5QmRuN3BTZGdYWDFUVzAzdVBFTUtiOEJJVXhZTVNPa3Q4MWtfd1JZcTgxUkhRaGQtTjh3WF9iUEpoRWUtRld6dzY0cE83eUtvaFhESzVBMUJNUDZTcTlzQVVGYk44VllwdFg4azdRaXhPb0pCd2JlLVdxdFZoekpOTlgyZ0tfSS1FMDc5ZkxwTThCQURvLU55b0NJc01B">https://news.google.com/rss/articles/CBMirwFBVV95cUxNRmVKT19QVVBiNkgxWjVqU3Q5QmRuN3BTZGdYWDFUVzAzdVBFTUtiOEJJVXhZTVNPa3Q4MWtfd1JZcTgxUkhRaGQtTjh3WF9iUEpoRWUtRld6dzY0cE83eUtvaFhESzVBMUJNUDZTcTlzQVVGYk44VllwdFg4azdRaXhPb0pCd2JlLVdxdFZoekpOTlgyZ0tfSS1FMDc5ZkxwTThCQURvLU55b0NJc01B</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxPVC1tamY0RkNSeTRQZ1ktR2FqbGJwdkhfWTUybmpROElSd3JWbndEbDR1UmplZ0dacHNUcE5wSU9laGhpSmMxcmtpN0tYbzU5eUg0MVF5WGFJTjJUVjNWbHNENGJxLXloc1VLbGNkX3R1MFFoUUtZMGJEa3Utc1lSV3R3ckdkUm5XbV9HaWFPeTY">https://news.google.com/rss/articles/CBMikAFBVV95cUxPVC1tamY0RkNSeTRQZ1ktR2FqbGJwdkhfWTUybmpROElSd3JWbndEbDR1UmplZ0dacHNUcE5wSU9laGhpSmMxcmtpN0tYbzU5eUg0MVF5WGFJTjJUVjNWbHNENGJxLXloc1VLbGNkX3R1MFFoUUtZMGJEa3Utc1lSV3R3ckdkUm5XbV9HaWFPeTY</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> datacenterdynamics.com, beinsure.com, techbuzz.ai, oodaloop.com, techcrunch.com, thenextweb.com, chosun.com, siliconangle.com, securities.io, thenewstack.io, newscord.org, theregister.com, appdevelopermagazine.com, theinformation.com, ppc.land, techzine.eu, neoteo.com, geekwire.com, bloomberg.com, aboutamazon.com, datacenternews.asia, habr.com, highload.tech, neowin.net, ithome.com.tw, cnyes.com, ithome.com, nextgov.com</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #1, 28 unique domains, 30 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "date": "2026-12-02T18:29:55.000Z",
+      "domain": "datacenterdynamics.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTEZTVjBGYllraV93U2szcFRVbXExcTNuZUNCR1l6TXptbE5yMkdOLTBtaEtSSGhJWkduN2I0SVBFVllFTVU4LS1QUnpoZm52c2ktSm5aQS1mek95S1hZOHRqUlZyT19hbExVRzQtLXBOaUJMd1E1dTBBSm1fR1pacEJZRmtVbnhaaUIyN25fcHFidnNqb2hqWGlJY2w0TWhVRElCeW9CMl9ieEZDelVuTVZB",
+      "title": "AWS and Anthropic team up to bring Claude to AWS\u2019 on-prem AI offering"
+    },
+    {
+      "date": "2026-12-02T20:22:33.000Z",
+      "domain": "beinsure.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNb3pibHJUaWw1YXV3MjNqSERZZTlWX0pUWWh0MUdoUlNnejNWaEYxd1BKN2tVUVpNZzgzanNIN1RtWUtFZkw2X1lhSzhpZDgxcTgwaExISm93eEtWMDRUUmJ2cncwUEdjRElUVkxMbG1QUUdGQndYWUJMd3BSVjI3ZjlfTWY2blc2NEJsMnN6dWV3cTNpakE",
+      "title": "AWS and Anthropic bring Claude AI models to on-premises data centers"
+    },
+    {
+      "date": "2026-12-02T14:34:56.000Z",
+      "domain": "techbuzz.ai",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTmlIWEpyUkRRN2ZacEswYlkzOUlIbzVmb202eFNhX2J2dW9TeTNPMFJBTnk2aEp2c1o1UHNxU0pTQzcwMEtJTTZ6NGxCcS1hYXpkaDE0UXAxa2JPMmlMRTRqTHpXQnh6T1d1eGpTTTZpdk5TcUJxd2l6T2xkQjgwZ2RmZ3lQa0NONnh4LWdOYmY1eklP",
+      "title": "AWS Brings Claude On-Premises in Anthropic Deal Expansion"
+    },
+    {
+      "date": "2026-12-02T16:30:48.000Z",
+      "domain": "oodaloop.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMGxzazVSRkpWc04zNFQ3ajJUYy1WQlhfRWdlYUtFVXNsWkxyYXc4eG9mNmt2bmNXbVZGWEttbkRJZ3V4VW1YU2tuYzNIY0FSN3Vhb2pyNzBwZV9MdVgtN3FIM01FcklhZjlHV29Zd00td3BVZmdEVkdCNmRKSFlRQ1RrR2J3ZDhEQVVrMVhUeVFKRHhieHVhZFNKUVM1UjJ2Zlo4OE9zN05HN0NVYVFSTW5B",
+      "title": "AWS Is Making Anthropic\u2019s Claude Available On-Premises for the First Time"
+    },
+    {
+      "date": "2026-12-02T14:00:00.000Z",
+      "domain": "techcrunch.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGREYWJVN05CNUlxR3hhTFkzRVdlU1FYVkZ6QnQ4Zjlpd25VU3RkeXZ0MjRiQjFCTmJrWEpyVy16OUw5Y3M1SW1KbnRGemdBanJMVThZeVR5NGhTal9uUGhMc08tOGR5WUd4RjlVTUFaSjlGWms1SmtTYlprUDdtSGZjTGdaMHdtVXZsNnJYdVJnak42Z1pzNVhnN3pEemEwWlZpM242S1Vkdw",
+      "title": "AWS is making Anthropic Claude available on-premises for the first time"
+    },
+    {
+      "date": "2026-12-02T16:42:57.000Z",
+      "domain": "thenextweb.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB1ZDBfWnlYM28wYkxrcTNYb2hORzhvdTNuRXJfaHBSVDlCYlM3VDRMV2VmUXRla3o5dml4cDBqTjRKMXFoQXdLZUtSLUc3ekVRanIxeFYtclk5RHpCNTl0TnB2LVVfVUtDbC02MVpUZ04",
+      "title": "AWS will run Anthropic\u2019s Claude on-premises in customers\u2019 data centres"
+    },
+    {
+      "date": "2026-12-02T22:38:35.000Z",
+      "domain": "chosun.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNR1kzYlVzUldIYXNWRU1yNm1mZGFNWG9vVE9aamd2RjdlZ3BnNGJDNGdhVUg3OC1YV2Vmd0FPdHNIcnFKRmJ5WkpaaEY0bDV0YlJUVU1CaTdEUHBmbmdNVnVjZGJ4MFppcXRINW92RW1aekN3QkRGQ3FZMnE3R3JIUUZXZVpaU3k5",
+      "title": "AWS and Anthropic Expand Claude to Company Data Centers"
+    },
+    {
+      "date": "2026-12-02T14:00:00.000Z",
+      "domain": "siliconangle.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRmVKT19QVVBiNkgxWjVqU3Q5QmRuN3BTZGdYWDFUVzAzdVBFTUtiOEJJVXhZTVNPa3Q4MWtfd1JZcTgxUkhRaGQtTjh3WF9iUEpoRWUtRld6dzY0cE83eUtvaFhESzVBMUJNUDZTcTlzQVVGYk44VllwdFg4azdRaXhPb0pCd2JlLVdxdFZoekpOTlgyZ0tfSS1FMDc5ZkxwTThCQURvLU55b0NJc01B",
+      "title": "AWS and Anthropic bring frontier AI to customers\u2019 on-premises environments"
+    },
+    {
+      "date": "2026-12-02T16:54:33.000Z",
+      "domain": "securities.io",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVC1tamY0RkNSeTRQZ1ktR2FqbGJwdkhfWTUybmpROElSd3JWbndEbDR1UmplZ0dacHNUcE5wSU9laGhpSmMxcmtpN0tYbzU5eUg0MVF5WGFJTjJUVjNWbHNENGJxLXloc1VLbGNkX3R1MFFoUUtZMGJEa3Utc1lSV3R3ckdkUm5XbV9HaWFPeTY",
+      "title": "AWS Brings Claude To Customer Data Centers With AI Factories"
+    },
+    {
+      "date": "2026-12-02T14:04:25.000Z",
+      "domain": "thenewstack.io",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9GWWRVdnN1MXgyeXBtemRhN3JJaUVIOW1vQ0o5T3JDQkhMM19ZZnc4dDd4b0pHWlhoaXpGQ29vMi1UQktWdmJ0ZC1WZzQ0cUpnT2c5aw",
+      "title": "Anthropic\u2019s Claude goes on-prem for the first time, locked in an AWS cage"
+    },
+    {
+      "date": "2026-12-02T23:21:38.000Z",
+      "domain": "newscord.org",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOUGp1NS1JLXR0TmFGMm1iU2RBQXZLY0FiX1JUaTg0QXlaYktUQWdWOWo4RVduWDdUcEtucGk0dkpPN2hieGx3LUd0cWtiZllMdUNuOG5mZkMxMkttREx4WUtXd0UzckxFUUhoQnBzSlFoaUxrVkJwQUFTaTF1bWtYVkRicGxXMUlIbXFJRXpaaHdzSWZOVnVmZ1FYYlJRbnR0dHRySjJldGltWTFhazNWakozenJpSTRnekNxX08zdVR6dy1yWlVxRk1vVDJuS3QxUmJGRXlDcEs2YXlNUHBoQWptWGI3X2h5SEE",
+      "title": "AWS and Anthropic Expand Partnership for Claude Inference Inside Customer Data Centers: how 8 outlets framed it"
+    },
+    {
+      "date": "2026-12-02T18:41:14.000Z",
+      "domain": "theregister.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNM05CazlEanp2WUJRS1hJLUFWbk54WFY3dFI0WUZHc0hFa2JWaDNFVFctZUhxRmw1WWZaMXNvdVNwYzJDWGJwcERWbzZ3Q0E5akJqdnc3LW9rQjlVLTk0ODBvRkF6cDE1QUNLNTVraTZqd0I2VzMyWmtuLUNwdnRFM0tReUJTa2xaNjl2RU5MdXBIenN1dHQ2SkFOSTg2ZFlqTTh1VlAxeVpSRGx4dklVaHk5WEFzVHdvaVdrNGpFaW9fMzVsbl9PcVdfN0x3ZUdLSW9KdXhwdVJiMEk",
+      "title": "AWS will let you run Claude on-prem so you don\u0027t have to trust Anthropic with your data"
+    },
+    {
+      "date": "2026-12-02T21:57:00.000Z",
+      "domain": "siliconangle.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORUM0N0dKUGtobkp3ZDFsVzVDZlhqS1d0aFF1OTdCeloyb2VHODVHeEx4aUc0N3dCRlRyZVpNVTdpa29tbURzMWl4YW1CbV9UcjB6WGZJN05GTHJ1TzlXRnFjQ1FpWHZXTXZOWUtUR2JuRDlYUzlJMGMwN0RBM29tWldTV3VnU01xVjQtd21ldHhXR2p6dS1rTm9KblZ6aFVwVWxXb09iQWY0THhhRkszSXdSMUJmYVFHMFlka1FXTU15dnVpdTZrandpSGV4Y0Vr",
+      "title": "AWS builds out AI strategy with data management, context and on-prem Anthropic"
+    },
+    {
+      "date": "2026-12-02T15:46:09.000Z",
+      "domain": "appdevelopermagazine.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPb1V3NmVFcHdmRnhYeUx4b0hENEM1RjZlQ3ZKNTV6RGhDT3RkMlpwdFV4blRpLXd0aUttdV9CN1p4dkk2OXJIZjJkNEstdGlHblFDLUVCbmRJeUpMMUFjdnJvbHljeDFBRU1ISTN5OGZtbjQwbVg3ekM3X29ZZUljNkhhclUzeHVXLTI2MFhkeWJxQzVYUHV3MUtUSloybzg",
+      "title": "Claude Runs On Premises With AWS AI Factories and Managed Agents"
+    },
+    {
+      "date": "2026-12-02T22:18:00.000Z",
+      "domain": "theinformation.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVUxlSDdFMGVqUTk5bVptUnNiRU5LT2JlTFNKaDZwWG5uMEMwcmRjcFpDMVotZVUzS201TWdhQjR0eWZTOGR5YzRRRTdDdE5TTXRHYmJ6Tk1SWDNtdl85NFhIRHpvWHRUUEdqZHktSWxQNmNvV2lsUGZ2aWhNeTVveWU1WTFrOEd1c0dCdk4zQThZVEdYMEVPdGcwd251dDVX",
+      "title": "AWS Helps OpenAI and Anthropic Models Run in Private Data Centers"
+    },
+    {
+      "date": "2026-12-02T21:35:49.000Z",
+      "domain": "ppc.land",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5qbGpLMzR2RlFwLVRaNVBBQ3g4aEhMRkZ4SkZ5dkxldWdhLVptZTFZb3JTRFFCOUdQd2EwOFFGMmFvTTNyNGJYbHBxRFhFRmc1Wkp4ZlFwN1ppWFlKZjNJRnRYaXJtZVNLd0ZxNVRsZ1JSSTFpQ2c",
+      "title": "AWS puts Claude inside customers\u0027 own data centres"
+    },
+    {
+      "date": "2026-12-02T15:53:17.000Z",
+      "domain": "techzine.eu",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTGs2Z0RNSXBVR2F0akhMallvejRzWmhQNmljbkdqM2JoT1pSTkkwUG82REpJVFpTN0NaMnZZRWI5Zm9nS0dJWHBwREJPQ1BGeVlTOGpmTU5HZ1R5Zk9veVUyR2paTTl2SDdkcng3N0pOSWI0QzBLSVR1c2hsVm5DNE42NTZBZ3lUbVFTM08wR2o0cXQ5NUU2X1UxNVdSZW5y",
+      "title": "AWS takes Claude on-premises for the first time"
+    },
+    {
+      "date": "2026-12-02T18:58:14.000Z",
+      "domain": "neoteo.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTU9xbVVrcml3UG5nN1N6UnlRMGc3SzdUUnc0aWNvbi1BdEl5bG91VjBHSTFTa01NdTh4VHFNV2piOHNPRVNXZUN0M1VBWjdubnNhWmF4ZnR4QUE1TVVYZlJSb3lPMjZMN05idFprRzZNS1pSc2VieWhQV3NzU3pUSm9B",
+      "title": "Claude on-premises through AWS: timeline and pricing"
+    },
+    {
+      "date": "2026-12-02T17:21:39.000Z",
+      "domain": "geekwire.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO",
+      "title": "AWS brings Claude on-premises, racing Microsoft and Google for customers that can\u0027t use the cloud"
+    },
+    {
+      "date": "2026-12-02T14:11:11.000Z",
+      "domain": "bloomberg.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQmp6aVMxSi05MWpMYTBmcGtvb0JjZWVpaHE3dU55U056eWRGWVNwLU1FVkhNMjE2eGpXbmZfRnEyUnpDWVJFUnVWZ1RmQlFfZzZSZjBrdkg0U0xja2NkaGZ3b1pTbnpFTlEtR3NRTHZfSjcwNWF1WjBYdEJGREJZMTdQaTI0T2J3Y0NTRkRDaXBDaVp1ZXBtaFlOeTR1dE90aDk0YTVKZFl5QQ",
+      "title": "Watch Anthropic Expands AWS Partnership With New AI Tools"
+    },
+    {
+      "date": "2026-12-02T14:00:05.000Z",
+      "domain": "aboutamazon.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA",
+      "title": "AWS and Anthropic extend partnership to help even more organizations expand their use of AI"
+    },
+    {
+      "author": "Joseph Gabriel Lagonsin",
+      "date": "2026-12-03T04:30:00.000Z",
+      "domain": "datacenternews.asia",
+      "image": "",
+      "image_caption": "",
+      "link": "https://datacenternews.asia/story/aws-anthropic-bring-claude-on-premises-for-clients",
+      "title": "AWS \u0026 Anthropic bring Claude on-premises for clients"
+    },
+    {
+      "author": "Todd Bishop",
+      "date": "2026-12-02T17:21:39.000Z",
+      "domain": "geekwire.com",
+      "image": "https://kagiproxy.com/img/OoiBlmvjUy7E59tG7KMBC8E7clwE_OAFKGRnptb-0AnIO2CONJzE2jxCx9shyROTTMc72SWqbT7QVnY13CrpkPfRuXnEHz5CLooCj20Cv6sCRqQXKak5exG1UBcixyQbYHFRjAt-5jQVGzSf59FBYC0Wbrs",
+      "image_caption": "",
+      "link": "https://www.geekwire.com/2026/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/",
+      "title": "AWS brings Claude on-premises, racing Microsoft and Google for customers that can\u2019t use the cloud"
+    },
+    {
+      "author": "DashaPasha (BotHub)",
+      "date": "2026-12-03T07:04:43.000Z",
+      "domain": "habr.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://habr.com/ru/companies/bothub/articles/1115352/",
+      "title": "Claude \u0442\u0435\u043f\u0435\u0440\u044c on-prem. \u041d\u043e \u043f\u043e\u043d\u0430\u0434\u043e\u0431\u0438\u0442\u0441\u044f \u0434\u0430\u0442\u0430-\u0446\u0435\u043d\u0442\u0440 \u043e\u0442 AWS"
+    },
+    {
+      "author": "\u0421\u0438\u043c\u0430\u0433\u0438\u043d \u0414\u043c\u0438\u0442\u0440\u0438\u0439",
+      "date": "2026-12-03T06:41:18.000Z",
+      "domain": "highload.tech",
+      "image": "",
+      "image_caption": "",
+      "link": "https://highload.tech/uk/aws-dozvolyt-zapuskaty-claude-lokalno-na-vlasnyh-serverah/#new_tab",
+      "title": "AWS \u0434\u043e\u0437\u0432\u043e\u043b\u0438\u0442\u044c \u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0442\u0438 Claude \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u043e \u043d\u0430 \u0432\u043b\u0430\u0441\u043d\u0438\u0445 \u0441\u0435\u0440\u0432\u0435\u0440\u0430\u0445"
+    },
+    {
+      "author": "Aminu Abdullahi",
+      "date": "2026-12-02T19:44:02.000Z",
+      "domain": "neowin.net",
+      "image": "https://kagiproxy.com/img/ImG2ugroK-FVIDtjgxJQGdO5dl5oH8sbEk7F81ERwbTZvxH515RaJSx6aWol-AV4SDTpdwlV1bzn_07QsXdPGZK19XW9OjhgHPIeXNMRF206tj5TT73DaT-CMJPGRp2KNUjMDvg0TDdS6qqP-djxWj_Z137BUQTEfGYDmTt0",
+      "image_caption": "",
+      "link": "https://www.neowin.net/news/enterprises-can-now-run-anthropics-claude-inside-their-own-data-centers/",
+      "title": "Enterprises can now run Anthropic\u0027s Claude inside their own data centers"
+    },
+    {
+      "author": "\u9673\u66c9\u8389",
+      "date": "2026-12-03T03:43:01.000Z",
+      "domain": "ithome.com.tw",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.ithome.com.tw/news/180990",
+      "title": "AWS\u9996\u5ea6\u652f\u63f4Anthropic\u53caOpenAI\u6a21\u578b\u5730\u7aef\u90e8\u7f72"
+    },
+    {
+      "author": "\u9245\u4ea8\u7db2\u7de8\u8b6f\u8a31\u5bb6\u83ef",
+      "date": "2026-12-03T00:20:05.000Z",
+      "domain": "cnyes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.cnyes.com/news/id/6678852",
+      "title": "\u5730\u7aefAI\u5927\u6230\u958b\u6253\uff01AWS\u628aClaude\u642c\u9032\u5ba2\u6236\u8cc7\u6599\u4e2d\u5fc3 \u9280\u884c\u653f\u5e9c\u514d\u4e0a\u516c\u6709\u96f2 \u63d0\u793a\u8a5e\u4e0d\u51fa\u5927\u9580"
+    },
+    {
+      "date": "2026-12-03T07:00:28.000Z",
+      "domain": "ithome.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.ithome.com/1/036/266.htm",
+      "title": "\u4e9a\u9a6c\u900a\u4e0e Anthropic\u3001OpenAI \u5408\u4f5c\uff0c\u5ba2\u6237\u53ef\u5728\u81ea\u6709\u6570\u636e\u4e2d\u5fc3\u90e8\u7f72\u5148\u8fdb\u6a21\u578b"
+    },
+    {
+      "date": "2026-12-02T14:00:00.000Z",
+      "domain": "nextgov.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQSkx5bTFOX1I1dXFsVE9Tdm5VRnl6V2tFRGFob1RFSnJNVXZGU0UxS0N2WWxzbzBFamhLTy03eXNid0ZIWWQ3QkstOU0yNkJiMUFMOGxFVGY5NjdOTFhFNkNGSklQOVNoNkMwR0FxeVRlQ18zb0xlSTFPUUxSdlF3M1M0UjNMVGlBd3B0NmpUdXhHUklPeW95aVlNY29jdjhkbWtmcHc2NDUxTGFLd3Q4Z2dtdTRCVEV6c3kydW9hNUxtSFRhMl9JUmcyQ3hrWngzVjRVbzFGMTlHVzBXTDVV",
+      "title": "AWS brings Claude on-site at customer facilities, marking a potential boost for federal clients"
+    }
+  ],
+  "business_angle": [
+    "The infrastructure service could attract customers that avoid public-cloud inference, but the size of that market remains unclear, according to the reporting [theinformation.com#1]."
+  ],
+  "category": "AI",
+  "cluster_number": 1,
+  "did_you_know": "",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=datacenterdynamics.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "datacenterdynamics.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=beinsure.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "beinsure.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techbuzz.ai\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techbuzz.ai"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=oodaloop.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "oodaloop.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techcrunch.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techcrunch.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thenextweb.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thenextweb.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=chosun.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "chosun.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=siliconangle.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "siliconangle.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=securities.io\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "securities.io"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thenewstack.io\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thenewstack.io"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=newscord.org\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "newscord.org"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=theregister.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "theregister.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=appdevelopermagazine.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "appdevelopermagazine.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=theinformation.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "theinformation.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ppc.land\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ppc.land"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techzine.eu\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techzine.eu"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=neoteo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "neoteo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=geekwire.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "geekwire.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=bloomberg.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "bloomberg.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aboutamazon.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aboutamazon.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=datacenternews.asia\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "datacenternews.asia"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=habr.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "habr.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=highload.tech\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "highload.tech"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=neowin.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "neowin.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ithome.com.tw\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ithome.com.tw"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cnyes.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "cnyes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ithome.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ithome.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nextgov.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "nextgov.com"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\ud83d\udda5\ufe0f",
+  "feed_category": "AI",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "Amazon said earlier in 2026 that it would invest up to an additional $25 billion in Anthropic and provide more computing capacity [siliconangle.com#2].",
+  "humanitarian_impact": "",
+  "industry_impact": [
+    "Cloud competition and partnerships: Google and Microsoft have invested in Anthropic and, like AWS, sell Claude through their cloud services [geekwire.com#1]."
+  ],
+  "international_reactions": [],
+  "item_category": "Enterprise Ai",
+  "key_players": [],
+  "location": "Las Vegas, NV, United States",
+  "number_of_titles": 30,
+  "perspectives": [
+    {
+      "sources": [
+        {
+          "name": "About Amazon",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA"
+        }
+      ],
+      "text": "Forlex: Co-CEO and CTO Daniel Bichuetti said Brazilian law firms\u2019 confidentiality and data-protection obligations require many to keep sensitive client information in their own data centers [aboutamazon.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "About Amazon",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA"
+        }
+      ],
+      "text": "Petrobras: Head of cloud architecture Fabiano Sanches said the company is exploring AI Factories to bring cloud capabilities and AI into its data centers while meeting its digital-sovereignty requirements [aboutamazon.com#1]."
+    }
+  ],
+  "primary_image": {
+    "caption": "",
+    "credit": "geekwire.com",
+    "link": "https://www.geekwire.com/2026/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/",
+    "url": "https://kagiproxy.com/img/LseUZluJzB-dwC6UzjQIzQLPEA2Lc-ELBWlN0B33XnBtV8XBldBGIxN9nBdClqywM2oq3Vt6oGD7p4oBrI9OmST95XQp1pMCMPjrMLB6ZV4khPfu1C-mt12F0_UOowDLlHdFJZwqCt50JLgSEN9FDA1IPis"
+  },
+  "published": "2026-12-03T12:00:11.473Z",
+  "quote": "We see AWS AI Factories as an important opportunity to build the sovereign infrastructure we need in T\u00fcrkiye to help shape the future of AI-powered banking in our region",
+  "quote_attribution": "About Amazon",
+  "quote_author": "G\u00f6khan G\u00f6k\u00e7ay, executive vice president at Akbank",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVUxlSDdFMGVqUTk5bVptUnNiRU5LT2JlTFNKaDZwWG5uMEMwcmRjcFpDMVotZVUzS201TWdhQjR0eWZTOGR5YzRRRTdDdE5TTXRHYmJ6Tk1SWDNtdl85NFhIRHpvWHRUUEdqZHktSWxQNmNvV2lsUGZ2aWhNeTVveWU1WTFrOEd1c0dCdk4zQThZVEdYMEVPdGcwd251dDVX",
+    "https://news.cnyes.com/news/id/6678852",
+    "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNM05CazlEanp2WUJRS1hJLUFWbk54WFY3dFI0WUZHc0hFa2JWaDNFVFctZUhxRmw1WWZaMXNvdVNwYzJDWGJwcERWbzZ3Q0E5akJqdnc3LW9rQjlVLTk0ODBvRkF6cDE1QUNLNTVraTZqd0I2VzMyWmtuLUNwdnRFM0tReUJTa2xaNjl2RU5MdXBIenN1dHQ2SkFOSTg2ZFlqTTh1VlAxeVpSRGx4dklVaHk5WEFzVHdvaVdrNGpFaW9fMzVsbl9PcVdfN0x3ZUdLSW9KdXhwdVJiMEk",
+    "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQSkx5bTFOX1I1dXFsVE9Tdm5VRnl6V2tFRGFob1RFSnJNVXZGU0UxS0N2WWxzbzBFamhLTy03eXNid0ZIWWQ3QkstOU0yNkJiMUFMOGxFVGY5NjdOTFhFNkNGSklQOVNoNkMwR0FxeVRlQ18zb0xlSTFPUUxSdlF3M1M0UjNMVGlBd3B0NmpUdXhHUklPeW95aVlNY29jdjhkbWtmcHc2NDUxTGFLd3Q4Z2dtdTRCVEV6c3kydW9hNUxtSFRhMl9JUmcyQ3hrWngzVjRVbzFGMTlHVzBXTDVV",
+    "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOUGp1NS1JLXR0TmFGMm1iU2RBQXZLY0FiX1JUaTg0QXlaYktUQWdWOWo4RVduWDdUcEtucGk0dkpPN2hieGx3LUd0cWtiZllMdUNuOG5mZkMxMkttREx4WUtXd0UzckxFUUhoQnBzSlFoaUxrVkJwQUFTaTF1bWtYVkRicGxXMUlIbXFJRXpaaHdzSWZOVnVmZ1FYYlJRbnR0dHRySjJldGltWTFhazNWakozenJpSTRnekNxX08zdVR6dy1yWlVxRk1vVDJuS3QxUmJGRXlDcEs2YXlNUHBoQWptWGI3X2h5SEE",
+    "https://www.ithome.com/1/036/266.htm",
+    "https://www.neowin.net/news/enterprises-can-now-run-anthropics-claude-inside-their-own-data-centers/",
+    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORUM0N0dKUGtobkp3ZDFsVzVDZlhqS1d0aFF1OTdCeloyb2VHODVHeEx4aUc0N3dCRlRyZVpNVTdpa29tbURzMWl4YW1CbV9UcjB6WGZJN05GTHJ1TzlXRnFjQ1FpWHZXTXZOWUtUR2JuRDlYUzlJMGMwN0RBM29tWldTV3VnU01xVjQtd21ldHhXR2p6dS1rTm9KblZ6aFVwVWxXb09iQWY0THhhRkszSXdSMUJmYVFHMFlka1FXTU15dnVpdTZrandpSGV4Y0Vr",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTGs2Z0RNSXBVR2F0akhMallvejRzWmhQNmljbkdqM2JoT1pSTkkwUG82REpJVFpTN0NaMnZZRWI5Zm9nS0dJWHBwREJPQ1BGeVlTOGpmTU5HZ1R5Zk9veVUyR2paTTl2SDdkcng3N0pOSWI0QzBLSVR1c2hsVm5DNE42NTZBZ3lUbVFTM08wR2o0cXQ5NUU2X1UxNVdSZW5y",
+    "https://datacenternews.asia/story/aws-anthropic-bring-claude-on-premises-for-clients",
+    "https://www.ithome.com.tw/news/180990",
+    "https://www.geekwire.com/2026/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/",
+    "https://highload.tech/uk/aws-dozvolyt-zapuskaty-claude-lokalno-na-vlasnyh-serverah/#new_tab",
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQXRFa2JVZHZidS0tOUdqeDlZVktDSzBTQ2RGOElrbEw1M0hVbzNSWEhDNVlac1diRjBmeTFXODJXaWxEQ2NFd1YtNVlBa3owZlMtTnVIWmQ2NDJPcHgzTXY2R3RPR2tzdG9uTWdMdDNjX2dvNnlXQnR4aDNSQVZqZTFFYUtpd2daTEJ5OA",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNR1kzYlVzUldIYXNWRU1yNm1mZGFNWG9vVE9aamd2RjdlZ3BnNGJDNGdhVUg3OC1YV2Vmd0FPdHNIcnFKRmJ5WkpaaEY0bDV0YlJUVU1CaTdEUHBmbmdNVnVjZGJ4MFppcXRINW92RW1aekN3QkRGQ3FZMnE3R3JIUUZXZVpaU3k5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQmp6aVMxSi05MWpMYTBmcGtvb0JjZWVpaHE3dU55U056eWRGWVNwLU1FVkhNMjE2eGpXbmZfRnEyUnpDWVJFUnVWZ1RmQlFfZzZSZjBrdkg0U0xja2NkaGZ3b1pTbnpFTlEtR3NRTHZfSjcwNWF1WjBYdEJGREJZMTdQaTI0T2J3Y0NTRkRDaXBDaVp1ZXBtaFlOeTR1dE90aDk0YTVKZFl5QQ",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE5qbGpLMzR2RlFwLVRaNVBBQ3g4aEhMRkZ4SkZ5dkxldWdhLVptZTFZb3JTRFFCOUdQd2EwOFFGMmFvTTNyNGJYbHBxRFhFRmc1Wkp4ZlFwN1ppWFlKZjNJRnRYaXJtZVNLd0ZxNVRsZ1JSSTFpQ2c",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTU9xbVVrcml3UG5nN1N6UnlRMGc3SzdUUnc0aWNvbi1BdEl5bG91VjBHSTFTa01NdTh4VHFNV2piOHNPRVNXZUN0M1VBWjdubnNhWmF4ZnR4QUE1TVVYZlJSb3lPMjZMN05idFprRzZNS1pSc2VieWhQV3NzU3pUSm9B",
+    "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMGxzazVSRkpWc04zNFQ3ajJUYy1WQlhfRWdlYUtFVXNsWkxyYXc4eG9mNmt2bmNXbVZGWEttbkRJZ3V4VW1YU2tuYzNIY0FSN3Vhb2pyNzBwZV9MdVgtN3FIM01FcklhZjlHV29Zd00td3BVZmdEVkdCNmRKSFlRQ1RrR2J3ZDhEQVVrMVhUeVFKRHhieHVhZFNKUVM1UjJ2Zlo4OE9zN05HN0NVYVFSTW5B",
+    "https://habr.com/ru/companies/bothub/articles/1115352/",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeGREYWJVN05CNUlxR3hhTFkzRVdlU1FYVkZ6QnQ4Zjlpd25VU3RkeXZ0MjRiQjFCTmJrWEpyVy16OUw5Y3M1SW1KbnRGemdBanJMVThZeVR5NGhTal9uUGhMc08tOGR5WUd4RjlVTUFaSjlGWms1SmtTYlprUDdtSGZjTGdaMHdtVXZsNnJYdVJnak42Z1pzNVhnN3pEemEwWlZpM242S1Vkdw",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTmlIWEpyUkRRN2ZacEswYlkzOUlIbzVmb202eFNhX2J2dW9TeTNPMFJBTnk2aEp2c1o1UHNxU0pTQzcwMEtJTTZ6NGxCcS1hYXpkaDE0UXAxa2JPMmlMRTRqTHpXQnh6T1d1eGpTTTZpdk5TcUJxd2l6T2xkQjgwZ2RmZ3lQa0NONnh4LWdOYmY1eklP",
+    "https://news.google.com/rss/articles/CBMilgFBVV95cUxNb3pibHJUaWw1YXV3MjNqSERZZTlWX0pUWWh0MUdoUlNnejNWaEYxd1BKN2tVUVpNZzgzanNIN1RtWUtFZkw2X1lhSzhpZDgxcTgwaExISm93eEtWMDRUUmJ2cncwUEdjRElUVkxMbG1QUUdGQndYWUJMd3BSVjI3ZjlfTWY2blc2NEJsMnN6dWV3cTNpakE",
+    "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcDViMG5LSDZnMndMYzkxX3BWS2t6QXlwVldRWDVzZkdtbDI2TmZCZFZMdWc1dUFDQjFPb0pUUnNHaEI5MEdMeWJoRlJWbnVxV1dRaGhxeE1iY1FISm5YWmdsN3RiUzY1TjBxZmVhQWJrdGZBQklvNGYxNEdNV2dRWWVNbldETkJwaWVQcXRaaFpMM1M5RVR5X0xXTGxkSGxLSUp6cE9mNG1xWHlvZTNGb0NSSEhsUHN0WU5Cd01oMERlRlhO",
+    "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTEZTVjBGYllraV93U2szcFRVbXExcTNuZUNCR1l6TXptbE5yMkdOLTBtaEtSSGhJWkduN2I0SVBFVllFTVU4LS1QUnpoZm52c2ktSm5aQS1mek95S1hZOHRqUlZyT19hbExVRzQtLXBOaUJMd1E1dTBBSm1fR1pacEJZRmtVbnhaaUIyN25fcHFidnNqb2hqWGlJY2w0TWhVRElCeW9CMl9ieEZDelVuTVZB",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxPb1V3NmVFcHdmRnhYeUx4b0hENEM1RjZlQ3ZKNTV6RGhDT3RkMlpwdFV4blRpLXd0aUttdV9CN1p4dkk2OXJIZjJkNEstdGlHblFDLUVCbmRJeUpMMUFjdnJvbHljeDFBRU1ISTN5OGZtbjQwbVg3ekM3X29ZZUljNkhhclUzeHVXLTI2MFhkeWJxQzVYUHV3MUtUSloybzg",
+    "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9GWWRVdnN1MXgyeXBtemRhN3JJaUVIOW1vQ0o5T3JDQkhMM19ZZnc4dDd4b0pHWlhoaXpGQ29vMi1UQktWdmJ0ZC1WZzQ0cUpnT2c5aw",
+    "https://news.google.com/rss/articles/CBMicEFVX3lxTFB1ZDBfWnlYM28wYkxrcTNYb2hORzhvdTNuRXJfaHBSVDlCYlM3VDRMV2VmUXRla3o5dml4cDBqTjRKMXFoQXdLZUtSLUc3ekVRanIxeFYtclk5RHpCNTl0TnB2LVVfVUtDbC02MVpUZ04",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRmVKT19QVVBiNkgxWjVqU3Q5QmRuN3BTZGdYWDFUVzAzdVBFTUtiOEJJVXhZTVNPa3Q4MWtfd1JZcTgxUkhRaGQtTjh3WF9iUEpoRWUtRld6dzY0cE83eUtvaFhESzVBMUJNUDZTcTlzQVVGYk44VllwdFg4azdRaXhPb0pCd2JlLVdxdFZoekpOTlgyZ0tfSS1FMDc5ZkxwTThCQURvLU55b0NJc01B",
+    "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVC1tamY0RkNSeTRQZ1ktR2FqbGJwdkhfWTUybmpROElSd3JWbndEbDR1UmplZ0dacHNUcE5wSU9laGhpSmMxcmtpN0tYbzU5eUg0MVF5WGFJTjJUVjNWbHNENGJxLXloc1VLbGNkX3R1MFFoUUtZMGJEa3Utc1lSV3R3ckdkUm5XbV9HaWFPeTY"
+  ],
+  "suggested_qna": [
+    {
+      "answer": "AWS first assesses the site and configuration; the customer must provide a ready data center and power. AWS estimates about three to six months from site handover, depending on complexity and component availability [neoteo.com#1].",
+      "question": "What would a customer need to do before an AI Factory could be installed?"
+    }
+  ],
+  "summary": "Amazon Web Services and Anthropic announced on Dec. 2 that companies can run Claude inside their own data centers through AWS AI Factories and the Amazon Bedrock service. Customers supply the site and power, while AWS installs and operates the AI infrastructure. Customers do not install or operate the software themselves [aboutamazon.com#1][techcrunch.com#1][thenextweb.com#1].\n\nThe offering targets organizations whose rules or internal policies restrict sending sensitive information to public cloud systems. AWS says its Nitro v7 isolation and Bedrock controls keep inference inside the customer\u2019s security perimeter, prevent operator access to prompts and outputs, and bar AWS and model providers from using customer content to train models [aboutamazon.com#1][theregister.com#1]. Turkish bank Akbank and Brazilian legal technology firm Forlex are among the organizations interested; Brazil\u2019s state-controlled energy company Petrobras is evaluating technical feasibility and costs [aboutamazon.com#1][geekwire.com#1].\n\nThe companies also made Claude Managed Agents for Amazon Bedrock available in preview. It is a separate AWS-operated agent service, not the on-premises model installation; AWS says agent tools and code remain in customers\u2019 AWS accounts [aboutamazon.com#1][geekwire.com#1]. The companies have not identified a federal customer or government security approval for the on-site option. Its near-term availability to U.S. agencies remains unclear [nextgov.com#1].",
+  "talking_points": [
+    "Model access: Customers can access Claude Opus, Sonnet, Haiku and Fable through Bedrock; Claude Code and Claude Cowork can also use the on-site models. Fable availability is limited in some regions [aboutamazon.com#1][siliconangle.com#1].",
+    "Site requirements: The New Stack estimated that an AI Factory may require 5\u201310 megawatts of power. The deployment is designed for a data center, not a single server [techzine.eu#1].",
+    "Pricing details: AWS says it sets AI Factory infrastructure pricing after an initial assessment, with costs varying by site and configuration; Anthropic\u2019s on-premises model pricing was not disclosed [neoteo.com#1][cnyes.com#1].",
+    "Agent preview: Claude Managed Agents is in preview across 14 AWS Regions. Customers pay for model and AWS resource use rather than a separate agent-service fee [geekwire.com#1][thenextweb.com#1].",
+    "Deployment contrast: Google\u2019s Gemini option runs on the air-gapped version of Google Distributed Cloud, while AWS runs a partner\u2019s model on AWS-managed hardware at a customer site [techzine.eu#1]."
+  ],
+  "technical_details": [
+    "Agent memory and permissions: For Claude Managed Agents, Bedrock stores memory and session histories, while AWS Identity and Access Management controls the agent\u2019s access. The agent\u2019s tools and the code it executes remain in the customer\u2019s AWS account [thenextweb.com#1][datacenternews.asia#1]."
+  ],
+  "timeline": [
+    {
+      "content": "Google made Gemini available inside customer data centers [geekwire.com#1]",
+      "date": "August 2025",
+      "date_iso": "2025-08"
+    },
+    {
+      "content": "AWS introduced its managed AI Factory infrastructure [securities.io#1]",
+      "date": "December 2025",
+      "date_iso": "2025-12"
+    },
+    {
+      "content": "OpenAI agents gained a similar Bedrock service, Next Web reported [thenextweb.com#1]",
+      "date": "September 2026",
+      "date_iso": "2026-09"
+    },
+    {
+      "content": "AWS and Anthropic announced on-site Claude inference at re:Invent [aboutamazon.com#1][techcrunch.com#1]",
+      "date": "2 December 2026",
+      "date_iso": "2026-12-02"
+    }
+  ],
+  "title": "AWS brings Claude inference into customer data centers for regulated workloads",
+  "travel_advisory": "",
+  "unique_domains": 28,
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTEZTVjBGYllraV93U2szcFRVbXExcTNuZUNCR1l6TXptbE5yMkdOLTBtaEtSSGhJWkduN2I0SVBFVllFTVU4LS1QUnpoZm52c2ktSm5aQS1mek95S1hZOHRqUlZyT19hbExVRzQtLXBOaUJMd1E1dTBBSm1fR1pacEJZRmtVbnhaaUIyN25fcHFidnNqb2hqWGlJY2w0TWhVRElCeW9CMl9ieEZDelVuTVZB",
+  "user_action_items": []
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>
