@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>Anthropic tests unified Claude desktop interface and adds coding learning mode - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>Anthropic tests unified Claude desktop interface and adds coding learning mode</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> AI</p>
+
+
+
+
+
+
+
+<div class='summary'><p>Anthropic appears to be testing a Claude desktop redesign that puts Chat, Local, Cloud and SSH modes in one composer, with a “Merge Chat and Code” option visible in a beta menu. The company has not announced a launch plan <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcTVaOG1RMEhOYmNTR3dPb0NuX2pYZ1FJY2w0US1LemhVeVhuVy1YSWlrbTl3OVlLalVVaHgzblpRcU0tVGU1WWl1ejZjT19JOHFCa2RfRk1hXzBLYmgzd01sdW9nQ0lNSHNqdlNubXJWelhMLVMyNS1NUHdjenNQbUJWRjBIT3JXdUF3" class="footnote-ref">[1]</a>. Separately, Anthropic developer relations team member Ado Kukic publicly demonstrated a Claude Code learning mode that pauses at selected coding decisions and asks users to write key lines themselves <a href="https://news.google.com/rss/articles/CBMiO0FVX3lxTE1JeG9qcGpNRDdRdjF0VkhXdGxvLVlzLVNKbld2N1h6YmhodXIzbFBiaEtVTE1COW4zQ1ow" class="footnote-ref">[4]</a>.
+
+In a separate small test, a developer found that OpenAI&#x27;s Codex caught additional issues in a security review of code already examined by six Claude reviewers. The test did not establish which coding agent performs better overall <a href="https://properpath.ai/resources/codex-skill-for-claude-code" class="footnote-ref">[2]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcTVaOG1RMEhOYmNTR3dPb0NuX2pYZ1FJY2w0US1LemhVeVhuVy1YSWlrbTl3OVlLalVVaHgzblpRcU0tVGU1WWl1ejZjT19JOHFCa2RfRk1hXzBLYmgzd01sdW9nQ0lNSHNqdlNubXJWelhMLVMyNS1NUHdjenNQbUJWRjBIT3JXdUF3">View original article</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Codex review: In a December 7 security audit, Codex produced 13 new findings about automated checks and approvals; another reviewer confirmed 11 and could not check two <a href="https://properpath.ai/resources/codex-skill-for-claude-code" class="footnote-ref">[2]</a>.</li>
+
+<li>Learning switch: Users can enable learning mode with `/output-style learning` in Claude Code v2.1.269 or later; it inserts TODO(human) markers at selected decision points and waits for the user to complete the task <a href="https://news.google.com/rss/articles/CBMiO0FVX3lxTE1JeG9qcGpNRDdRdjF0VkhXdGxvLVlzLVNKbld2N1h6YmhodXIzbFBiaEtVTE1COW4zQ1ow" class="footnote-ref">[4]</a>.</li>
+
+<li>Tool access: A developer-tool guide advises using a development database and read-only access with Supabase MCP, and reviewing privacy settings before using Claude-Mem on sensitive projects <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxQd0QxS0JJMnlOemFaQTM1bkhRWXF5QTlrQnk2QlhLczlyTnA1WXYtakczUG8tUjV4bTFJcng0Um5zRmo4dGlrejc3MU9yLUxFZWx1a2FiZXhPUWJXVVNrWDdmSWpkN1hCYmJnZUx1aGx6NEpSWVZRWDdhWGpoZzAtZ2V1bnNkM01QS2Q5SlZRbw" class="footnote-ref">[3]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Perspectives</h2>
+
+
+<div class='perspective'><p>Properpath.ai test author: The author cautioned that the test did not establish whether Codex found additional issues because it used a different model or simply because it provided another review pass. The audit lacked a matching review by another Claude agent <a href="https://properpath.ai/resources/codex-skill-for-claude-code" class="footnote-ref">[2]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://properpath.ai/resources/codex-skill-for-claude-code">Properpath.ai</a>
+
+
+</p>
+
+</div>
+
+
+
+
+
+
+
+
+
+<h2>Technical Details</h2><ul>
+
+<li>Learning is one of four Claude Code output styles, alongside Proactive, Concise and Explanatory. Claude Code saves the choice in project-local settings, and a mid-session switch takes effect with the next message <a href="https://news.google.com/rss/articles/CBMiO0FVX3lxTE1JeG9qcGpNRDdRdjF0VkhXdGxvLVlzLVNKbld2N1h6YmhodXIzbFBiaEtVTE1COW4zQ1ow" class="footnote-ref">[4]</a>.</li>
+
+<li>Codex plugin workflow: OpenAI&#x27;s plugin lets users call Codex CLI from Claude Code with slash commands such as `/codex:review` for read-only code review and `/codex:result` to retrieve results. Codex use counts against Codex limits <a href="https://properpath.ai/resources/codex-skill-for-claude-code" class="footnote-ref">[2]</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+<li><a href="https://properpath.ai/resources/codex-skill-for-claude-code">https://properpath.ai/resources/codex-skill-for-claude-code</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxQd0QxS0JJMnlOemFaQTM1bkhRWXF5QTlrQnk2QlhLczlyTnA1WXYtakczUG8tUjV4bTFJcng0Um5zRmo4dGlrejc3MU9yLUxFZWx1a2FiZXhPUWJXVVNrWDdmSWpkN1hCYmJnZUx1aGx6NEpSWVZRWDdhWGpoZzAtZ2V1bnNkM01QS2Q5SlZRbw">https://news.google.com/rss/articles/CBMijwFBVV95cUxQd0QxS0JJMnlOemFaQTM1bkhRWXF5QTlrQnk2QlhLczlyTnA1WXYtakczUG8tUjV4bTFJcng0Um5zRmo4dGlrejc3MU9yLUxFZWx1a2FiZXhPUWJXVVNrWDdmSWpkN1hCYmJnZUx1aGx6NEpSWVZRWDdhWGpoZzAtZ2V1bnNkM01QS2Q5SlZRbw</a></li>
+
+
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiO0FVX3lxTE1JeG9qcGpNRDdRdjF0VkhXdGxvLVlzLVNKbld2N1h6YmhodXIzbFBiaEtVTE1COW4zQ1ow">https://news.google.com/rss/articles/CBMiO0FVX3lxTE1JeG9qcGpNRDdRdjF0VkhXdGxvLVlzLVNKbld2N1h6YmhodXIzbFBiaEtVTE1COW4zQ1ow</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> t.co, testingcatalog.com, properpath.ai, kdnuggets.com</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #5, 4 unique domains, 4 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "date": "2026-12-12T23:44:37.000Z",
+      "domain": "testingcatalog.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcTVaOG1RMEhOYmNTR3dPb0NuX2pYZ1FJY2w0US1LemhVeVhuVy1YSWlrbTl3OVlLalVVaHgzblpRcU0tVGU1WWl1ejZjT19JOHFCa2RfRk1hXzBLYmgzd01sdW9nQ0lNSHNqdlNubXJWelhMLVMyNS1NUHdjenNQbUJWRjBIT3JXdUF3",
+      "title": "Anthropic prepares to merge Chat and Code in Claude"
+    },
+    {
+      "author": "LucastheDev",
+      "date": "2026-12-13T05:24:49.000Z",
+      "domain": "properpath.ai",
+      "image": "",
+      "image_caption": "",
+      "link": "https://properpath.ai/resources/codex-skill-for-claude-code",
+      "title": "Codex skill for Claude Code: how to use both AI coding agents together"
+    },
+    {
+      "date": "2026-12-12T13:11:02.000Z",
+      "domain": "kdnuggets.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQd0QxS0JJMnlOemFaQTM1bkhRWXF5QTlrQnk2QlhLczlyTnA1WXYtakczUG8tUjV4bTFJcng0Um5zRmo4dGlrejc3MU9yLUxFZWx1a2FiZXhPUWJXVVNrWDdmSWpkN1hCYmJnZUx1aGx6NEpSWVZRWDdhWGpoZzAtZ2V1bnNkM01QS2Q5SlZRbw",
+      "title": "10 Skills, Plugins, and MCP Servers to Supercharge Claude Code"
+    },
+    {
+      "date": "2026-12-13T04:44:00.000Z",
+      "domain": "t.co",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1JeG9qcGpNRDdRdjF0VkhXdGxvLVlzLVNKbld2N1h6YmhodXIzbFBiaEtVTE1COW4zQ1ow",
+      "title": "Claude Code learning mode demoed: the key lines are left for you to write, then it comments"
+    }
+  ],
+  "business_angle": "",
+  "category": "AI",
+  "cluster_number": 5,
+  "did_you_know": "",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=t.co\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "t.co"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=testingcatalog.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "testingcatalog.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=properpath.ai\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "properpath.ai"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=kdnuggets.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "kdnuggets.com"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\ud83d\udcbb",
+  "feed_category": "AI",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "",
+  "humanitarian_impact": "",
+  "industry_impact": [],
+  "international_reactions": [],
+  "item_category": "Ai Coding",
+  "key_players": [],
+  "location": "",
+  "number_of_titles": 4,
+  "perspectives": [
+    {
+      "sources": [
+        {
+          "name": "Properpath.ai",
+          "url": "https://properpath.ai/resources/codex-skill-for-claude-code"
+        }
+      ],
+      "text": "Properpath.ai test author: The author cautioned that the test did not establish whether Codex found additional issues because it used a different model or simply because it provided another review pass. The audit lacked a matching review by another Claude agent [properpath.ai#1]."
+    }
+  ],
+  "primary_image": null,
+  "published": "2026-12-13T12:00:12.912Z",
+  "quote": "",
+  "quote_attribution": "",
+  "quote_author": "",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://properpath.ai/resources/codex-skill-for-claude-code",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxQd0QxS0JJMnlOemFaQTM1bkhRWXF5QTlrQnk2QlhLczlyTnA1WXYtakczUG8tUjV4bTFJcng0Um5zRmo4dGlrejc3MU9yLUxFZWx1a2FiZXhPUWJXVVNrWDdmSWpkN1hCYmJnZUx1aGx6NEpSWVZRWDdhWGpoZzAtZ2V1bnNkM01QS2Q5SlZRbw",
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcTVaOG1RMEhOYmNTR3dPb0NuX2pYZ1FJY2w0US1LemhVeVhuVy1YSWlrbTl3OVlLalVVaHgzblpRcU0tVGU1WWl1ejZjT19JOHFCa2RfRk1hXzBLYmgzd01sdW9nQ0lNSHNqdlNubXJWelhMLVMyNS1NUHdjenNQbUJWRjBIT3JXdUF3",
+    "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1JeG9qcGpNRDdRdjF0VkhXdGxvLVlzLVNKbld2N1h6YmhodXIzbFBiaEtVTE1COW4zQ1ow"
+  ],
+  "suggested_qna": [],
+  "summary": "Anthropic appears to be testing a Claude desktop redesign that puts Chat, Local, Cloud and SSH modes in one composer, with a \u201cMerge Chat and Code\u201d option visible in a beta menu. The company has not announced a launch plan [testingcatalog.com#1]. Separately, Anthropic developer relations team member Ado Kukic publicly demonstrated a Claude Code learning mode that pauses at selected coding decisions and asks users to write key lines themselves [t.co#1].\n\nIn a separate small test, a developer found that OpenAI\u0027s Codex caught additional issues in a security review of code already examined by six Claude reviewers. The test did not establish which coding agent performs better overall [properpath.ai#1].",
+  "talking_points": [
+    "Codex review: In a December 7 security audit, Codex produced 13 new findings about automated checks and approvals; another reviewer confirmed 11 and could not check two [properpath.ai#1].",
+    "Learning switch: Users can enable learning mode with `/output-style learning` in Claude Code v2.1.269 or later; it inserts TODO(human) markers at selected decision points and waits for the user to complete the task [t.co#1].",
+    "Tool access: A developer-tool guide advises using a development database and read-only access with Supabase MCP, and reviewing privacy settings before using Claude-Mem on sensitive projects [kdnuggets.com#1]."
+  ],
+  "technical_details": [
+    "Learning is one of four Claude Code output styles, alongside Proactive, Concise and Explanatory. Claude Code saves the choice in project-local settings, and a mid-session switch takes effect with the next message [t.co#1].",
+    "Codex plugin workflow: OpenAI\u0027s plugin lets users call Codex CLI from Claude Code with slash commands such as `/codex:review` for read-only code review and `/codex:result` to retrieve results. Codex use counts against Codex limits [properpath.ai#1]."
+  ],
+  "timeline": [],
+  "title": "Anthropic tests unified Claude desktop interface and adds coding learning mode",
+  "travel_advisory": "",
+  "unique_domains": 4,
+  "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcTVaOG1RMEhOYmNTR3dPb0NuX2pYZ1FJY2w0US1LemhVeVhuVy1YSWlrbTl3OVlLalVVaHgzblpRcU0tVGU1WWl1ejZjT19JOHFCa2RfRk1hXzBLYmgzd01sdW9nQ0lNSHNqdlNubXJWelhMLVMyNS1NUHdjenNQbUJWRjBIT3JXdUF3",
+  "user_action_items": []
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>
