@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>Developer uses OpenAI’s Skydive to build free Mac agent - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>Developer uses OpenAI’s Skydive to build free Mac agent</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> Technology</p>
+
+
+
+
+<figure class='image'>
+
+<a href="https://www.elfinanciero.com.mx/tech/2026/12/15/controla-tu-compu-con-la-voz-como-activar-skydive-en-chatgpt-y-quien-puede-usarlo-en-mexico/"><img src="https://kagiproxy.com/img/JdiXVDDPRv6pdpGS8JKjRNzpO0R3xPEXWkHpZYMzHpOFxQtlZ2TyzuHYeqW0tSTMm1o53IRDbTOCd7bAPkx5b3qVS24vnbVdLGVpi1PlBGrrLkHSDQpjFGG2ZKJLCXtUIn4Qa0RYn5wHKRsFvb0Z32WdGGT5gXlQePSLpgxOu7R9Uk07jaqZfE8OktSUjC4oqjqNfRFJ3_xyslTC7lWGMyxY5sVCPx3pEAJdYzgh8hlOHN1Ss9PShLpQ9DPoRxyrAq369Jj2cVBWg-Ff_SnZn1i2mfibkBA" alt="ChatGPT puede hacer tareas por ti en tu Mac: conoce Skydive y cómo utilizarlo. (Fotoarte: El Financiero | Crédito: openai.com)" title="ChatGPT puede hacer tareas por ti en tu Mac: conoce Skydive y cómo utilizarlo. (Fotoarte: El Financiero | Crédito: openai.com) (elfinanciero.com.mx)" style="max-width: 100%; height: auto;" /></a>
+
+
+<figcaption class='caption'>
+ChatGPT puede hacer tareas por ti en tu Mac: conoce Skydive y cómo utilizarlo. (Fotoarte: El Financiero | Crédito: openai.com) <span class='credit'>(elfinanciero.com.mx)</span>
+</figcaption>
+
+</figure>
+
+
+
+
+<div class='summary'><p>Less than 48 hours after OpenAI launched its Skydive computer-control feature, a developer used it to build Freefall, a free, open-source Mac alternative that supports multiple AI models <a href="https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/" class="footnote-ref">[3]</a>. Skydive, a feature in the ChatGPT Mac app, lets users direct an AI to operate on-screen apps through voice or text while it watches a live desktop feed <a href="https://www.ndtv.com/world-news/what-is-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer-12470693#publisher=newsstand" class="footnote-ref">[6]</a><a href="https://www.thehindubusinessline.com/info-tech/openais-skydive-explained-how-it-lets-chatgpt-see-click-and-operate-your-mac/article71820039.ece" class="footnote-ref">[29]</a>.
+
+Freefall combines a native Swift and SwiftUI Mac app with a Python agent backend. It uses Apple’s ScreenCaptureKit to capture and stream timestamped screen changes alongside partial voice transcripts. An AI planner issues mouse and keyboard commands, while a separate model checks task completion and risk <a href="https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/" class="footnote-ref">[3]</a>. Its developer says the app supports different model providers, stores API keys in the macOS login Keychain and includes an emergency stop triggered by pressing Escape twice <a href="https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/" class="footnote-ref">[3]</a>.
+
+Skydive remains available only to eligible paid subscribers on Mac, with weekly use drawing from shared ChatGPT and Codex allowances. OpenAI says a Windows version is in development <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv" class="footnote-ref">[16]</a><a href="https://www.techrepublic.com/article/news-openai-skydive-chatgpt-mac-voice-control/" class="footnote-ref">[21]</a>. Freefall’s privacy and safety claims come from its developer <a href="https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/" class="footnote-ref">[3]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://www.fastcompany.com/91658591/did-openai-just-eat-apples-lunch">View original article</a></p>
+
+
+
+
+
+
+<blockquote><p>There’s nothing that feels anything close to this in the market.</p>
+
+<cite>— Sam Altman, OpenAI chief executive (Futurism)</cite>
+
+</blockquote>
+
+
+
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Shared allowances: Skydive use counts even while it listens and draws on the same weekly ChatGPT and Codex pool. The cited limits range from five hours on Pro 100 to 25 hours on Pro 500 at default speed, but just 2.7 hours at its fastest setting <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv" class="footnote-ref">[16]</a><a href="https://www.thehindubusinessline.com/info-tech/openais-skydive-explained-how-it-lets-chatgpt-see-click-and-operate-your-mac/article71820039.ece" class="footnote-ref">[29]</a>.</li>
+
+<li>Safety monitoring: OpenAI says real-time operation ruled out its usual prompt-by-prompt safety checks, so it built a system that monitors the model’s internal activations and sends flagged behavior for a second review <a href="https://www.ndtv.com/world-news/what-is-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer-12470693#publisher=newsstand" class="footnote-ref">[6]</a>.</li>
+
+<li>Agent competition: OpenAI also announced plans to combine Chat and Work modes in ChatGPT, while DeepSeek released a model update highlighting its computer-use-agent capabilities, according to iFanr <a href="https://www.ifanr.com/1701296" class="footnote-ref">[17]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Perspectives</h2>
+
+
+<div class='perspective'><p>Steve Way, disability advocate: Way demonstrated using voice commands to edit footage after an injury left him unable to use a keyboard, illustrating how desktop agents could offer an alternative input method for some people with physical disabilities <a href="https://www.hurriyetdailynews.com/openai-unveils-tool-that-lets-users-control-computers-by-voice-230613" class="footnote-ref">[37]</a><a href="https://www.androidcentral.com/apps-software/ai/openai-unveils-new-voice-powered-computer-software-skydive-that-ceo-sam-altman-says-is-one-of-the-coolest-things-the-company-has-done" class="footnote-ref">[9]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://www.hurriyetdailynews.com/openai-unveils-tool-that-lets-users-control-computers-by-voice-230613">Hürriyet Daily News</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Security researchers: Researchers warned that an agent with screen access and the ability to click or type could expose sensitive information or carry out unintended actions if it makes an error or encounters malicious instructions in content <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv" class="footnote-ref">[16]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv">Reuters, carried by Zawya</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Joe Marchese, investor and author: Marchese said a shift to agents making purchases could leave advertisers with fewer chances to intercept a consumer during a search or purchase, increasing the importance of building brand preference <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLXBGaFV2RzVxblRuYV83cjVMeUNTYmwtVVlTcWszVk5IS2RYdEQ4MjluYTgtSDR2VEdWX0NEalhIRnN3bVpDLXZKTmNlamoxWGdPTl80dTlUMDFtSTdEaUVsSVVRb01GYjFOZzFJMk4zaVlvZF8wRkRRckJqSl9CTi1tMXJSNVhBb0taSzRYdndfQ2sxUnR0Q3VIazFSc3NZQnMwalBHWXU" class="footnote-ref">[4]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLXBGaFV2RzVxblRuYV83cjVMeUNTYmwtVVlTcWszVk5IS2RYdEQ4MjluYTgtSDR2VEdWX0NEalhIRnN3bVpDLXZKTmNlamoxWGdPTl80dTlUMDFtSTdEaUVsSVVRb01GYjFOZzFJMk4zaVlvZF8wRkRRckJqSl9CTi1tMXJSNVhBb0taSzRYdndfQ2sxUnR0Q3VIazFSc3NZQnMwalBHWXU">Yahoo Finance, republishing Axios Media Trends</a>
+
+
+</p>
+
+</div>
+
+
+
+
+
+
+<h2>Timeline</h2><ul>
+
+
+<li><strong>January 2025:</strong> OpenAI debuted Operator, an early computer-use agent <a href="https://kite.kagi.com/tech/2026121511/openai-launches-skydive-letting-chatgpt-control-macs-in-real-time" class="footnote-ref">[39]</a></li>
+
+
+
+<li><strong>23 October 2025:</strong> OpenAI announced its acquisition of Sky developer Software Applications Inc. <a href="https://kite.kagi.com/tech/2026121511/openai-launches-skydive-letting-chatgpt-control-macs-in-real-time" class="footnote-ref">[39]</a></li>
+
+
+
+<li><strong>14 December 2026:</strong> OpenAI launched Skydive in the ChatGPT Mac app <a href="https://www.androidcentral.com/apps-software/ai/openai-unveils-new-voice-powered-computer-software-skydive-that-ceo-sam-altman-says-is-one-of-the-coolest-things-the-company-has-done" class="footnote-ref">[9]</a></li>
+
+
+
+<li><strong>15 December 2026:</strong> Developer reported building the Freefall alternative with Skydive <a href="https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/" class="footnote-ref">[3]</a></li>
+
+
+</ul>
+
+
+
+
+<h2>Technical Details</h2><ul>
+
+<li>Benchmark results: OpenAI reported that Skydive completed desktop tasks in about two minutes, compared with 11 minutes for its earlier computer-use feature, with similar accuracy <a href="https://www.ndtv.com/world-news/what-is-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer-12470693#publisher=newsstand" class="footnote-ref">[6]</a><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv" class="footnote-ref">[16]</a>.</li>
+
+<li>Permission and interruption controls: Apple’s macOS 27.3 update separates Accessibility permissions from System &amp; App Protection Override, and adds an indicator when an app controls another app using that override <a href="https://www.techrepublic.com/article/news-openai-skydive-chatgpt-mac-voice-control/" class="footnote-ref">[21]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Industry Impact</h2><ul>
+
+<li>Advertising and retail: Brands are responding to the possibility of agents shopping for consumers by investing in customer experiences and loyalty programs. New Balance spent more than $25 million on store updates and sales-associate training, Macy’s is emphasizing in-store events, and JPMorgan Chase is offering exclusive dining experiences. The source also reports a shift toward niche creators and out-of-home advertising <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLXBGaFV2RzVxblRuYV83cjVMeUNTYmwtVVlTcWszVk5IS2RYdEQ4MjluYTgtSDR2VEdWX0NEalhIRnN3bVpDLXZKTmNlamoxWGdPTl80dTlUMDFtSTdEaUVsSVVRb01GYjFOZzFJMk4zaVlvZF8wRkRRckJqSl9CTi1tMXJSNVhBb0taSzRYdndfQ2sxUnR0Q3VIazFSc3NZQnMwalBHWXU" class="footnote-ref">[4]</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Q&A</h2>
+
+
+<div class='qna'><p><strong>Q:</strong> Does Freefall require Xcode to compile?</p>
+
+<p><strong>A:</strong> No. The project description says it supports macOS 14 Sonoma or later and Python 3.11 or later, and does not require a full Xcode installation to compile <a href="https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/" class="footnote-ref">[3]</a>.</p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+<li><a href="https://www.tanea.gr/2026/12/16/science-technology/skydive-i-nea-leitourgia-tis-openai-pou-epitrepei-sto-chatgpt-na-xeirizetai-ton-ypologisti-me-fonitikes-entoles/">https://www.tanea.gr/2026/12/16/science-technology/skydive-i-nea-leitourgia-tis-openai-pou-epitrepei-sto-chatgpt-na-xeirizetai-ton-ypologisti-me-fonitikes-entoles/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOYjc2aDdENmRMVW96U1ZkUWh0VlZfTTRUNEx6UGkyRzFKcDI4WmxwOU1fMUxKSl80WTgwZVdRY3RUeTBOa3pZcUZwV2JPVjFyRl81Qk1kUEoxdnNLekZYaHpxM3hHTkdOc1o5Zkh0ZHRlSVAzMFBoSC1RMUgxMTF4LWdMSllsWXVjOTRMZXJ2WDVCTHphdDlkODdmbk1IeGllM3NiM2NvY3VxdWFtUXVj">https://news.google.com/rss/articles/CBMirwFBVV95cUxOYjc2aDdENmRMVW96U1ZkUWh0VlZfTTRUNEx6UGkyRzFKcDI4WmxwOU1fMUxKSl80WTgwZVdRY3RUeTBOa3pZcUZwV2JPVjFyRl81Qk1kUEoxdnNLekZYaHpxM3hHTkdOc1o5Zkh0ZHRlSVAzMFBoSC1RMUgxMTF4LWdMSllsWXVjOTRMZXJ2WDVCTHphdDlkODdmbk1IeGllM3NiM2NvY3VxdWFtUXVj</a></li>
+
+
+
+<li><a href="https://www.index.hr/vijesti/clanak/openai-lansirao-novu-aplikaciju-revolucionarno-je-poput-iphonea/2869065.aspx">https://www.index.hr/vijesti/clanak/openai-lansirao-novu-aplikaciju-revolucionarno-je-poput-iphonea/2869065.aspx</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv">https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLXBGaFV2RzVxblRuYV83cjVMeUNTYmwtVVlTcWszVk5IS2RYdEQ4MjluYTgtSDR2VEdWX0NEalhIRnN3bVpDLXZKTmNlamoxWGdPTl80dTlUMDFtSTdEaUVsSVVRb01GYjFOZzFJMk4zaVlvZF8wRkRRckJqSl9CTi1tMXJSNVhBb0taSzRYdndfQ2sxUnR0Q3VIazFSc3NZQnMwalBHWXU">https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLXBGaFV2RzVxblRuYV83cjVMeUNTYmwtVVlTcWszVk5IS2RYdEQ4MjluYTgtSDR2VEdWX0NEalhIRnN3bVpDLXZKTmNlamoxWGdPTl80dTlUMDFtSTdEaUVsSVVRb01GYjFOZzFJMk4zaVlvZF8wRkRRckJqSl9CTi1tMXJSNVhBb0taSzRYdndfQ2sxUnR0Q3VIazFSc3NZQnMwalBHWXU</a></li>
+
+
+
+<li><a href="https://www.siliconrepublic.com/machines/openai-skydive-gpt-6-live-ai-chatgpt-google-gemini-2026-launch">https://www.siliconrepublic.com/machines/openai-skydive-gpt-6-live-ai-chatgpt-google-gemini-2026-launch</a></li>
+
+
+
+<li><a href="https://www.ifanr.com/1701296">https://www.ifanr.com/1701296</a></li>
+
+
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTFBEeTcxMDJ2OEM2WUxFam1DTktEUU8wSUM1WXBhcXhkdzNZeWs5QndBd1JaMFRGYkxWRmFpZzk5RkZqSF9Fa1JCNw">https://news.google.com/rss/articles/CBMiSEFVX3lxTFBEeTcxMDJ2OEM2WUxFam1DTktEUU8wSUM1WXBhcXhkdzNZeWs5QndBd1JaMFRGYkxWRmFpZzk5RkZqSF9Fa1JCNw</a></li>
+
+
+
+<li><a href="https://arynews.tv/openai-skydive-lets-chatgpt-control-your-mac-by-voice-or-text">https://arynews.tv/openai-skydive-lets-chatgpt-control-your-mac-by-voice-or-text</a></li>
+
+
+
+<li><a href="https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/">https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/</a></li>
+
+
+
+<li><a href="https://www.businessinsider.tw/article/11083">https://www.businessinsider.tw/article/11083</a></li>
+
+
+
+<li><a href="https://www.demorgen.be/nieuws/dit-lijkt-de-grootste-verandering-sinds-chatgpt-verandert-skydive-van-openai-voorgoed-hoe-we-met-computers-werken~b116bc58/">https://www.demorgen.be/nieuws/dit-lijkt-de-grootste-verandering-sinds-chatgpt-verandert-skydive-van-openai-voorgoed-hoe-we-met-computers-werken~b116bc58/</a></li>
+
+
+
+<li><a href="https://www.thehindubusinessline.com/info-tech/openais-skydive-explained-how-it-lets-chatgpt-see-click-and-operate-your-mac/article71820039.ece">https://www.thehindubusinessline.com/info-tech/openais-skydive-explained-how-it-lets-chatgpt-see-click-and-operate-your-mac/article71820039.ece</a></li>
+
+
+
+<li><a href="https://www.ifun.de/openai-skydive-gemeinsam-mit-chatgpt-am-mac-arbeiten-297434/">https://www.ifun.de/openai-skydive-gemeinsam-mit-chatgpt-am-mac-arbeiten-297434/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzOTZhQ2M3U1dIYU1TYnBTQlEzV2ZQaERuUkpDaW1wYkJLUDdjNzRlQmZiR3YtWWI0ZmIzVnV4bjRRZlN4UmVuX1BEeGdpVkNOeDU4cHR4Z1NfWjJic0F1T3BnbVl0LTQ">https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzOTZhQ2M3U1dIYU1TYnBTQlEzV2ZQaERuUkpDaW1wYkJLUDdjNzRlQmZiR3YtWWI0ZmIzVnV4bjRRZlN4UmVuX1BEeGdpVkNOeDU4cHR4Z1NfWjJic0F1T3BnbVl0LTQ</a></li>
+
+
+
+<li><a href="https://www.hurriyetdailynews.com/openai-unveils-tool-that-lets-users-control-computers-by-voice-230613">https://www.hurriyetdailynews.com/openai-unveils-tool-that-lets-users-control-computers-by-voice-230613</a></li>
+
+
+
+<li><a href="https://www.techrepublic.com/article/news-openai-skydive-chatgpt-mac-voice-control/">https://www.techrepublic.com/article/news-openai-skydive-chatgpt-mac-voice-control/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNjBKTktTWVZCZjlCZzRrYjRmQ1RsaWYxMTRtdGZsR0FxY1V3bGJBLS1fd3lWTm9QUzE3MnBTVExqOEN1dmVFYkgtMXM2VHpCU09wMDQxeXFkWFo2UTZacW1QRG1kUHBCTUFvWFpQZF90TWFaenRYT1MxZ2txa1J2Yi1CS1dZeUl1V1hXRWtkT1A3Y1c0a2Nud0phY2x3cTV6dHNKMnhJRDhtNU51YzE5QmlQbWNDUnY5c2VUaWE2LVVkVEU2VkdrWg">https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNjBKTktTWVZCZjlCZzRrYjRmQ1RsaWYxMTRtdGZsR0FxY1V3bGJBLS1fd3lWTm9QUzE3MnBTVExqOEN1dmVFYkgtMXM2VHpCU09wMDQxeXFkWFo2UTZacW1QRG1kUHBCTUFvWFpQZF90TWFaenRYT1MxZ2txa1J2Yi1CS1dZeUl1V1hXRWtkT1A3Y1c0a2Nud0phY2x3cTV6dHNKMnhJRDhtNU51YzE5QmlQbWNDUnY5c2VUaWE2LVVkVEU2VkdrWg</a></li>
+
+
+
+<li><a href="https://9to5mac.com/2026/12/15/this-clever-workaround-lets-chatgpts-skydive-interact-with-your-iphone/">https://9to5mac.com/2026/12/15/this-clever-workaround-lets-chatgpts-skydive-interact-with-your-iphone/</a></li>
+
+
+
+<li><a href="https://www.techradar.com/ai-platforms-assistants/chatgpt/it-responds-to-commands-faster-than-a-human-with-a-mouse-could-openais-new-skydive-ai-can-control-your-computer-in-real-time-and-its-blowing-peoples-minds">https://www.techradar.com/ai-platforms-assistants/chatgpt/it-responds-to-commands-faster-than-a-human-with-a-mouse-could-openais-new-skydive-ai-can-control-your-computer-in-real-time-and-its-blowing-peoples-minds</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBRTHQwRk82Qzhxb2dBclZEQmhnOHVPcWtPTGhQQTJUbmVKMnJBN3Qyc0xmSjVfMWxRcHFtRVlqTFVUOUhtMFAwc3BFLTZ2bm9kYXVOUG5fUUxUeTAyQkNFY2l6NjJRS1Vqa1V3X2tfdGFQSmpLQlE">https://news.google.com/rss/articles/CBMidkFVX3lxTFBRTHQwRk82Qzhxb2dBclZEQmhnOHVPcWtPTGhQQTJUbmVKMnJBN3Qyc0xmSjVfMWxRcHFtRVlqTFVUOUhtMFAwc3BFLTZ2bm9kYXVOUG5fUUxUeTAyQkNFY2l6NjJRS1Vqa1V3X2tfdGFQSmpLQlE</a></li>
+
+
+
+<li><a href="https://www.businessinsider.com/openai-skydive-jony-ive-ai-device-2026-12">https://www.businessinsider.com/openai-skydive-jony-ive-ai-device-2026-12</a></li>
+
+
+
+<li><a href="https://seekingalpha.com/article/4977979-openais-skydive-may-start-another-saaspocalypse">https://seekingalpha.com/article/4977979-openais-skydive-may-start-another-saaspocalypse</a></li>
+
+
+
+<li><a href="https://futurism.com/artificial-intelligence/sam-altman-openai-released-equivalent-iphone">https://futurism.com/artificial-intelligence/sam-altman-openai-released-equivalent-iphone</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBtNHUzM0ZHUHlack9XcUliYnFQMWxqQUk2c1FrUHh1U3NDYzF2bkxGcWhjT0w2M2pqcWNYX3ItblhfLTVwdlFJT3Jua3ptNnJlTTI3OXBKMzRTTG54eVVLbVlLdHYwMllqdDRsM1NoNXBxV0dN">https://news.google.com/rss/articles/CBMidEFVX3lxTFBtNHUzM0ZHUHlack9XcUliYnFQMWxqQUk2c1FrUHh1U3NDYzF2bkxGcWhjT0w2M2pqcWNYX3ItblhfLTVwdlFJT3Jua3ptNnJlTTI3OXBKMzRTTG54eVVLbVlLdHYwMllqdDRsM1NoNXBxV0dN</a></li>
+
+
+
+<li><a href="https://www.androidauthority.com/openai-skydive-computer-use-3746433/">https://www.androidauthority.com/openai-skydive-computer-use-3746433/</a></li>
+
+
+
+<li><a href="https://forums.macrumors.com/threads/openai-launches-skydive-for-real-time-mac-control-in-chatgpt.2496595/">https://forums.macrumors.com/threads/openai-launches-skydive-for-real-time-mac-control-in-chatgpt.2496595/</a></li>
+
+
+
+<li><a href="https://kite.kagi.com/tech/2026121511/openai-launches-skydive-letting-chatgpt-control-macs-in-real-time">https://kite.kagi.com/tech/2026121511/openai-launches-skydive-letting-chatgpt-control-macs-in-real-time</a></li>
+
+
+
+<li><a href="https://www.rbc.ua/rus/news/openai-navchila-chatgpt-keruvati-macbook-1797328512.html">https://www.rbc.ua/rus/news/openai-navchila-chatgpt-keruvati-macbook-1797328512.html</a></li>
+
+
+
+<li><a href="https://gizmodo.com/sam-altman-thinks-openai-just-had-its-iphone-moment-2000852534">https://gizmodo.com/sam-altman-thinks-openai-just-had-its-iphone-moment-2000852534</a></li>
+
+
+
+<li><a href="https://t3n.de/news/skydive-ueber-diese-chatgpt-funktion-kannst-du-deinen-computer-kuenftig-per-sprache-steuern-1778648/">https://t3n.de/news/skydive-ueber-diese-chatgpt-funktion-kannst-du-deinen-computer-kuenftig-per-sprache-steuern-1778648/</a></li>
+
+
+
+<li><a href="https://www.techradar.com/ai-platforms-assistants/chatgpt/i-gave-chatgpt-skydive-control-of-my-mac-and-used-photoshop-without-touching-my-keyboard-it-was-as-wild-as-it-sounds">https://www.techradar.com/ai-platforms-assistants/chatgpt/i-gave-chatgpt-skydive-control-of-my-mac-and-used-photoshop-without-touching-my-keyboard-it-was-as-wild-as-it-sounds</a></li>
+
+
+
+<li><a href="https://www.ndtv.com/world-news/what-is-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer-12470693#publisher=newsstand">https://www.ndtv.com/world-news/what-is-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer-12470693#publisher=newsstand</a></li>
+
+
+
+<li><a href="https://www.benchmark.pl/chatgpt-skydive-wywoluje-opad-szczeki-zapomniasz-o-klawiaturze-i-myszy-7361821776595424a">https://www.benchmark.pl/chatgpt-skydive-wywoluje-opad-szczeki-zapomniasz-o-klawiaturze-i-myszy-7361821776595424a</a></li>
+
+
+
+<li><a href="https://3c.ltn.com.tw/news/68677">https://3c.ltn.com.tw/news/68677</a></li>
+
+
+
+<li><a href="https://www.androidcentral.com/apps-software/ai/openai-unveils-new-voice-powered-computer-software-skydive-that-ceo-sam-altman-says-is-one-of-the-coolest-things-the-company-has-done">https://www.androidcentral.com/apps-software/ai/openai-unveils-new-voice-powered-computer-software-skydive-that-ceo-sam-altman-says-is-one-of-the-coolest-things-the-company-has-done</a></li>
+
+
+
+<li><a href="https://www.elfinanciero.com.mx/tech/2026/12/15/controla-tu-compu-con-la-voz-como-activar-skydive-en-chatgpt-y-quien-puede-usarlo-en-mexico/">https://www.elfinanciero.com.mx/tech/2026/12/15/controla-tu-compu-con-la-voz-como-activar-skydive-en-chatgpt-y-quien-puede-usarlo-en-mexico/</a></li>
+
+
+
+<li><a href="https://www.macobserver.com/news/openai-launches-skydive-to-control-your-mac-in-real-time-with-chatgpt/">https://www.macobserver.com/news/openai-launches-skydive-to-control-your-mac-in-real-time-with-chatgpt/</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> fastcompany.com, futurism.com, neowin.net, yahoo.com, gizmodo.com, ndtv.com, thenationalnews.com, businessinsider.com, androidcentral.com, pingwest.com, t3n.de, platformer.news, seekingalpha.com, demorgen.be, benchmark.pl, zawya.com, ifanr.com, businessinsider.tw, techradar.com, macobserver.com, techrepublic.com, 9to5mac.com, siliconrepublic.com, arynews.tv, androidauthority.com, myzaker.com, macrumors.com, thehindubusinessline.com, tanea.gr, rbc.ua, theneurondaily.com, bloomberg.com, ltn.com.tw, ifun.de, index.hr, hurriyetdailynews.com, elfinanciero.com.mx, news.kagi.com</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #1, 37 unique domains, 38 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "author": "Mark Sullivan",
+      "date": "2026-12-15T21:52:39.000Z",
+      "domain": "fastcompany.com",
+      "image": "https://kagiproxy.com/img/mR_t5c11x86XEG3SP94zXxu-hsVh4YfM8IYGakjq-Qx3pejvHE4vtW9eS3WiukYtEFXEDa5Skq4tlve_Z_mgas9f52E-9tLyxjGXj7xDU0dG6oDYbqeFr7EAvEH66zcFPY0zOejDbtsSe0ck_0_9RC8LvH8c5KyLiUSfuei0a3joggzU2HZKW4nkLt3Qf1HwkDhSGghzAuVZVHTRqAgYWEkmqpGIIMPErwvF4T1SGH0weU8OtcvJE_7kvA",
+      "image_caption": "",
+      "link": "https://www.fastcompany.com/91658591/did-openai-just-eat-apples-lunch",
+      "title": "Did OpenAI just eat Apple\u2019s lunch?"
+    },
+    {
+      "author": "Victor Tangermann",
+      "date": "2026-12-15T15:57:23.000Z",
+      "domain": "futurism.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://futurism.com/artificial-intelligence/sam-altman-openai-released-equivalent-iphone",
+      "title": "Sam Altman Says OpenAI Just Released the Equivalent of Apple\u2019s iPhone"
+    },
+    {
+      "author": "David Uzondu",
+      "date": "2026-12-15T10:24:01.000Z",
+      "domain": "neowin.net",
+      "image": "https://kagiproxy.com/img/7t9BamzDEc30rrV88xogj-IOLL22aXE1QuFYjmIuQJMRECieMd-yWszerrpIJj-S4OIjjOEHMlcdIY_zACKtllswd5SXT0AklH0Nv8j000tRDK4-pSVvbkRUEs1AHGsJNk3ZPU3mF4nQqJAIqmVz8ZQ1",
+      "image_caption": "",
+      "link": "https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/",
+      "title": "OpenAI\u0027s Skydive reverse-engineers itself to create a free, open-source alternative"
+    },
+    {
+      "date": "2026-12-15T22:42:25.000Z",
+      "domain": "yahoo.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLXBGaFV2RzVxblRuYV83cjVMeUNTYmwtVVlTcWszVk5IS2RYdEQ4MjluYTgtSDR2VEdWX0NEalhIRnN3bVpDLXZKTmNlamoxWGdPTl80dTlUMDFtSTdEaUVsSVVRb01GYjFOZzFJMk4zaVlvZF8wRkRRckJqSl9CTi1tMXJSNVhBb0taSzRYdndfQ2sxUnR0Q3VIazFSc3NZQnMwalBHWXU",
+      "title": "OpenAI Skydive further upends digital attention economy"
+    },
+    {
+      "author": "updawg",
+      "date": "2026-12-15T10:50:26.000Z",
+      "domain": "gizmodo.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://gizmodo.com/sam-altman-thinks-openai-just-had-its-iphone-moment-2000852534",
+      "title": "Sam Altman thinks OpenAI just had its iPhone moment [controlling your computer with your voice]"
+    },
+    {
+      "date": "2026-12-16T04:34:26.000Z",
+      "domain": "ndtv.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.ndtv.com/world-news/what-is-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer-12470693#publisher=newsstand",
+      "title": "What Is OpenAI\u0027s Skydive And How Does It Let ChatGPT Run Your Computer?"
+    },
+    {
+      "date": "2026-12-15T10:18:31.000Z",
+      "domain": "thenationalnews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNjBKTktTWVZCZjlCZzRrYjRmQ1RsaWYxMTRtdGZsR0FxY1V3bGJBLS1fd3lWTm9QUzE3MnBTVExqOEN1dmVFYkgtMXM2VHpCU09wMDQxeXFkWFo2UTZacW1QRG1kUHBCTUFvWFpQZF90TWFaenRYT1MxZ2txa1J2Yi1CS1dZeUl1V1hXRWtkT1A3Y1c0a2Nud0phY2x3cTV6dHNKMnhJRDhtNU51YzE5QmlQbWNDUnY5c2VUaWE2LVVkVEU2VkdrWg",
+      "title": "OpenAI launches Skydive as \u0027fastest way for AI to operate a computer\u0027"
+    },
+    {
+      "author": "Alistair Barr",
+      "date": "2026-12-15T20:50:59.000Z",
+      "domain": "businessinsider.com",
+      "image": "https://kagiproxy.com/img/rkcV-SFxRsrulEWFkfO-N_Tv34QpEk-N_PHUFH38kWt2D8PSvvw4cQtFKMNUxjFl6YU6s_DR1aNWOXHqc6-rtXWQQZw-XaVJBVIodotjQNnAYYLYwXE",
+      "image_caption": "",
+      "link": "https://www.businessinsider.com/openai-skydive-jony-ive-ai-device-2026-12",
+      "title": "With Skydive, OpenAI is already showing us how its iPhone killer will work"
+    },
+    {
+      "author": "Rowan Davies",
+      "date": "2026-12-15T15:48:24.000Z",
+      "domain": "androidcentral.com",
+      "image": "https://kagiproxy.com/img/2I-Xw6mWG9T3Wy2J3ZpKIpg5E5aSw42VMZXt64gaZopUcQIUROFpvKZPVZjNlJTPBweOFrkzPlYEXKYgYQ8O3ibYTz4AhLUhvICBSYmXo_G_q5580tpBMVSAk6U9lAq5",
+      "image_caption": "The Skydive app icon on the macOS home bar",
+      "link": "https://www.androidcentral.com/apps-software/ai/openai-unveils-new-voice-powered-computer-software-skydive-that-ceo-sam-altman-says-is-one-of-the-coolest-things-the-company-has-done",
+      "title": "OpenAI unveils new voice-powered computer software, Skydive, that CEO Sam Altman says is \u0027one of the coolest things\u0027 the company has done"
+    },
+    {
+      "date": "2026-12-15T01:53:47.000Z",
+      "domain": "pingwest.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBEeTcxMDJ2OEM2WUxFam1DTktEUU8wSUM1WXBhcXhkdzNZeWs5QndBd1JaMFRGYkxWRmFpZzk5RkZqSF9Fa1JCNw",
+      "title": "OpenAI \u63a8\u51fa Skydive\uff1aAI \u5b9e\u65f6\u64cd\u63a7\u684c\u9762\uff0c\u54cd\u5e94\u901f\u5ea6\u63d0\u5347\u8d85 10 \u500d"
+    },
+    {
+      "date": "2026-12-15T06:47:21.000Z",
+      "domain": "t3n.de",
+      "image": "",
+      "image_caption": "",
+      "link": "https://t3n.de/news/skydive-ueber-diese-chatgpt-funktion-kannst-du-deinen-computer-kuenftig-per-sprache-steuern-1778648/",
+      "title": "Skydive: \u00dcber diese ChatGPT-Funktion kannst du deinen Computer k\u00fcnftig per Sprache steuern"
+    },
+    {
+      "date": "2026-12-16T01:49:55.000Z",
+      "domain": "platformer.news",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBtNHUzM0ZHUHlack9XcUliYnFQMWxqQUk2c1FrUHh1U3NDYzF2bkxGcWhjT0w2M2pqcWNYX3ItblhfLTVwdlFJT3Jua3ptNnJlTTI3OXBKMzRTTG54eVVLbVlLdHYwMllqdDRsM1NoNXBxV0dN",
+      "title": "OpenAI\u0027s Skydive feels like the future"
+    },
+    {
+      "date": "2026-12-15T15:36:52.000Z",
+      "domain": "seekingalpha.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://seekingalpha.com/article/4977979-openais-skydive-may-start-another-saaspocalypse",
+      "title": "OpenAI\u0027s Skydive May Start Another SaaSpocalypse"
+    },
+    {
+      "date": "2026-12-16T02:00:24.000Z",
+      "domain": "demorgen.be",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.demorgen.be/nieuws/dit-lijkt-de-grootste-verandering-sinds-chatgpt-verandert-skydive-van-openai-voorgoed-hoe-we-met-computers-werken~b116bc58/",
+      "title": "\u2018Dit lijkt de grootste verandering sinds ChatGPT\u2019: verandert Skydive van OpenAI voorgoed hoe we met computers werken?"
+    },
+    {
+      "date": "2026-12-15T08:26:57.000Z",
+      "domain": "benchmark.pl",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.benchmark.pl/chatgpt-skydive-wywoluje-opad-szczeki-zapomniasz-o-klawiaturze-i-myszy-7361821776595424a",
+      "title": "ChatGPT Skydive wywo\u0142uje opad szcz\u0119ki. Zapomnisz o klawiaturze i myszy"
+    },
+    {
+      "date": "2026-12-16T05:01:00.000Z",
+      "domain": "zawya.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv",
+      "title": "What is OpenAI\u0027s Skydive, and how does it let ChatGPT run your computer?"
+    },
+    {
+      "author": "\u5c71\u5b97",
+      "date": "2026-12-15T07:06:14.000Z",
+      "domain": "ifanr.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.ifanr.com/1701296",
+      "title": "ChatGPT Skydive \u91cd\u65b0\u5b9a\u4e49 AI \u64cd\u63a7\u7535\u8111\uff0c\u82f9\u679c\u6700\u62c5\u5fc3\u7684\u4e8b\u60c5\u53d1\u751f\u4e86"
+    },
+    {
+      "author": "Alistair Barr",
+      "date": "2026-12-15T20:50:59.000Z",
+      "domain": "businessinsider.tw",
+      "image": "https://kagiproxy.com/img/y3W0BcsDqAaKBsmdxCreMqY3D0FlvHt6z79SE9Jvs2TSgcAroBpsrHxiqYL52MRKUp4YCfcqsHEUMFuXYxQn8TiC3a4AeJargRgNAOZTCByohEMzZw0",
+      "image_caption": "",
+      "link": "https://www.businessinsider.tw/article/11083",
+      "title": "\u900f\u904e Skydive OpenAI \u5df2\u7d93\u5c55\u793a\u5176 iPhone \u6bba\u624b\u5c07\u5982\u4f55\u904b\u4f5c"
+    },
+    {
+      "author": "Graham Barlow",
+      "date": "2026-12-15T12:38:53.000Z",
+      "domain": "techradar.com",
+      "image": "https://kagiproxy.com/img/1bntZcQFtFPymlnTKpUNSHAh3UGbDmczkvKwE-hGOknujZvbogAMwMAWh_Om-hOGU31Wp4RsEAyGsDcz3v2NPHFzZm1zvh3QddVjfhVI_JfwEilPhO74y7m9TC6G-haL",
+      "image_caption": "Shots from the Skydive demonstration.",
+      "link": "https://www.techradar.com/ai-platforms-assistants/chatgpt/it-responds-to-commands-faster-than-a-human-with-a-mouse-could-openais-new-skydive-ai-can-control-your-computer-in-real-time-and-its-blowing-peoples-minds",
+      "title": "OpenAI\u0027s new Skydive AI can control your Mac in real time"
+    },
+    {
+      "author": "Shane Watson",
+      "date": "2026-12-15T06:13:01.000Z",
+      "domain": "macobserver.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.macobserver.com/news/openai-launches-skydive-to-control-your-mac-in-real-time-with-chatgpt/",
+      "title": "OpenAI Launches Skydive to Control Your Mac in Real Time With ChatGPT"
+    },
+    {
+      "author": "Aminu Abdullahi",
+      "date": "2026-12-15T20:59:50.000Z",
+      "domain": "techrepublic.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.techrepublic.com/article/news-openai-skydive-chatgpt-mac-voice-control/",
+      "title": "OpenAI Launches Skydive for Mac: What to Check Before You Use It"
+    },
+    {
+      "author": "Marcus Mendes",
+      "date": "2026-12-15T23:54:49.000Z",
+      "domain": "9to5mac.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://9to5mac.com/2026/12/15/this-clever-workaround-lets-chatgpts-skydive-interact-with-your-iphone/",
+      "title": "This clever workaround lets ChatGPT\u2019s Skydive interact with your iPhone"
+    },
+    {
+      "author": "Lance Ulanoff",
+      "date": "2026-12-15T20:54:31.000Z",
+      "domain": "techradar.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.techradar.com/ai-platforms-assistants/chatgpt/i-gave-chatgpt-skydive-control-of-my-mac-and-used-photoshop-without-touching-my-keyboard-it-was-as-wild-as-it-sounds",
+      "title": "I gave Skydive control of my Mac and used Photoshop without touching my keyboard \u2014 game changer"
+    },
+    {
+      "author": "Suhasini Srinivasaragavan",
+      "date": "2026-12-15T08:48:37.000Z",
+      "domain": "siliconrepublic.com",
+      "image": "https://kagiproxy.com/img/KBHrdS9piRTQJ1Vdyw8Ne3jZsSY7a88baoSPCJRJvMFGtEAbSPSvyalzRdKc2fkcZo7xmISL-GYQyzzCsqsFHh9OKwQNlsSn2qJlbvCODPulIlQPKJtUs8AmvxaLHDuEJjJocRiQneYDQdxGHw",
+      "image_caption": "",
+      "link": "https://www.siliconrepublic.com/machines/openai-skydive-gpt-6-live-ai-chatgpt-google-gemini-2026-launch",
+      "title": "OpenAI\u2019s new Skydive uses voice commands to control a computer"
+    },
+    {
+      "date": "2026-12-15T17:52:16.000Z",
+      "domain": "arynews.tv",
+      "image": "",
+      "image_caption": "",
+      "link": "https://arynews.tv/openai-skydive-lets-chatgpt-control-your-mac-by-voice-or-text",
+      "title": "OpenAI Skydive lets ChatGPT control your Mac by voice or text"
+    },
+    {
+      "author": "Akshay Gangwar",
+      "date": "2026-12-15T04:49:55.000Z",
+      "domain": "androidauthority.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.androidauthority.com/openai-skydive-computer-use-3746433/",
+      "title": "ChatGPT\u2019s new Skydive mode can control your Mac while you\u2019re still talking"
+    },
+    {
+      "date": "2026-12-16T06:59:29.000Z",
+      "domain": "myzaker.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzOTZhQ2M3U1dIYU1TYnBTQlEzV2ZQaERuUkpDaW1wYkJLUDdjNzRlQmZiR3YtWWI0ZmIzVnV4bjRRZlN4UmVuX1BEeGdpVkNOeDU4cHR4Z1NfWjJic0F1T3BnbVl0LTQ",
+      "title": "OpenAI \u53d1\u5e03 Skydive \u5de5\u5177 ChatGPT \u53ef\u5728 Mac \u4e0a\u64cd\u63a7\u7535\u8111"
+    },
+    {
+      "author": "MacRumors",
+      "date": "2026-12-16T04:51:58.000Z",
+      "domain": "macrumors.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://forums.macrumors.com/threads/openai-launches-skydive-for-real-time-mac-control-in-chatgpt.2496595/",
+      "title": "OpenAI Launches Skydive for Real-Time Mac Control in ChatGPT"
+    },
+    {
+      "date": "2026-12-16T00:08:48.000Z",
+      "domain": "thehindubusinessline.com",
+      "image": "https://kagiproxy.com/img/s7fEzrg7l-F6v_b86C5_ZQ49RYnNNeBsF5WE4myCol7hVrl1vN8dnkZrWM0Je-xsEe-8CGfZdH3taBFON8yoZ7JeysYNi8YVDl_P00rNOV_159DGZ6ZkwgXLxoHidi_nJo-Cp--ZGt2e7A4psjGdBndkNtI-RwaQULW58oDlS0oz99heC0ffumxkXfsCiR9w84NkrdB8VlX58g",
+      "image_caption": "",
+      "link": "https://www.thehindubusinessline.com/info-tech/openais-skydive-explained-how-it-lets-chatgpt-see-click-and-operate-your-mac/article71820039.ece",
+      "title": "OpenAI\u2019s Skydive explained: How it lets ChatGPT see, click and operate your Mac"
+    },
+    {
+      "author": "TANEA Newsroom",
+      "date": "2026-12-15T22:58:42.000Z",
+      "domain": "tanea.gr",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.tanea.gr/2026/12/16/science-technology/skydive-i-nea-leitourgia-tis-openai-pou-epitrepei-sto-chatgpt-na-xeirizetai-ton-ypologisti-me-fonitikes-entoles/",
+      "title": "Skydive: \u0397 \u03bd\u03ad\u03b1 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03c4\u03b7\u03c2 OpenAI \u03c0\u03bf\u03c5 \u03b5\u03c0\u03b9\u03c4\u03c1\u03ad\u03c0\u03b5\u03b9 \u03c3\u03c4\u03bf ChatGPT \u03bd\u03b1 \u03c7\u03b5\u03b9\u03c1\u03af\u03b6\u03b5\u03c4\u03b1\u03b9 \u03c4\u03bf\u03bd \u03c5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03c4\u03ae \u03bc\u03b5 \u03c6\u03c9\u03bd\u03b7\u03c4\u03b9\u03ba\u03ad\u03c2 \u03b5\u03bd\u03c4\u03bf\u03bb\u03ad\u03c2"
+    },
+    {
+      "author": "\u041e\u043b\u044c\u0433\u0430 \u0417\u0430\u0432\u0430\u0434\u0430",
+      "date": "2026-12-15T11:11:12.000Z",
+      "domain": "rbc.ua",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.rbc.ua/rus/news/openai-navchila-chatgpt-keruvati-macbook-1797328512.html",
+      "title": "OpenAI \u043d\u0430\u0432\u0447\u0438\u043b\u0430 ChatGPT \u043a\u0435\u0440\u0443\u0432\u0430\u0442\u0438 MacBook: \u0449\u043e \u0432\u043c\u0456\u0454 \u043d\u043e\u0432\u0438\u0439 \u0456\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442 Skydive"
+    },
+    {
+      "date": "2026-12-15T11:07:58.000Z",
+      "domain": "theneurondaily.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBRTHQwRk82Qzhxb2dBclZEQmhnOHVPcWtPTGhQQTJUbmVKMnJBN3Qyc0xmSjVfMWxRcHFtRVlqTFVUOUhtMFAwc3BFLTZ2bm9kYXVOUG5fUUxUeTAyQkNFY2l6NjJRS1Vqa1V3X2tfdGFQSmpLQlE",
+      "title": "\ud83d\ude3a OpenAI\u0027s new Skydive runs your Mac"
+    },
+    {
+      "date": "2026-12-15T00:20:51.000Z",
+      "domain": "bloomberg.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOYjc2aDdENmRMVW96U1ZkUWh0VlZfTTRUNEx6UGkyRzFKcDI4WmxwOU1fMUxKSl80WTgwZVdRY3RUeTBOa3pZcUZwV2JPVjFyRl81Qk1kUEoxdnNLekZYaHpxM3hHTkdOc1o5Zkh0ZHRlSVAzMFBoSC1RMUgxMTF4LWdMSllsWXVjOTRMZXJ2WDVCTHphdDlkODdmbk1IeGllM3NiM2NvY3VxdWFtUXVj",
+      "title": "Watch OpenAI\u2019s Skydive Brings Mac Voice Control, Privacy Risks"
+    },
+    {
+      "date": "2026-12-16T07:00:00.000Z",
+      "domain": "ltn.com.tw",
+      "image": "",
+      "image_caption": "",
+      "link": "https://3c.ltn.com.tw/news/68677",
+      "title": "ChatGPT\u63a8\u65b0\u529f\u80fdSkydive\uff01\u958b\u53e3\u5c31\u80fd\u64cd\u63a7\u96fb\u8166\u3000\u9019\u4e9b\u7528\u6236\u6436\u5148\u7528"
+    },
+    {
+      "author": "Chris",
+      "date": "2026-12-15T06:32:37.000Z",
+      "domain": "ifun.de",
+      "image": "https://kagiproxy.com/img/bp7Wo6X0fXppscoNXZfkfhRMe7t3Wfj8lwWQvhVTVx_5_wAp-Wehb_WfPLtmHxzKQffMTEcqiR5aPPwrCcXFn6xfTyZaepFIyODCKKXfZ6jFrXsh7JAQpCx_QvEc7WHUpfpw1U3BhZW5KN4Mi5auEdc",
+      "image_caption": "",
+      "link": "https://www.ifun.de/openai-skydive-gemeinsam-mit-chatgpt-am-mac-arbeiten-297434/",
+      "title": "OpenAI Skydive: Gemeinsam mit ChatGPT am Mac arbeiten"
+    },
+    {
+      "date": "2026-12-15T17:07:00.000Z",
+      "domain": "index.hr",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.index.hr/vijesti/clanak/openai-lansirao-novu-aplikaciju-revolucionarno-je-poput-iphonea/2869065.aspx",
+      "title": "OpenAI lansirao novu aplikaciju. \"Revolucionarna je poput iPhonea\""
+    },
+    {
+      "date": "2026-12-16T06:16:45.000Z",
+      "domain": "hurriyetdailynews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.hurriyetdailynews.com/openai-unveils-tool-that-lets-users-control-computers-by-voice-230613",
+      "title": "OpenAI unveils tool that lets users control computers by voice"
+    },
+    {
+      "author": "Redacci\u00f3n",
+      "date": "2026-12-15T18:49:41.000Z",
+      "domain": "elfinanciero.com.mx",
+      "image": "https://kagiproxy.com/img/lnB_L-q7qlrpnV-TY0R1HdLdQLBpdoR29fRwDWwiF6vdpAsW8Z3Z3hmcIH6LwZ2u7Au6I92hPDPd4ggRLXc_9E7Yn-4qNx1ST6C2kobk0kotIzRKtL7EGRTDaqY0h06xuUc3HqX4nqQR16GN0XkfkcjCnengd4BtIzugEHKTVXV-ASJVHQlmgzyfbYyiQTlbzanBAax40GE9OmkpJzPWt_CsPS7c0bpQ69c2cGECO8SEK6LOD8O0F6mmptZoong2VvIYes_ytye4twfi9lvLjzwZ2CrFHZI",
+      "image_caption": "ChatGPT puede hacer tareas por ti en tu Mac: conoce Skydive y c\u00f3mo utilizarlo. (Fotoarte: El Financiero | Cr\u00e9dito: openai.com)",
+      "link": "https://www.elfinanciero.com.mx/tech/2026/12/15/controla-tu-compu-con-la-voz-como-activar-skydive-en-chatgpt-y-quien-puede-usarlo-en-mexico/",
+      "title": "Controla tu compu con la voz: C\u00f3mo activar Skydive en ChatGPT y qui\u00e9n puede usarlo en M\u00e9xico"
+    },
+    {
+      "date": "2026-12-15T12:00:13.408Z",
+      "domain": "news.kagi.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://kite.kagi.com/tech/2026121511/openai-launches-skydive-letting-chatgpt-control-macs-in-real-time",
+      "title": "Kagi News earlier coverage: OpenAI launches Skydive, letting ChatGPT control Macs in real time"
+    }
+  ],
+  "business_angle": "",
+  "category": "Technology",
+  "cluster_number": 1,
+  "did_you_know": "",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=fastcompany.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "fastcompany.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=futurism.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "futurism.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=neowin.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "neowin.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=yahoo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "yahoo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=gizmodo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "gizmodo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ndtv.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ndtv.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thenationalnews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thenationalnews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=businessinsider.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "businessinsider.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=androidcentral.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "androidcentral.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=pingwest.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "pingwest.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=t3n.de\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "t3n.de"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=platformer.news\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "platformer.news"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=seekingalpha.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "seekingalpha.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=demorgen.be\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "demorgen.be"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=benchmark.pl\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "benchmark.pl"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=zawya.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "zawya.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ifanr.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ifanr.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=businessinsider.tw\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "businessinsider.tw"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techradar.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techradar.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=macobserver.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "macobserver.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techrepublic.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techrepublic.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=9to5mac.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "9to5mac.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=siliconrepublic.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "siliconrepublic.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=arynews.tv\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "arynews.tv"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=androidauthority.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "androidauthority.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=myzaker.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "myzaker.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=macrumors.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "macrumors.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thehindubusinessline.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "thehindubusinessline.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=tanea.gr\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "tanea.gr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=rbc.ua\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "rbc.ua"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=theneurondaily.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "theneurondaily.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=bloomberg.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "bloomberg.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ltn.com.tw\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ltn.com.tw"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ifun.de\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ifun.de"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=index.hr\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "index.hr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=hurriyetdailynews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "hurriyetdailynews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=elfinanciero.com.mx\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "elfinanciero.com.mx"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=news.kagi.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "news.kagi.com"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\ud83e\udd16",
+  "feed_category": "Technology",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "",
+  "humanitarian_impact": "",
+  "industry_impact": [
+    "Advertising and retail: Brands are responding to the possibility of agents shopping for consumers by investing in customer experiences and loyalty programs. New Balance spent more than $25 million on store updates and sales-associate training, Macy\u2019s is emphasizing in-store events, and JPMorgan Chase is offering exclusive dining experiences. The source also reports a shift toward niche creators and out-of-home advertising [yahoo.com#1]."
+  ],
+  "international_reactions": [],
+  "item_category": "Ai Agents",
+  "key_players": [],
+  "location": "",
+  "number_of_titles": 38,
+  "perspectives": [
+    {
+      "sources": [
+        {
+          "name": "H\u00fcrriyet Daily News",
+          "url": "https://www.hurriyetdailynews.com/openai-unveils-tool-that-lets-users-control-computers-by-voice-230613"
+        }
+      ],
+      "text": "Steve Way, disability advocate: Way demonstrated using voice commands to edit footage after an injury left him unable to use a keyboard, illustrating how desktop agents could offer an alternative input method for some people with physical disabilities [hurriyetdailynews.com#1][androidcentral.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Reuters, carried by Zawya",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv"
+        }
+      ],
+      "text": "Security researchers: Researchers warned that an agent with screen access and the ability to click or type could expose sensitive information or carry out unintended actions if it makes an error or encounters malicious instructions in content [zawya.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Yahoo Finance, republishing Axios Media Trends",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLXBGaFV2RzVxblRuYV83cjVMeUNTYmwtVVlTcWszVk5IS2RYdEQ4MjluYTgtSDR2VEdWX0NEalhIRnN3bVpDLXZKTmNlamoxWGdPTl80dTlUMDFtSTdEaUVsSVVRb01GYjFOZzFJMk4zaVlvZF8wRkRRckJqSl9CTi1tMXJSNVhBb0taSzRYdndfQ2sxUnR0Q3VIazFSc3NZQnMwalBHWXU"
+        }
+      ],
+      "text": "Joe Marchese, investor and author: Marchese said a shift to agents making purchases could leave advertisers with fewer chances to intercept a consumer during a search or purchase, increasing the importance of building brand preference [yahoo.com#1]."
+    }
+  ],
+  "primary_image": {
+    "caption": "ChatGPT puede hacer tareas por ti en tu Mac: conoce Skydive y c\u00f3mo utilizarlo. (Fotoarte: El Financiero | Cr\u00e9dito: openai.com)",
+    "credit": "elfinanciero.com.mx",
+    "link": "https://www.elfinanciero.com.mx/tech/2026/12/15/controla-tu-compu-con-la-voz-como-activar-skydive-en-chatgpt-y-quien-puede-usarlo-en-mexico/",
+    "url": "https://kagiproxy.com/img/JdiXVDDPRv6pdpGS8JKjRNzpO0R3xPEXWkHpZYMzHpOFxQtlZ2TyzuHYeqW0tSTMm1o53IRDbTOCd7bAPkx5b3qVS24vnbVdLGVpi1PlBGrrLkHSDQpjFGG2ZKJLCXtUIn4Qa0RYn5wHKRsFvb0Z32WdGGT5gXlQePSLpgxOu7R9Uk07jaqZfE8OktSUjC4oqjqNfRFJ3_xyslTC7lWGMyxY5sVCPx3pEAJdYzgh8hlOHN1Ss9PShLpQ9DPoRxyrAq369Jj2cVBWg-Ff_SnZn1i2mfibkBA"
+  },
+  "published": "2026-12-16T12:00:13.326Z",
+  "quote": "There\u2019s nothing that feels anything close to this in the market.",
+  "quote_attribution": "Futurism",
+  "quote_author": "Sam Altman, OpenAI chief executive",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://www.tanea.gr/2026/12/16/science-technology/skydive-i-nea-leitourgia-tis-openai-pou-epitrepei-sto-chatgpt-na-xeirizetai-ton-ypologisti-me-fonitikes-entoles/",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxOYjc2aDdENmRMVW96U1ZkUWh0VlZfTTRUNEx6UGkyRzFKcDI4WmxwOU1fMUxKSl80WTgwZVdRY3RUeTBOa3pZcUZwV2JPVjFyRl81Qk1kUEoxdnNLekZYaHpxM3hHTkdOc1o5Zkh0ZHRlSVAzMFBoSC1RMUgxMTF4LWdMSllsWXVjOTRMZXJ2WDVCTHphdDlkODdmbk1IeGllM3NiM2NvY3VxdWFtUXVj",
+    "https://www.index.hr/vijesti/clanak/openai-lansirao-novu-aplikaciju-revolucionarno-je-poput-iphonea/2869065.aspx",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTHVrdWpOMGVtLWJuU0VDN1pnYkxhb1lSckMtcy10bGNFSmFJbC04WW5fTXVzX0tnN2U2R0NNS3BQWEdZaWgzUDRnVTh5c2ZOcUZRS1ZJamhnc0RyYkxRS3BROEtsREdqRkNVUW9pY1VkdHFtRFU0OWRNTWRURWhocjJQMGFCRzV2TjAtZ1BkY0JxQUlmd3dfUkRrZnU1Zm1kX1ozUzNTMjJFajVLVzJZdlRBVWtzTWY2OHExYXRXV3VJOC00T2xv",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNLXBGaFV2RzVxblRuYV83cjVMeUNTYmwtVVlTcWszVk5IS2RYdEQ4MjluYTgtSDR2VEdWX0NEalhIRnN3bVpDLXZKTmNlamoxWGdPTl80dTlUMDFtSTdEaUVsSVVRb01GYjFOZzFJMk4zaVlvZF8wRkRRckJqSl9CTi1tMXJSNVhBb0taSzRYdndfQ2sxUnR0Q3VIazFSc3NZQnMwalBHWXU",
+    "https://www.siliconrepublic.com/machines/openai-skydive-gpt-6-live-ai-chatgpt-google-gemini-2026-launch",
+    "https://www.ifanr.com/1701296",
+    "https://www.fastcompany.com/91658591/did-openai-just-eat-apples-lunch",
+    "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBEeTcxMDJ2OEM2WUxFam1DTktEUU8wSUM1WXBhcXhkdzNZeWs5QndBd1JaMFRGYkxWRmFpZzk5RkZqSF9Fa1JCNw",
+    "https://arynews.tv/openai-skydive-lets-chatgpt-control-your-mac-by-voice-or-text",
+    "https://www.neowin.net/news/openais-skydive-reverse-engineers-itself-to-create-a-free-open-source-alternative/",
+    "https://www.businessinsider.tw/article/11083",
+    "https://www.demorgen.be/nieuws/dit-lijkt-de-grootste-verandering-sinds-chatgpt-verandert-skydive-van-openai-voorgoed-hoe-we-met-computers-werken~b116bc58/",
+    "https://www.thehindubusinessline.com/info-tech/openais-skydive-explained-how-it-lets-chatgpt-see-click-and-operate-your-mac/article71820039.ece",
+    "https://www.ifun.de/openai-skydive-gemeinsam-mit-chatgpt-am-mac-arbeiten-297434/",
+    "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzOTZhQ2M3U1dIYU1TYnBTQlEzV2ZQaERuUkpDaW1wYkJLUDdjNzRlQmZiR3YtWWI0ZmIzVnV4bjRRZlN4UmVuX1BEeGdpVkNOeDU4cHR4Z1NfWjJic0F1T3BnbVl0LTQ",
+    "https://www.hurriyetdailynews.com/openai-unveils-tool-that-lets-users-control-computers-by-voice-230613",
+    "https://www.techrepublic.com/article/news-openai-skydive-chatgpt-mac-voice-control/",
+    "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNjBKTktTWVZCZjlCZzRrYjRmQ1RsaWYxMTRtdGZsR0FxY1V3bGJBLS1fd3lWTm9QUzE3MnBTVExqOEN1dmVFYkgtMXM2VHpCU09wMDQxeXFkWFo2UTZacW1QRG1kUHBCTUFvWFpQZF90TWFaenRYT1MxZ2txa1J2Yi1CS1dZeUl1V1hXRWtkT1A3Y1c0a2Nud0phY2x3cTV6dHNKMnhJRDhtNU51YzE5QmlQbWNDUnY5c2VUaWE2LVVkVEU2VkdrWg",
+    "https://9to5mac.com/2026/12/15/this-clever-workaround-lets-chatgpts-skydive-interact-with-your-iphone/",
+    "https://www.techradar.com/ai-platforms-assistants/chatgpt/it-responds-to-commands-faster-than-a-human-with-a-mouse-could-openais-new-skydive-ai-can-control-your-computer-in-real-time-and-its-blowing-peoples-minds",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTFBRTHQwRk82Qzhxb2dBclZEQmhnOHVPcWtPTGhQQTJUbmVKMnJBN3Qyc0xmSjVfMWxRcHFtRVlqTFVUOUhtMFAwc3BFLTZ2bm9kYXVOUG5fUUxUeTAyQkNFY2l6NjJRS1Vqa1V3X2tfdGFQSmpLQlE",
+    "https://www.businessinsider.com/openai-skydive-jony-ive-ai-device-2026-12",
+    "https://seekingalpha.com/article/4977979-openais-skydive-may-start-another-saaspocalypse",
+    "https://futurism.com/artificial-intelligence/sam-altman-openai-released-equivalent-iphone",
+    "https://news.google.com/rss/articles/CBMidEFVX3lxTFBtNHUzM0ZHUHlack9XcUliYnFQMWxqQUk2c1FrUHh1U3NDYzF2bkxGcWhjT0w2M2pqcWNYX3ItblhfLTVwdlFJT3Jua3ptNnJlTTI3OXBKMzRTTG54eVVLbVlLdHYwMllqdDRsM1NoNXBxV0dN",
+    "https://www.androidauthority.com/openai-skydive-computer-use-3746433/",
+    "https://forums.macrumors.com/threads/openai-launches-skydive-for-real-time-mac-control-in-chatgpt.2496595/",
+    "https://kite.kagi.com/tech/2026121511/openai-launches-skydive-letting-chatgpt-control-macs-in-real-time",
+    "https://www.rbc.ua/rus/news/openai-navchila-chatgpt-keruvati-macbook-1797328512.html",
+    "https://gizmodo.com/sam-altman-thinks-openai-just-had-its-iphone-moment-2000852534",
+    "https://t3n.de/news/skydive-ueber-diese-chatgpt-funktion-kannst-du-deinen-computer-kuenftig-per-sprache-steuern-1778648/",
+    "https://www.techradar.com/ai-platforms-assistants/chatgpt/i-gave-chatgpt-skydive-control-of-my-mac-and-used-photoshop-without-touching-my-keyboard-it-was-as-wild-as-it-sounds",
+    "https://www.ndtv.com/world-news/what-is-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer-12470693#publisher=newsstand",
+    "https://www.benchmark.pl/chatgpt-skydive-wywoluje-opad-szczeki-zapomniasz-o-klawiaturze-i-myszy-7361821776595424a",
+    "https://3c.ltn.com.tw/news/68677",
+    "https://www.androidcentral.com/apps-software/ai/openai-unveils-new-voice-powered-computer-software-skydive-that-ceo-sam-altman-says-is-one-of-the-coolest-things-the-company-has-done",
+    "https://www.elfinanciero.com.mx/tech/2026/12/15/controla-tu-compu-con-la-voz-como-activar-skydive-en-chatgpt-y-quien-puede-usarlo-en-mexico/",
+    "https://www.macobserver.com/news/openai-launches-skydive-to-control-your-mac-in-real-time-with-chatgpt/"
+  ],
+  "suggested_qna": [
+    {
+      "answer": "No. The project description says it supports macOS 14 Sonoma or later and Python 3.11 or later, and does not require a full Xcode installation to compile [neowin.net#1].",
+      "question": "Does Freefall require Xcode to compile?"
+    }
+  ],
+  "summary": "Less than 48 hours after OpenAI launched its Skydive computer-control feature, a developer used it to build Freefall, a free, open-source Mac alternative that supports multiple AI models [neowin.net#1]. Skydive, a feature in the ChatGPT Mac app, lets users direct an AI to operate on-screen apps through voice or text while it watches a live desktop feed [ndtv.com#1][thehindubusinessline.com#1].\n\nFreefall combines a native Swift and SwiftUI Mac app with a Python agent backend. It uses Apple\u2019s ScreenCaptureKit to capture and stream timestamped screen changes alongside partial voice transcripts. An AI planner issues mouse and keyboard commands, while a separate model checks task completion and risk [neowin.net#1]. Its developer says the app supports different model providers, stores API keys in the macOS login Keychain and includes an emergency stop triggered by pressing Escape twice [neowin.net#1].\n\nSkydive remains available only to eligible paid subscribers on Mac, with weekly use drawing from shared ChatGPT and Codex allowances. OpenAI says a Windows version is in development [zawya.com#1][techrepublic.com#1]. Freefall\u2019s privacy and safety claims come from its developer [neowin.net#1].",
+  "talking_points": [
+    "Shared allowances: Skydive use counts even while it listens and draws on the same weekly ChatGPT and Codex pool. The cited limits range from five hours on Pro 100 to 25 hours on Pro 500 at default speed, but just 2.7 hours at its fastest setting [zawya.com#1][thehindubusinessline.com#1].",
+    "Safety monitoring: OpenAI says real-time operation ruled out its usual prompt-by-prompt safety checks, so it built a system that monitors the model\u2019s internal activations and sends flagged behavior for a second review [ndtv.com#1].",
+    "Agent competition: OpenAI also announced plans to combine Chat and Work modes in ChatGPT, while DeepSeek released a model update highlighting its computer-use-agent capabilities, according to iFanr [ifanr.com#1]."
+  ],
+  "technical_details": [
+    "Benchmark results: OpenAI reported that Skydive completed desktop tasks in about two minutes, compared with 11 minutes for its earlier computer-use feature, with similar accuracy [ndtv.com#1][zawya.com#1].",
+    "Permission and interruption controls: Apple\u2019s macOS 27.3 update separates Accessibility permissions from System \u0026 App Protection Override, and adds an indicator when an app controls another app using that override [techrepublic.com#1]."
+  ],
+  "timeline": [
+    {
+      "content": "OpenAI debuted Operator, an early computer-use agent [news.kagi.com#1]",
+      "date": "January 2025",
+      "date_iso": "2025-01"
+    },
+    {
+      "content": "OpenAI announced its acquisition of Sky developer Software Applications Inc. [news.kagi.com#1]",
+      "date": "23 October 2025",
+      "date_iso": "2025-10-23"
+    },
+    {
+      "content": "OpenAI launched Skydive in the ChatGPT Mac app [androidcentral.com#1]",
+      "date": "14 December 2026",
+      "date_iso": "2026-12-14"
+    },
+    {
+      "content": "Developer reported building the Freefall alternative with Skydive [neowin.net#1]",
+      "date": "15 December 2026",
+      "date_iso": "2026-12-15"
+    }
+  ],
+  "title": "Developer uses OpenAI\u2019s Skydive to build free Mac agent",
+  "travel_advisory": "",
+  "unique_domains": 37,
+  "url": "https://www.fastcompany.com/91658591/did-openai-just-eat-apples-lunch",
+  "user_action_items": []
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>
