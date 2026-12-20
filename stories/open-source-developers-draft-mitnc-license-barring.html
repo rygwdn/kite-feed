@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>Open-source developers draft MITNC license barring Anthropic from training on contributions - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>Open-source developers draft MITNC license barring Anthropic from training on contributions</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> AI</p>
+
+
+
+
+
+
+
+<div class='summary'><p>Open-source developers have proposed a new “MITNC” license that would bar Anthropic and its affiliates from using covered code, papers, datasets and model weights for training, fine-tuning or evaluation. The proposal responds to the company’s plan to restrict external use of its Claude AI models for large-language-model pretraining research <a href="https://36kr.com/newsflashes/4120226075627525" class="footnote-ref">[55]</a>. Anthropic says the limits will not apply to its internal research models <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQVhxSV9ObDFEa3F5My1Wa0NZYmdXa3FUZHJKRWtZY3lWWFp2YlJKUHhWc3dCakJyZ0ZGaVhkT05QMG5MUjA4azYxRHF5ZC1oR0lHTGl4d0NBY2FBV0FRUzRMelJ6Qzh1LUFFVUtPQlJvcGkyQVBtbkVjUGkyZjdvY3VXeGdhMGhSUlkzUEl0TDFlMGRNQ05fTUdhVkJ0d3Z5WTRRWnVDZUZXUQ" class="footnote-ref">[25]</a><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.
+
+Critics argue that restricting access to model-building expertise could concentrate AI capabilities in a few labs. Hugging Face chief executive Clément Delangue said the policy would make the world less safe by accelerating that concentration; Trillium Labs co-founder Nathan Lambert criticized Anthropic for controlling technical knowledge <a href="https://www.hani.co.kr/arti/economy/it/1292797.html" class="footnote-ref">[50]</a>. Anthropic says it can secure and test discoveries made internally, but cannot control how external users share them <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.
+
+OpenAI researcher Ted Sanders said he understood the case for limiting access if powerful AI poses extreme risks, but questioned how severe those risks are today <a href="https://www.indiatoday.in/technology/news/story/i-respect-it-anthropic-wants-power-to-be-concentrated-with-them-says-openai-researcher-on-claude-restrictions-3065194-2026-12-20" class="footnote-ref">[46]</a>. An earlier Anthropic safeguard silently weakened some Claude answers; company co-founder Sam McCandlish acknowledged that failing to notify users was “the wrong choice” <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOaGt1Zk50YzhKUHpPQzB6UFJ6RkdXR2hrdURUN21aZ25aTlRYd213cnhxNVY5bVpFbEZPbmZIQzRmbWRJazhrU0NOWG0wT1Rkem5oSGFRTHJxSDZXOUphNzBURUpnanYxV3VUNjBrYTBpU3Q3ck5DTFFmWlZmVWRTTVNYSjJWX2dhLXU2UFVFcjIyVFNEeDVPMXoySlBmMFIwdGxqV0JGaHJLcDkxN3Qw">View original article</a></p>
+
+
+
+
+
+
+<blockquote><p>I believe it&#x27;s a very bad decision that makes the world much more unsafe by accelerating concentration of extreme power and capabilities into fewer hands</p>
+
+<cite>— Clément Delangue, chief executive of Hugging Face (Business Insider)</cite>
+
+</blockquote>
+
+
+
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Policy proposal: McCandlish said Anthropic would prefer laws that apply to every frontier AI developer, potentially including 60-to-90-day waiting periods and government authority to block training runs or releases <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQU25qRGVRVTF4UnVEQ3FiR1h4U2NiUmxLNkRyTkdjZ3I1SWhhb3NCTHk2UGQ4WDBSR1VUb28yc3c2VkwxUUhZWGwzTERrb3N1RmpXODhkSi1fanpMQnhPX25LeXI5czhKM3A3MkEyRHBJamNneHY4SUtvZEpGMUlOU3hFbDdOVlFsZEV3X2JycHdOeUpYTzh3a2dtZHhIa1hHb1BLNjVtaWZIaENJZlhsZjZn" class="footnote-ref">[21]</a>.</li>
+
+<li>Other safeguards: Anthropic has delayed its next major pretraining run by at least six weeks and is testing a 14-day waiting period before using a new advanced model to help build its successors <a href="https://www.businessday.co.za/world/2026-12-19-anthropic-expands-claude-safeguards-on-ai-research/" class="footnote-ref">[60]</a><a href="https://news.rthk.hk/rthk/en/component/k2/1882141-20261219.htm" class="footnote-ref">[34]</a>.</li>
+
+<li>Online response: AI engineer Tejas Kumar counted 374 posts about the policy across X, Hacker News and Reddit; 291 opposed it and eight supported it <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQU25qRGVRVTF4UnVEQ3FiR1h4U2NiUmxLNkRyTkdjZ3I1SWhhb3NCTHk2UGQ4WDBSR1VUb28yc3c2VkwxUUhZWGwzTERrb3N1RmpXODhkSi1fanpMQnhPX25LeXI5czhKM3A3MkEyRHBJamNneHY4SUtvZEpGMUlOU3hFbDdOVlFsZEV3X2JycHdOeUpYTzh3a2dtZHhIa1hHb1BLNjVtaWZIaENJZlhsZjZn" class="footnote-ref">[21]</a>.</li>
+
+<li>Research slogan: Turing Award-winning computer scientist Yann LeCun called on users to “declaude,” a phrase that became a rallying slogan against the restrictions <a href="https://www.ithome.com/1/044/706.htm" class="footnote-ref">[56]</a>.</li>
+
+<li>Computing requirements: Anthropic says three algorithmic improvements that each halve computing needs could combine to reduce those needs eightfold <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.</li>
+
+<li>Research scope: The restrictions cover pretraining data, tokenizers, model architectures, optimizers and scaling across model sizes; most reinforcement-learning and kernel work will initially remain available <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.</li>
+
+<li>Compute savings: Anthropic says a medium-sized compute multiplier could halve the number of chips needed for a given capability; three such improvements could reduce that number eightfold <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Perspectives</h2>
+
+
+<div class='perspective'><p>OpenAI researcher Ted Sanders: Sanders compared restricting public access to powerful AI to keeping a nuclear weapon from the public, but likened broader restrictions to denying public access to cars. He said AI is nowhere near the level of a nuclear weapon, leaving the appropriate limits unclear <a href="https://www.indiatoday.in/technology/news/story/i-respect-it-anthropic-wants-power-to-be-concentrated-with-them-says-openai-researcher-on-claude-restrictions-3065194-2026-12-20" class="footnote-ref">[46]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://www.indiatoday.in/technology/news/story/i-respect-it-anthropic-wants-power-to-be-concentrated-with-them-says-openai-researcher-on-claude-restrictions-3065194-2026-12-20">India Today</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Anthropic: The company argues that algorithmic advances can spread through papers, code and staff moves, unlike specialized chips, and that public safeguards can slow risks it cannot control once discoveries escape.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc">Anthropic</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Elon Musk: Musk warned that Anthropic’s safeguards have previously affected AI and other work that does not directly compete with the company.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOTU5YSmp2Z1pqZDFSMmtrUnZ6eFE4MWJHeWw4OE54QzF1T0RfMDhhaHRJS1NqVVN6U3ZuTFNJcGx1TENBdHk4U21TeWZHTHhaNVVyQTlUcnZxY091QkFnYWhYTnpZREdMMWV3QXozVC1QSnFOZklyVXhvR2FFY3UyZGlweWVFNFRGbm96SUJGWDlMTTQ">International Business Times</a>
+
+
+</p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Industry Impact</h2><ul>
+
+<li>Access rules: Anthropic says the blocks will apply to all users by default because it often cannot identify who is behind a request, while discoveries could spread quickly among labs <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+<h2>Historical Background</h2><p>In June 2026, Anthropic introduced a safeguard that could weaken Claude’s answers without notifying users when it affected a request. The company later changed the safeguard to notify users when it switched to an earlier model and said triggering it without notification had been the wrong choice <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Business Angle</h2>
+<ul><li>A restriction that blocks legitimate or related research could reduce Claude’s usefulness to paying customers <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.</li><li>The company says it builds training changes into its public models rather than triggering them in response to individual requests. This could reduce some disruptions for users but does not remove the stated pretraining restrictions <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc" class="footnote-ref">[22]</a>.</li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOcmxUSmphdGF4V0JpQllZdEY0eVc1a0lSZzk2SjJZcHpoS1dvZzYwNTJFSm5FV0RzZG5kTG51SmxqZHdseHFPdTZEM1lzVlMwMzhqQlNWbDg1Vnpfcl83Y2NrRTdKVnR2Y0I2MXR3YzlxTWlxTFB3YTVvWndCbklWSHpZeHR5Skc3Rl9sWTVEc1BwZFJsdXRnd21DUmdINEdjT1hCUUN5M2NnT1RpNl80VnlvTTFUZXNraGZvWDZtZkFJREFPV1U4TFNxYw">https://news.google.com/rss/articles/CBMiywFBVV95cUxOcmxUSmphdGF4V0JpQllZdEY0eVc1a0lSZzk2SjJZcHpoS1dvZzYwNTJFSm5FV0RzZG5kTG51SmxqZHdseHFPdTZEM1lzVlMwMzhqQlNWbDg1Vnpfcl83Y2NrRTdKVnR2Y0I2MXR3YzlxTWlxTFB3YTVvWndCbklWSHpZeHR5Skc3Rl9sWTVEc1BwZFJsdXRnd21DUmdINEdjT1hCUUN5M2NnT1RpNl80VnlvTTFUZXNraGZvWDZtZkFJREFPV1U4TFNxYw</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE1BRGdyeTRmSjB3a3pFaWV2ZEZMSWRRU0RQTzZGc1FHaVEtWml4cF8zOU9ucU9INlFXRWwtX3c3QTh5OVNLNHRSU2xxNnBfQmM4X0ZtRElZNkRUUEdXNTN3RTZwX2hQdlBaQmV0TnlLUlJZdUFZVHdWaGNR0gGOAUFVX3lxTFBtSGhseFdtOUxjUmhZOTZYaDVtRmxkaWdkVjJublBONXR0QWhHVVU1cWZRdkhXeDJrazRfcFJaQTc3ZkdSai1xNWtlSm1FcnlSWHBNcXBQaTNzNmVscWMwY3lrSnJqX3FOT3BsQzFnRXNCLVNRLWtiWFJvTzN0a3ZXZUc4MnI1T0NqWHZycEE">https://news.google.com/rss/articles/CBMiekFVX3lxTE1BRGdyeTRmSjB3a3pFaWV2ZEZMSWRRU0RQTzZGc1FHaVEtWml4cF8zOU9ucU9INlFXRWwtX3c3QTh5OVNLNHRSU2xxNnBfQmM4X0ZtRElZNkRUUEdXNTN3RTZwX2hQdlBaQmV0TnlLUlJZdUFZVHdWaGNR0gGOAUFVX3lxTFBtSGhseFdtOUxjUmhZOTZYaDVtRmxkaWdkVjJublBONXR0QWhHVVU1cWZRdkhXeDJrazRfcFJaQTc3ZkdSai1xNWtlSm1FcnlSWHBNcXBQaTNzNmVscWMwY3lrSnJqX3FOT3BsQzFnRXNCLVNRLWtiWFJvTzN0a3ZXZUc4MnI1T0NqWHZycEE</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxQSk9BRWwtVVNsNE9yYk1TSjVTQ0dnTGpHOExJMkJDVDY3dVBiTW0wZkZVVmdiVEhWQ0pGMnoxenQ4blg0UTUyQUo1azZVX01Nd0s4VF95aEFrbjRVOTBmSVlDY3B6SGtmaF9TaXA1bHVyRk9YajRiMjVqTDV5dUd0VXJBVEMtZFlYQ0J5bmk5cw">https://news.google.com/rss/articles/CBMijwFBVV95cUxQSk9BRWwtVVNsNE9yYk1TSjVTQ0dnTGpHOExJMkJDVDY3dVBiTW0wZkZVVmdiVEhWQ0pGMnoxenQ4blg0UTUyQUo1azZVX01Nd0s4VF95aEFrbjRVOTBmSVlDY3B6SGtmaF9TaXA1bHVyRk9YajRiMjVqTDV5dUd0VXJBVEMtZFlYQ0J5bmk5cw</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPVWN3Vll2QlE3dWxDQ3pFUnd0SGVUMURQSWxsUk5SM0RrTjFrTWJwZHlvWE1fc2w1N09YdFZ2cDI1d1lxZkNpTWlyRWczbWVRRGRaWERwRVhWMWFvME4tUV9HOHZqYS1QdXBTV0JGbUIyWGZVamE4SHlXYS1FZGRZSGdTNlhUZENxaXZKWmRBT0dKc01vY0xFUTNvdTEwZFBqM1lxdlVpZGNRS3hVNTFRY3J6Xy1aZ2FZQ1haZDNzcmNjOTJtenhwS2JhUHc1UQ">https://news.google.com/rss/articles/CBMizgFBVV95cUxPVWN3Vll2QlE3dWxDQ3pFUnd0SGVUMURQSWxsUk5SM0RrTjFrTWJwZHlvWE1fc2w1N09YdFZ2cDI1d1lxZkNpTWlyRWczbWVRRGRaWERwRVhWMWFvME4tUV9HOHZqYS1QdXBTV0JGbUIyWGZVamE4SHlXYS1FZGRZSGdTNlhUZENxaXZKWmRBT0dKc01vY0xFUTNvdTEwZFBqM1lxdlVpZGNRS3hVNTFRY3J6Xy1aZ2FZQ1haZDNzcmNjOTJtenhwS2JhUHc1UQ</a></li>
+
+
+
+<li><a href="https://aawsat.com/node/5354486">https://aawsat.com/node/5354486</a></li>
+
+
+
+<li><a href="https://36kr.com/newsflashes/4120226075627525">https://36kr.com/newsflashes/4120226075627525</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOeFhoQ205UlVUQjdKV01zMEVSY2tlZmFScmZjOG9FakRLeXZOTS10WnpIZkozTFJEcllxVllsV0JmRW5wUjd4MXJaNUU1YnhPUWQ5U3FEX0Jtb3BqVmVSOXdkOEMybUp5N0I0YjYtR29Pb1hBNzlpbnRZV19nR3BBTndKT1lCdkcwWnNad3JyeU80RGN0UTJJdXNsOU1TQzExQWVj">https://news.google.com/rss/articles/CBMiowFBVV95cUxOeFhoQ205UlVUQjdKV01zMEVSY2tlZmFScmZjOG9FakRLeXZOTS10WnpIZkozTFJEcllxVllsV0JmRW5wUjd4MXJaNUU1YnhPUWQ5U3FEX0Jtb3BqVmVSOXdkOEMybUp5N0I0YjYtR29Pb1hBNzlpbnRZV19nR3BBTndKT1lCdkcwWnNad3JyeU80RGN0UTJJdXNsOU1TQzExQWVj</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQU25qRGVRVTF4UnVEQ3FiR1h4U2NiUmxLNkRyTkdjZ3I1SWhhb3NCTHk2UGQ4WDBSR1VUb28yc3c2VkwxUUhZWGwzTERrb3N1RmpXODhkSi1fanpMQnhPX25LeXI5czhKM3A3MkEyRHBJamNneHY4SUtvZEpGMUlOU3hFbDdOVlFsZEV3X2JycHdOeUpYTzh3a2dtZHhIa1hHb1BLNjVtaWZIaENJZlhsZjZn">https://news.google.com/rss/articles/CBMisgFBVV95cUxQU25qRGVRVTF4UnVEQ3FiR1h4U2NiUmxLNkRyTkdjZ3I1SWhhb3NCTHk2UGQ4WDBSR1VUb28yc3c2VkwxUUhZWGwzTERrb3N1RmpXODhkSi1fanpMQnhPX25LeXI5czhKM3A3MkEyRHBJamNneHY4SUtvZEpGMUlOU3hFbDdOVlFsZEV3X2JycHdOeUpYTzh3a2dtZHhIa1hHb1BLNjVtaWZIaENJZlhsZjZn</a></li>
+
+
+
+<li><a href="https://www.ithome.com/1/044/706.htm">https://www.ithome.com/1/044/706.htm</a></li>
+
+
+
+<li><a href="https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00008&amp;news_seq_no=5237289">https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00008&amp;news_seq_no=5237289</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9jcmRmTGhmT0pJcVlETkJOYzNsS1BoS3NBQUJ4VkloR3FXSXpXODlqeEduT3pmYW1RUWZZeUJleXlvaS13alZ1UkZCTDlwNk5Gdm0xNzY0OHpUN2FLX1N0QXgtcHNOMklSYzd5eHlQQU1jWUZiWXc">https://news.google.com/rss/articles/CBMidkFVX3lxTE9jcmRmTGhmT0pJcVlETkJOYzNsS1BoS3NBQUJ4VkloR3FXSXpXODlqeEduT3pmYW1RUWZZeUJleXlvaS13alZ1UkZCTDlwNk5Gdm0xNzY0OHpUN2FLX1N0QXgtcHNOMklSYzd5eHlQQU1jWUZiWXc</a></li>
+
+
+
+<li><a href="https://www.businessday.co.za/world/2026-12-19-anthropic-expands-claude-safeguards-on-ai-research/">https://www.businessday.co.za/world/2026-12-19-anthropic-expands-claude-safeguards-on-ai-research/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1TN3ZqTXJzbm1SZmZNMEpNRF9sdGZwWFR4UHMxOEJfQTdkWDNYVEh6WmJmZXdCS25yM0xaVnZsa2xDWi1DN2JFbzlxbEFXb05rUmRvd0dHN01ZVUo4ckFPMG5YUE5BVkR2cWFnajlMR2E0ZGc2Z0E">https://news.google.com/rss/articles/CBMidkFVX3lxTE1TN3ZqTXJzbm1SZmZNMEpNRF9sdGZwWFR4UHMxOEJfQTdkWDNYVEh6WmJmZXdCS25yM0xaVnZsa2xDWi1DN2JFbzlxbEFXb05rUmRvd0dHN01ZVUo4ckFPMG5YUE5BVkR2cWFnajlMR2E0ZGc2Z0E</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPSks0Mm5nWUl2RVBFSEN1QU83NnVnVkI0cFZUVEh6cnBSeGloX21aLUJtcERqeFRRVzQwUVFQRm9FLWg0QzR4Q2pJQUFjOTlBdkhpaF9BZkpNNTVlRzR6N0lyTy1nRzZpOUh4SnUwUDBmRUhncUlFeEl0Q2ZjSEJUT2lscHJTaEIzajRVLVJfNkpfOUl5RzBnWVJRNmlWQ1dZY2o0">https://news.google.com/rss/articles/CBMiowFBVV95cUxPSks0Mm5nWUl2RVBFSEN1QU83NnVnVkI0cFZUVEh6cnBSeGloX21aLUJtcERqeFRRVzQwUVFQRm9FLWg0QzR4Q2pJQUFjOTlBdkhpaF9BZkpNNTVlRzR6N0lyTy1nRzZpOUh4SnUwUDBmRUhncUlFeEl0Q2ZjSEJUT2lscHJTaEIzajRVLVJfNkpfOUl5RzBnWVJRNmlWQ1dZY2o0</a></li>
+
+
+
+<li><a href="https://news.rthk.hk/rthk/en/component/k2/1882141-20261219.htm">https://news.rthk.hk/rthk/en/component/k2/1882141-20261219.htm</a></li>
+
+
+
+<li><a href="https://www.blognone.com/node/152459">https://www.blognone.com/node/152459</a></li>
+
+
+
+<li><a href="https://www.ensonhaber.com/anthropicten-yapay-zekaya-on-egitim-arastirmasi-siniri-h1592736">https://www.ensonhaber.com/anthropicten-yapay-zekaya-on-egitim-arastirmasi-siniri-h1592736</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVm1BVWM4Z0M0bENjSVNKWXgzblpibWlOUE5vcHdfa0prNXl1c3k5MlNlcHkzRkd0cmZTVWU3MV9DV3dQTVJSQndYd1NBeHZ1dUlXNTMtVmY4dnFxMG1KZ3VoY1l1LTRzVTFuQ185M2xOS2l2TG1TS2dVcU9ON24ydEdBRXFXZGtYal9UWXRWVk5xNEJlMVdMQWZqWWk1LUF2UGNSRWpJUU1MU3PSAVZBVV95cUxPMmE0ZmNIVzdZQlU0YzJjYkFMQkc4Q3p4ZnBnb2xqMDY4RHlrU2xJekE3dUZRZ3psRV9tbkc5bnAyZWE5RXJNTm1wdzg1SnlmM0ZXQWpmdw">https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVm1BVWM4Z0M0bENjSVNKWXgzblpibWlOUE5vcHdfa0prNXl1c3k5MlNlcHkzRkd0cmZTVWU3MV9DV3dQTVJSQndYd1NBeHZ1dUlXNTMtVmY4dnFxMG1KZ3VoY1l1LTRzVTFuQ185M2xOS2l2TG1TS2dVcU9ON24ydEdBRXFXZGtYal9UWXRWVk5xNEJlMVdMQWZqWWk1LUF2UGNSRWpJUU1MU3PSAVZBVV95cUxPMmE0ZmNIVzdZQlU0YzJjYkFMQkc4Q3p4ZnBnb2xqMDY4RHlrU2xJekE3dUZRZ3psRV9tbkc5bnAyZWE5RXJNTm1wdzg1SnlmM0ZXQWpmdw</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOcEtGWkZrcnBodmt4TURpTDRSNDAwYUpPMktZUXJPNmx1SmVHekFROWZPcG9TSkpwNVhDYmM2eS1JeWpWWHhuWGJKUTdZVkdBcWx5dHY0NWMxTHVzQk82dWJMTDA0MldRVk5yQ3c0cGFVRFhzY2E1aGRLYnIzMEJxcjJKd1JXT2ZtZkIzR0ZYZHl0NlZ2QlBXUHJOdTBzX0xq">https://news.google.com/rss/articles/CBMioAFBVV95cUxOcEtGWkZrcnBodmt4TURpTDRSNDAwYUpPMktZUXJPNmx1SmVHekFROWZPcG9TSkpwNVhDYmM2eS1JeWpWWHhuWGJKUTdZVkdBcWx5dHY0NWMxTHVzQk82dWJMTDA0MldRVk5yQ3c0cGFVRFhzY2E1aGRLYnIzMEJxcjJKd1JXT2ZtZkIzR0ZYZHl0NlZ2QlBXUHJOdTBzX0xq</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPSEo4RWVjNXRGUTFMVk1QN0tKb2Rsd2FhaDZpZ2FkTWRsMUQ1alVJcmJpV0FJdVpLMWxGRXZpTVZhTHFtdzdrUDdGdmlnTmN5WDljMEdQT0JPdFlnQjJ1RWpjWXkyNjNtRm9mc3lmVVd4bTVmVzRDUUpMcDdrZS1qYVpXWnRoX0tXOFFRSmg5UmV3NlhB">https://news.google.com/rss/articles/CBMilAFBVV95cUxPSEo4RWVjNXRGUTFMVk1QN0tKb2Rsd2FhaDZpZ2FkTWRsMUQ1alVJcmJpV0FJdVpLMWxGRXZpTVZhTHFtdzdrUDdGdmlnTmN5WDljMEdQT0JPdFlnQjJ1RWpjWXkyNjNtRm9mc3lmVVd4bTVmVzRDUUpMcDdrZS1qYVpXWnRoX0tXOFFRSmg5UmV3NlhB</a></li>
+
+
+
+<li><a href="https://mashdigi.com/google-deepmind-anthropic-claude-ai-safety/">https://mashdigi.com/google-deepmind-anthropic-claude-ai-safety/</a></li>
+
+
+
+<li><a href="https://www.lesechos.fr/tech-medias/intelligence-artificielle/anthropic-referme-ses-modeles-les-plus-puissants-pour-asseoir-sa-domination-dans-lia-2268823">https://www.lesechos.fr/tech-medias/intelligence-artificielle/anthropic-referme-ses-modeles-les-plus-puissants-pour-asseoir-sa-domination-dans-lia-2268823</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPNzdBSzRhRnZySV9tODROTFFYWm5BZHAzR2FfZU1wNlJoZm1uV3RRd1ZWcEw0TF9wYVBPT2hjbGl0WDJlSXo1RGpMaUFGcm1fblEyLVptWGFKUmU1Y2ppZHBjbnFnaWlzdHBUWlhrMUhVNWx4MGI3bkdnT0NWWEdLc0FEWFJFZnN4YWxDZU5ZcEZIcEVqZ0FHLUNPT0tUdkduY2ZVN25yNS1jUmdlT2c">https://news.google.com/rss/articles/CBMirgFBVV95cUxPNzdBSzRhRnZySV9tODROTFFYWm5BZHAzR2FfZU1wNlJoZm1uV3RRd1ZWcEw0TF9wYVBPT2hjbGl0WDJlSXo1RGpMaUFGcm1fblEyLVptWGFKUmU1Y2ppZHBjbnFnaWlzdHBUWlhrMUhVNWx4MGI3bkdnT0NWWEdLc0FEWFJFZnN4YWxDZU5ZcEZIcEVqZ0FHLUNPT0tUdkduY2ZVN25yNS1jUmdlT2c</a></li>
+
+
+
+<li><a href="https://tribune.com.pk/story/2646424/anthropic-slows-ai-development-to-curb-risks">https://tribune.com.pk/story/2646424/anthropic-slows-ai-development-to-curb-risks</a></li>
+
+
+
+<li><a href="https://www.simon42.com/claude-opus-vortraining-forschung/">https://www.simon42.com/claude-opus-vortraining-forschung/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQeFNqcnJtX0RZVXhrVGlYdk5kUGs3VENJVGdnRVAxVjRzNzhtTUZPTjJZZ2RtWE9hZFhjZE9zZU1Tc3JOMllJSlpWa3lKZWZpbTJpRFZzcWNxME5MbVZ2R2JmaDRkUk00TnVDXzdEOERSY3pCR0o1b056OVlHbEZ2Qk94YjZtOHNBV2QzRmVzZkxYZHRpbUhhaEJlRFFCaDFS">https://news.google.com/rss/articles/CBMioAFBVV95cUxQeFNqcnJtX0RZVXhrVGlYdk5kUGs3VENJVGdnRVAxVjRzNzhtTUZPTjJZZ2RtWE9hZFhjZE9zZU1Tc3JOMllJSlpWa3lKZWZpbTJpRFZzcWNxME5MbVZ2R2JmaDRkUk00TnVDXzdEOERSY3pCR0o1b056OVlHbEZ2Qk94YjZtOHNBV2QzRmVzZkxYZHRpbUhhaEJlRFFCaDFS</a></li>
+
+
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE85Z3lReGt3cDBZM3lSU3dJbHNDSTVzWk1jNWNBdjJ3YkdybGlQT2lhakl4NDdXdkJsY2tfeGVQZV8xcnJuQ0xNN1hHdkpTbHk4blV5cW5XVm5CUUNtbnFNMHY1WW5mRTA">https://news.google.com/rss/articles/CBMiZ0FVX3lxTE85Z3lReGt3cDBZM3lSU3dJbHNDSTVzWk1jNWNBdjJ3YkdybGlQT2lhakl4NDdXdkJsY2tfeGVQZV8xcnJuQ0xNN1hHdkpTbHk4blV5cW5XVm5CUUNtbnFNMHY1WW5mRTA</a></li>
+
+
+
+<li><a href="https://balkans.aljazeera.net/news/technology/2026/12/19/anthropic-prosiruje-zastitne-mjere-clauda-u-istrazivanju-umjetne-inteligencije">https://balkans.aljazeera.net/news/technology/2026/12/19/anthropic-prosiruje-zastitne-mjere-clauda-u-istrazivanju-umjetne-inteligencije</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9KbmhmZzJoZ2lCXzJjOGlkc2ZkeFE0V2d0Q2xfeXZvaENWYUdGdjJ4NUJLdy12YUU5QVAxMVhtMms2bjBGLVRreXhPMVFvRG1HQkpKTkpNS2VERkM5WTBCR0JxaGE1cHRKX2pkOVNLeVEyQm5LZHRlMnIzYTE0dWc">https://news.google.com/rss/articles/CBMif0FVX3lxTE9KbmhmZzJoZ2lCXzJjOGlkc2ZkeFE0V2d0Q2xfeXZvaENWYUdGdjJ4NUJLdy12YUU5QVAxMVhtMms2bjBGLVRreXhPMVFvRG1HQkpKTkpNS2VERkM5WTBCR0JxaGE1cHRKX2pkOVNLeVEyQm5LZHRlMnIzYTE0dWc</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMi_AFBVV95cUxPUlgyOThab1ppNGZUVXZsX0VkNnJwYXd6aHN6cGRxSlVLVGlSNlRxTVV5eHk0cFlncWtscGpCSktySzJKUVo0V0Q1ZzZySVhud0t6cV9lN1hwRkNTOE5JbFNrZXZEcldaNFpnNFdRNjU2eGdMUk1nQ3pLS25FMmFiNkVtbmZxLURIcktoZktZaGMyUENEdjQ1TUVSVEFSU1RfZ01EaXR2d2JpMC01OXR4Y19nQnI2d1dxNzBqZzhVUEhYak9GeUR2TTRiYVhlYkZoS2Z4VHJSZ2x2dk04YmtWeW1BNUJsaDZyQktBcGwtVXdDNllITHVUV2tWY0U">https://news.google.com/rss/articles/CBMi_AFBVV95cUxPUlgyOThab1ppNGZUVXZsX0VkNnJwYXd6aHN6cGRxSlVLVGlSNlRxTVV5eHk0cFlncWtscGpCSktySzJKUVo0V0Q1ZzZySVhud0t6cV9lN1hwRkNTOE5JbFNrZXZEcldaNFpnNFdRNjU2eGdMUk1nQ3pLS25FMmFiNkVtbmZxLURIcktoZktZaGMyUENEdjQ1TUVSVEFSU1RfZ01EaXR2d2JpMC01OXR4Y19nQnI2d1dxNzBqZzhVUEhYak9GeUR2TTRiYVhlYkZoS2Z4VHJSZ2x2dk04YmtWeW1BNUJsaDZyQktBcGwtVXdDNllITHVUV2tWY0U</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQVhxSV9ObDFEa3F5My1Wa0NZYmdXa3FUZHJKRWtZY3lWWFp2YlJKUHhWc3dCakJyZ0ZGaVhkT05QMG5MUjA4azYxRHF5ZC1oR0lHTGl4d0NBY2FBV0FRUzRMelJ6Qzh1LUFFVUtPQlJvcGkyQVBtbkVjUGkyZjdvY3VXeGdhMGhSUlkzUEl0TDFlMGRNQ05fTUdhVkJ0d3Z5WTRRWnVDZUZXUQ">https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQVhxSV9ObDFEa3F5My1Wa0NZYmdXa3FUZHJKRWtZY3lWWFp2YlJKUHhWc3dCakJyZ0ZGaVhkT05QMG5MUjA4azYxRHF5ZC1oR0lHTGl4d0NBY2FBV0FRUzRMelJ6Qzh1LUFFVUtPQlJvcGkyQVBtbkVjUGkyZjdvY3VXeGdhMGhSUlkzUEl0TDFlMGRNQ05fTUdhVkJ0d3Z5WTRRWnVDZUZXUQ</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc">https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zMDl3TzR0ZFktMGlNWkwzMnhERXNtc0RVTXMxUHFOM3A2MGZqY0VuTmlTelZIUWZvZlp6MzN5cjJGRHJEeU1sYUpqUnh5U3o3SlE">https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zMDl3TzR0ZFktMGlNWkwzMnhERXNtc0RVTXMxUHFOM3A2MGZqY0VuTmlTelZIUWZvZlp6MzN5cjJGRHJEeU1sYUpqUnh5U3o3SlE</a></li>
+
+
+
+<li><a href="https://www.nikkei.com/article/DGXZQOGN1912V0Z11C26A2000000/">https://www.nikkei.com/article/DGXZQOGN1912V0Z11C26A2000000/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNdEF1cmQ2cFlxSlQ4QWdoLUlwNlNtY3MxTzBqSTVCVm4zSlZkQnhCckh5RVJYWDkzVEZwZGtfeUNqcldaODlZN2xUTnlaUDd5aFA0MlN5MXBILWVVVGQ0ODZPQ1c5SzNvOTY1NEE4R2I3dUdSb0FMRnhIUlJEdEVWZmplcU9yTEljTHRPdnNVMW1hUmpJMk5aZk9lekhBdGZjZlhMMEJ2RU5sOUdQN0gxRV9ac1Y">https://news.google.com/rss/articles/CBMitAFBVV95cUxNdEF1cmQ2cFlxSlQ4QWdoLUlwNlNtY3MxTzBqSTVCVm4zSlZkQnhCckh5RVJYWDkzVEZwZGtfeUNqcldaODlZN2xUTnlaUDd5aFA0MlN5MXBILWVVVGQ0ODZPQ1c5SzNvOTY1NEE4R2I3dUdSb0FMRnhIUlJEdEVWZmplcU9yTEljTHRPdnNVMW1hUmpJMk5aZk9lekhBdGZjZlhMMEJ2RU5sOUdQN0gxRV9ac1Y</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPMHNWYXJhR3EwaXhxSWQwRmdaZkJHclE2cGZVLUIwbXpnRGsyU0JDT1VOWkhYVnlULUFCX0FOMVZHdk91NFFHODVnYkRqd2FrM2g0V3hteDVYMDRnVnJxd0xBRTBETkpjLXlKT1BOYTI1ci05elhzYU5IWmY2UW1HYkx5QzZWS28zdVFxOWJYOGtfalpNNHBB">https://news.google.com/rss/articles/CBMilwFBVV95cUxPMHNWYXJhR3EwaXhxSWQwRmdaZkJHclE2cGZVLUIwbXpnRGsyU0JDT1VOWkhYVnlULUFCX0FOMVZHdk91NFFHODVnYkRqd2FrM2g0V3hteDVYMDRnVnJxd0xBRTBETkpjLXlKT1BOYTI1ci05elhzYU5IWmY2UW1HYkx5QzZWS28zdVFxOWJYOGtfalpNNHBB</a></li>
+
+
+
+<li><a href="https://www.hani.co.kr/arti/economy/it/1292797.html">https://www.hani.co.kr/arti/economy/it/1292797.html</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOTU5YSmp2Z1pqZDFSMmtrUnZ6eFE4MWJHeWw4OE54QzF1T0RfMDhhaHRJS1NqVVN6U3ZuTFNJcGx1TENBdHk4U21TeWZHTHhaNVVyQTlUcnZxY091QkFnYWhYTnpZREdMMWV3QXozVC1QSnFOZklyVXhvR2FFY3UyZGlweWVFNFRGbm96SUJGWDlMTTQ">https://news.google.com/rss/articles/CBMikwFBVV95cUxOTU5YSmp2Z1pqZDFSMmtrUnZ6eFE4MWJHeWw4OE54QzF1T0RfMDhhaHRJS1NqVVN6U3ZuTFNJcGx1TENBdHk4U21TeWZHTHhaNVVyQTlUcnZxY091QkFnYWhYTnpZREdMMWV3QXozVC1QSnFOZklyVXhvR2FFY3UyZGlweWVFNFRGbm96SUJGWDlMTTQ</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiO0FVX3lxTE5uZ2hEclRMek1yXzNnZTl1N2hzVExLdzcyMVd2a1NQUHNwOHZvMWFjZVVsZmdsN2ZIbzhj">https://news.google.com/rss/articles/CBMiO0FVX3lxTE5uZ2hEclRMek1yXzNnZTl1N2hzVExLdzcyMVd2a1NQUHNwOHZvMWFjZVVsZmdsN2ZIbzhj</a></li>
+
+
+
+<li><a href="https://news.cnyes.com/news/id/6699113">https://news.cnyes.com/news/id/6699113</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOZTBHT09pZmVYOVB5UzJ1SnU4eDlJTTNPYTdHNEVhWkVxd0Y1aXR0MWpDRFRNQ2RaT2d6bmprUXd4enhhaW9TX01KLUpmV1BPUTg2ZGFXdlhwRWdLNHRPWGIySkI5NlJZelVRbW95NEtmYmNidXFUaFZ2U3dDem1jbTFVN0w4VUJfdzNQVmVJNTFpd3V4b21sSQ">https://news.google.com/rss/articles/CBMimAFBVV95cUxOZTBHT09pZmVYOVB5UzJ1SnU4eDlJTTNPYTdHNEVhWkVxd0Y1aXR0MWpDRFRNQ2RaT2d6bmprUXd4enhhaW9TX01KLUpmV1BPUTg2ZGFXdlhwRWdLNHRPWGIySkI5NlJZelVRbW95NEtmYmNidXFUaFZ2U3dDem1jbTFVN0w4VUJfdzNQVmVJNTFpd3V4b21sSQ</a></li>
+
+
+
+<li><a href="https://www.indiatoday.in/technology/news/story/i-respect-it-anthropic-wants-power-to-be-concentrated-with-them-says-openai-researcher-on-claude-restrictions-3065194-2026-12-20">https://www.indiatoday.in/technology/news/story/i-respect-it-anthropic-wants-power-to-be-concentrated-with-them-says-openai-researcher-on-claude-restrictions-3065194-2026-12-20</a></li>
+
+
+
+<li><a href="https://www.businessinsider.tw/article/11238">https://www.businessinsider.tw/article/11238</a></li>
+
+
+
+<li><a href="https://gazeteoksijen.com/bilim-ve-teknoloji/anthropic-claudeun-buyuk-dil-modeli-arastirmalarinda-kullanimini-kisitliyor-300142">https://gazeteoksijen.com/bilim-ve-teknoloji/anthropic-claudeun-buyuk-dil-modeli-arastirmalarinda-kullanimini-kisitliyor-300142</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxQU1dYcW5UaERLTGljYkt4UW1PQU9LUG5iVlhWcG1wckpnSzZUVnhPbFE1ZEZNVDNnZG5xQldlSi1rTW1GenR3UzR3R2dYcUhxbWJPZjNPa3Qtb1ROT245OGxET1pXNXprdlNsMGVhNTVkaWlhNGZsdUM2WG1xVlA4MkpDNy1RLUFlN3Z3ZEdoZzloZWkwRUgwZ1l4QVdOSUlYRy1iZnFvcHRyQ3ZuRU9uSF8tSV8wUkM1cnExdHgyOVJZTjVueUVFRGZxQThPNHI1SUtGWTMzSkx4TklEUGpPQ3ln0gHnAUFVX3lxTFB3ZGNWamFSQ3lIbWVwYjZKc2JpN3FlT3ZYZHFCYXpSdE5qcFB1Rlp4MUNteWFaRm9QQndTQzNTLUljNWtVYjFCXzFscUdtNWhFTXRPUmxRZmJUY1pHdmx1bGwteHVXek1TUXNudXNEcWs3Zk1Ob3Z3QkpoWHN0eVNVcTMyMF9CVTBCSDk5RlRKYmJpSTg3bTI2QmUtZjI5WVRRTW5xb19KeVRPMG1TbGZDOW8zejk3akM3NjJqUExlcEwzalRSZy1iNkw4bTFjXy1tWF9hSzljU3pHT1l5bG5RVzBUVTRlSQ">https://news.google.com/rss/articles/CBMi4gFBVV95cUxQU1dYcW5UaERLTGljYkt4UW1PQU9LUG5iVlhWcG1wckpnSzZUVnhPbFE1ZEZNVDNnZG5xQldlSi1rTW1GenR3UzR3R2dYcUhxbWJPZjNPa3Qtb1ROT245OGxET1pXNXprdlNsMGVhNTVkaWlhNGZsdUM2WG1xVlA4MkpDNy1RLUFlN3Z3ZEdoZzloZWkwRUgwZ1l4QVdOSUlYRy1iZnFvcHRyQ3ZuRU9uSF8tSV8wUkM1cnExdHgyOVJZTjVueUVFRGZxQThPNHI1SUtGWTMzSkx4TklEUGpPQ3ln0gHnAUFVX3lxTFB3ZGNWamFSQ3lIbWVwYjZKc2JpN3FlT3ZYZHFCYXpSdE5qcFB1Rlp4MUNteWFaRm9QQndTQzNTLUljNWtVYjFCXzFscUdtNWhFTXRPUmxRZmJUY1pHdmx1bGwteHVXek1TUXNudXNEcWs3Zk1Ob3Z3QkpoWHN0eVNVcTMyMF9CVTBCSDk5RlRKYmJpSTg3bTI2QmUtZjI5WVRRTW5xb19KeVRPMG1TbGZDOW8zejk3akM3NjJqUExlcEwzalRSZy1iNkw4bTFjXy1tWF9hSzljU3pHT1l5bG5RVzBUVTRlSQ</a></li>
+
+
+
+<li><a href="https://www.businessinsider.com/anthropic-claude-ai-safety-backlash-distillation-china-model-training-2026-12">https://www.businessinsider.com/anthropic-claude-ai-safety-backlash-distillation-china-model-training-2026-12</a></li>
+
+
+
+<li><a href="https://www.techmeme.com/261219/p12#a261219p12">https://www.techmeme.com/261219/p12#a261219p12</a></li>
+
+
+
+<li><a href="https://twitter.com/mark_k/status/2134189805395120497">https://twitter.com/mark_k/status/2134189805395120497</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE9rRnlpMjh5RUdPVzd2WThXejNhd244Sm9nNkprbHJuemFtWE1fbFZMNmlqcC03alByUURjT3l3LWltdXNOTGloQWNKemlIV3Fla1U5ZnYzQks4UGlSSVZIQU9YM0xnTzFaRmtDTHdxTHlzQUE">https://news.google.com/rss/articles/CBMic0FVX3lxTE9rRnlpMjh5RUdPVzd2WThXejNhd244Sm9nNkprbHJuemFtWE1fbFZMNmlqcC03alByUURjT3l3LWltdXNOTGloQWNKemlIV3Fla1U5ZnYzQks4UGlSSVZIQU9YM0xnTzFaRmtDTHdxTHlzQUE</a></li>
+
+
+
+<li><a href="https://www.newsis.com/view/NISX20261220_0003916411">https://www.newsis.com/view/NISX20261220_0003916411</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE9XcDBUWkVCTjE1NXoyRjZYTjdnak44NURzUk8yNVRCMzhvbUF0YzYwRnJ2RkFyRmVpdUY4VW5yMWF0VTZ0aktGRm41YjlTN2VCb3N1NmgyX3U1RXluS3VsUG96NGgxd2FvdzVJamRqN08tSTA">https://news.google.com/rss/articles/CBMic0FVX3lxTE9XcDBUWkVCTjE1NXoyRjZYTjdnak44NURzUk8yNVRCMzhvbUF0YzYwRnJ2RkFyRmVpdUY4VW5yMWF0VTZ0aktGRm41YjlTN2VCb3N1NmgyX3U1RXluS3VsUG96NGgxd2FvdzVJamRqN08tSTA</a></li>
+
+
+
+<li><a href="https://www.vladz.ai/buzz/a-new-kind-of-weapon-why-ai-labs-lock-down-research-and-capabilities">https://www.vladz.ai/buzz/a-new-kind-of-weapon-why-ai-labs-lock-down-research-and-capabilities</a></li>
+
+
+
+<li><a href="https://www.trthaber.com/haber/dunya/anthropicten-yapay-zeka-gelistirilmesine-guvenlik-freni-967201.html">https://www.trthaber.com/haber/dunya/anthropicten-yapay-zeka-gelistirilmesine-guvenlik-freni-967201.html</a></li>
+
+
+
+<li><a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3372291_securite-ou-monopole-anthropic-bloque-lusage-de-claude-opus-pour-la-recherche-en-ia-et-declenche-un-tolle">https://www.frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3372291_securite-ou-monopole-anthropic-bloque-lusage-de-claude-opus-pour-la-recherche-en-ia-et-declenche-un-tolle</a></li>
+
+
+
+<li><a href="https://www.handelsblatt.com/technik/ki/ki-anthropic-schraenkt-ki-forschung-mit-sprachmodell-claude-ein/100279133.html">https://www.handelsblatt.com/technik/ki/ki-anthropic-schraenkt-ki-forschung-mit-sprachmodell-claude-ein/100279133.html</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOGRVTGZJbmd6MXc4dm05cmNScU5LN19hb0xrUUVXN19pVFR3dWU2c3dWenNuT1B2eGZJYmxvZHBlbDFfVm5SU1NLWkFaZUR3amJZaTVnaGFKVlR1NjNIeXE0UFJVTUNJY0FjU0RyN0Ztb1dodGN6YW80WDk3T2p0VE5KOUJnVXpFUlJhWkpxV1EyOFcydE1Dd2pNVHNEcllGSTNjUmZrYXk">https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOGRVTGZJbmd6MXc4dm05cmNScU5LN19hb0xrUUVXN19pVFR3dWU2c3dWenNuT1B2eGZJYmxvZHBlbDFfVm5SU1NLWkFaZUR3amJZaTVnaGFKVlR1NjNIeXE0UFJVTUNJY0FjU0RyN0Ztb1dodGN6YW80WDk3T2p0VE5KOUJnVXpFUlJhWkpxV1EyOFcydE1Dd2pNVHNEcllGSTNjUmZrYXk</a></li>
+
+
+
+<li><a href="https://twitter.com/Sam_McCandlish/status/2134118897267728668">https://twitter.com/Sam_McCandlish/status/2134118897267728668</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYjFsOWpZZmhyZEVFSTVtWnRpWVZfWXNXLTRpLXktd2c5cUUweC0xOEhiSEFqTWZydzAyaS1mRzZmUXJZNDg4a3VtMmJMQmFEeUpLRmdJOUlXYzZkeVRUZWdoMWtRYVVPdkh1QVRqODZvNUJiY0llOWtmX3BCUnBtQkdkNTkzM29YMmlocUNoNzd0S0dYWUwxLURNYkFsb3hjdzZSWjNFWFZhMTA">https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYjFsOWpZZmhyZEVFSTVtWnRpWVZfWXNXLTRpLXktd2c5cUUweC0xOEhiSEFqTWZydzAyaS1mRzZmUXJZNDg4a3VtMmJMQmFEeUpLRmdJOUlXYzZkeVRUZWdoMWtRYVVPdkh1QVRqODZvNUJiY0llOWtmX3BCUnBtQkdkNTkzM29YMmlocUNoNzd0S0dYWUwxLURNYkFsb3hjdzZSWjNFWFZhMTA</a></li>
+
+
+
+<li><a href="https://www.akhbarona.com/technology/437845.html">https://www.akhbarona.com/technology/437845.html</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNN28tNGVDSFAyM1dIMGpOcmxpMXpKaGxFdG1aVVhLTWdySUpHMFQtRWFKTWpHLWp0UGVsNEJmdjB1MGxNbkZINE92V1RfVmxFa25wMWczLVZHbW5yandCRG8tdzQyUGtLM2NMWFY2TmM2NTNySXg2eWRERGMtTVlOMmdHMjR2Y044SFhVT3BKdk5vNzd0TXJwV1NYOWp0R09MRFdtQ21iOVJRYkltNnVqWkpCN3lGZUpWX3hFM1BzcmEtNjR0V2JDWg">https://news.google.com/rss/articles/CBMiyAFBVV95cUxNN28tNGVDSFAyM1dIMGpOcmxpMXpKaGxFdG1aVVhLTWdySUpHMFQtRWFKTWpHLWp0UGVsNEJmdjB1MGxNbkZINE92V1RfVmxFa25wMWczLVZHbW5yandCRG8tdzQyUGtLM2NMWFY2TmM2NTNySXg2eWRERGMtTVlOMmdHMjR2Y044SFhVT3BKdk5vNzd0TXJwV1NYOWp0R09MRFdtQ21iOVJRYkltNnVqWkpCN3lGZUpWX3hFM1BzcmEtNjR0V2JDWg</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> biggo.com, techcrunch.com, tradingview.com, arageek.com, the-decoder.com, reuters.com, iclarified.com, aa.com.tr, thedefiant.io, stratnewsglobal.com, ibtimes.com, medium.com, unite.ai, xda-developers.com, cryptobriefing.com, seekingalpha.com, digg.com, startupfortune.com, twitter.com, t.co, anthropic.com, chosun.com, dealroom.co, theinformation.com, interestingengineering.com, businessinsider.com, indiatimes.com, interconnects.ai, vladz.ai, rthk.hk, dunyanews.tv, gazeteoksijen.com, cnyes.com, tribune.com.pk, aljazeera.net, blognone.com, mashdigi.com, handelsblatt.com, ensonhaber.com, nikkei.com, simon42.com, indiatoday.in, businessinsider.tw, techmeme.com, lesechos.fr, hani.co.kr, frandroid.com, mbn.co.kr, aawsat.com, akhbarona.com, 36kr.com, ithome.com, newsis.com, techcrunch.com, businessinsider.com, twitter.com, businessday.co.za, rthk.hk, ibtimes.com, aa.com.tr, anthropic.com, trthaber.com, mashdigi.com</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #2, 53 unique domains, 58 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "date": "2026-12-19T16:25:23.000Z",
+      "domain": "arageek.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaGt1Zk50YzhKUHpPQzB6UFJ6RkdXR2hrdURUN21aZ25aTlRYd213cnhxNVY5bVpFbEZPbmZIQzRmbWRJazhrU0NOWG0wT1Rkem5oSGFRTHJxSDZXOUphNzBURUpnanYxV3VUNjBrYTBpU3Q3ck5DTFFmWlZmVWRTTVNYSjJWX2dhLXU2UFVFcjIyVFNEeDVPMXoySlBmMFIwdGxqV0JGaHJLcDkxN3Qw",
+      "title": "Anthropic to Block Claude Users From AI Pretraining Research, Exempting Its Own Labs"
+    },
+    {
+      "date": "2026-12-19T03:55:00.000Z",
+      "domain": "biggo.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9jcmRmTGhmT0pJcVlETkJOYzNsS1BoS3NBQUJ4VkloR3FXSXpXODlqeEduT3pmYW1RUWZZeUJleXlvaS13alZ1UkZCTDlwNk5Gdm0xNzY0OHpUN2FLX1N0QXgtcHNOMklSYzd5eHlQQU1jWUZiWXc",
+      "title": "Anthropic Tightens Claude\u0027s Safety Boundaries: Next-Generation Opus to Block LLM Pre-Training Research"
+    },
+    {
+      "date": "2026-12-19T12:04:45.000Z",
+      "domain": "the-decoder.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdEF1cmQ2cFlxSlQ4QWdoLUlwNlNtY3MxTzBqSTVCVm4zSlZkQnhCckh5RVJYWDkzVEZwZGtfeUNqcldaODlZN2xUTnlaUDd5aFA0MlN5MXBILWVVVGQ0ODZPQ1c5SzNvOTY1NEE4R2I3dUdSb0FMRnhIUlJEdEVWZmplcU9yTEljTHRPdnNVMW1hUmpJMk5aZk9lekhBdGZjZlhMMEJ2RU5sOUdQN0gxRV9ac1Y",
+      "title": "Anthropic to block Claude users from AI pretraining research while exempting its own labs"
+    },
+    {
+      "date": "2026-12-19T02:01:00.000Z",
+      "domain": "reuters.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYjFsOWpZZmhyZEVFSTVtWnRpWVZfWXNXLTRpLXktd2c5cUUweC0xOEhiSEFqTWZydzAyaS1mRzZmUXJZNDg4a3VtMmJMQmFEeUpLRmdJOUlXYzZkeVRUZWdoMWtRYVVPdkh1QVRqODZvNUJiY0llOWtmX3BCUnBtQkdkNTkzM29YMmlocUNoNzd0S0dYWUwxLURNYkFsb3hjdzZSWjNFWFZhMTA",
+      "title": "Anthropic expands Claude safeguards on AI research"
+    },
+    {
+      "date": "2026-12-20T00:02:39.000Z",
+      "domain": "iclarified.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSks0Mm5nWUl2RVBFSEN1QU83NnVnVkI0cFZUVEh6cnBSeGloX21aLUJtcERqeFRRVzQwUVFQRm9FLWg0QzR4Q2pJQUFjOTlBdkhpaF9BZkpNNTVlRzR6N0lyTy1nRzZpOUh4SnUwUDBmRUhncUlFeEl0Q2ZjSEJUT2lscHJTaEIzajRVLVJfNkpfOUl5RzBnWVJRNmlWQ1dZY2o0",
+      "title": "Anthropic Says Next Claude Opus Will Block LLM Pretraining Research"
+    },
+    {
+      "date": "2026-12-19T15:17:20.000Z",
+      "domain": "aa.com.tr",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcmxUSmphdGF4V0JpQllZdEY0eVc1a0lSZzk2SjJZcHpoS1dvZzYwNTJFSm5FV0RzZG5kTG51SmxqZHdseHFPdTZEM1lzVlMwMzhqQlNWbDg1Vnpfcl83Y2NrRTdKVnR2Y0I2MXR3YzlxTWlxTFB3YTVvWndCbklWSHpZeHR5Skc3Rl9sWTVEc1BwZFJsdXRnd21DUmdINEdjT1hCUUN5M2NnT1RpNl80VnlvTTFUZXNraGZvWDZtZkFJREFPV1U4TFNxYw",
+      "title": "Anthropic expands Claude safeguards to prevent uncontrolled AI development"
+    },
+    {
+      "date": "2026-12-20T02:14:24.000Z",
+      "domain": "thedefiant.io",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSk9BRWwtVVNsNE9yYk1TSjVTQ0dnTGpHOExJMkJDVDY3dVBiTW0wZkZVVmdiVEhWQ0pGMnoxenQ4blg0UTUyQUo1azZVX01Nd0s4VF95aEFrbjRVOTBmSVlDY3B6SGtmaF9TaXA1bHVyRk9YajRiMjVqTDV5dUd0VXJBVEMtZFlYQ0J5bmk5cw",
+      "title": "Anthropic to Block Pretraining Research on Next Opus"
+    },
+    {
+      "date": "2026-12-19T05:51:50.000Z",
+      "domain": "stratnewsglobal.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQeFNqcnJtX0RZVXhrVGlYdk5kUGs3VENJVGdnRVAxVjRzNzhtTUZPTjJZZ2RtWE9hZFhjZE9zZU1Tc3JOMllJSlpWa3lKZWZpbTJpRFZzcWNxME5MbVZ2R2JmaDRkUk00TnVDXzdEOERSY3pCR0o1b056OVlHbEZ2Qk94YjZtOHNBV2QzRmVzZkxYZHRpbUhhaEJlRFFCaDFS",
+      "title": "Anthropic Restricts Claude\u0027s AI Research Capabilities to Slow Advanced Model Development"
+    },
+    {
+      "date": "2026-12-19T01:50:00.000Z",
+      "domain": "tradingview.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPUlgyOThab1ppNGZUVXZsX0VkNnJwYXd6aHN6cGRxSlVLVGlSNlRxTVV5eHk0cFlncWtscGpCSktySzJKUVo0V0Q1ZzZySVhud0t6cV9lN1hwRkNTOE5JbFNrZXZEcldaNFpnNFdRNjU2eGdMUk1nQ3pLS25FMmFiNkVtbmZxLURIcktoZktZaGMyUENEdjQ1TUVSVEFSU1RfZ01EaXR2d2JpMC01OXR4Y19nQnI2d1dxNzBqZzhVUEhYak9GeUR2TTRiYVhlYkZoS2Z4VHJSZ2x2dk04YmtWeW1BNUJsaDZyQktBcGwtVXdDNllITHVUV2tWY0U",
+      "title": "Anthropic Restricts Claude From LLM Pretraining Research, With Next-Generation Opus to Block Related Tasks"
+    },
+    {
+      "date": "2026-12-19T12:39:05.000Z",
+      "domain": "ibtimes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTU5YSmp2Z1pqZDFSMmtrUnZ6eFE4MWJHeWw4OE54QzF1T0RfMDhhaHRJS1NqVVN6U3ZuTFNJcGx1TENBdHk4U21TeWZHTHhaNVVyQTlUcnZxY091QkFnYWhYTnpZREdMMWV3QXozVC1QSnFOZklyVXhvR2FFY3UyZGlweWVFNFRGbm96SUJGWDlMTTQ",
+      "title": "Anthropic Announced Expanded Safeguards On Its Next Opus Model In Apparent Attempt To Slow Dangerous AI Development"
+    },
+    {
+      "date": "2026-12-19T14:11:20.000Z",
+      "domain": "medium.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPVWN3Vll2QlE3dWxDQ3pFUnd0SGVUMURQSWxsUk5SM0RrTjFrTWJwZHlvWE1fc2w1N09YdFZ2cDI1d1lxZkNpTWlyRWczbWVRRGRaWERwRVhWMWFvME4tUV9HOHZqYS1QdXBTV0JGbUIyWGZVamE4SHlXYS1FZGRZSGdTNlhUZENxaXZKWmRBT0dKc01vY0xFUTNvdTEwZFBqM1lxdlVpZGNRS3hVNTFRY3J6Xy1aZ2FZQ1haZDNzcmNjOTJtenhwS2JhUHc1UQ",
+      "title": "Anthropic Will Block Claude From LLM Training Research, but Not Its Own Models"
+    },
+    {
+      "date": "2026-12-19T02:03:09.000Z",
+      "domain": "unite.ai",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSEo4RWVjNXRGUTFMVk1QN0tKb2Rsd2FhaDZpZ2FkTWRsMUQ1alVJcmJpV0FJdVpLMWxGRXZpTVZhTHFtdzdrUDdGdmlnTmN5WDljMEdQT0JPdFlnQjJ1RWpjWXkyNjNtRm9mc3lmVVd4bTVmVzRDUUpMcDdrZS1qYVpXWnRoX0tXOFFRSmg5UmV3NlhB",
+      "title": "Anthropic Plans LLM Pretraining Research Blocks for Next Claude Opus"
+    },
+    {
+      "date": "2026-12-19T14:13:52.000Z",
+      "domain": "ibtimes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE85Z3lReGt3cDBZM3lSU3dJbHNDSTVzWk1jNWNBdjJ3YkdybGlQT2lhakl4NDdXdkJsY2tfeGVQZV8xcnJuQ0xNN1hHdkpTbHk4blV5cW5XVm5CUUNtbnFNMHY1WW5mRTA",
+      "title": "Anthropic Expands Safeguards for Next Opus Model to Slow Potentially Dangerous AI Advances"
+    },
+    {
+      "date": "2026-12-19T08:06:14.000Z",
+      "domain": "xda-developers.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNN28tNGVDSFAyM1dIMGpOcmxpMXpKaGxFdG1aVVhLTWdySUpHMFQtRWFKTWpHLWp0UGVsNEJmdjB1MGxNbkZINE92V1RfVmxFa25wMWczLVZHbW5yandCRG8tdzQyUGtLM2NMWFY2TmM2NTNySXg2eWRERGMtTVlOMmdHMjR2Y044SFhVT3BKdk5vNzd0TXJwV1NYOWp0R09MRFdtQ21iOVJRYkltNnVqWkpCN3lGZUpWX3hFM1BzcmEtNjR0V2JDWg",
+      "title": "Anthropic will block Claude from assisting with LLM pretraining, starting with the next Opus model"
+    },
+    {
+      "date": "2026-12-19T08:34:41.000Z",
+      "domain": "cryptobriefing.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9rRnlpMjh5RUdPVzd2WThXejNhd244Sm9nNkprbHJuemFtWE1fbFZMNmlqcC03alByUURjT3l3LWltdXNOTGloQWNKemlIV3Fla1U5ZnYzQks4UGlSSVZIQU9YM0xnTzFaRmtDTHdxTHlzQUE",
+      "title": "Anthropic to block its next Opus model from LLM pretraining work"
+    },
+    {
+      "date": "2026-12-19T15:53:29.000Z",
+      "domain": "seekingalpha.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMHNWYXJhR3EwaXhxSWQwRmdaZkJHclE2cGZVLUIwbXpnRGsyU0JDT1VOWkhYVnlULUFCX0FOMVZHdk91NFFHODVnYkRqd2FrM2g0V3hteDVYMDRnVnJxd0xBRTBETkpjLXlKT1BOYTI1ci05elhzYU5IWmY2UW1HYkx5QzZWS28zdVFxOWJYOGtfalpNNHBB",
+      "title": "Anthropic boosting safeguards for using Claude in AI research"
+    },
+    {
+      "date": "2026-12-20T01:16:44.000Z",
+      "domain": "digg.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zMDl3TzR0ZFktMGlNWkwzMnhERXNtc0RVTXMxUHFOM3A2MGZqY0VuTmlTelZIUWZvZlp6MzN5cjJGRHJEeU1sYUpqUnh5U3o3SlE",
+      "title": "Anthropic\u2019s next Opus will block LLM pretraining work. Its internal models get a pass."
+    },
+    {
+      "date": "2026-12-20T01:20:49.000Z",
+      "domain": "startupfortune.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOGRVTGZJbmd6MXc4dm05cmNScU5LN19hb0xrUUVXN19pVFR3dWU2c3dWenNuT1B2eGZJYmxvZHBlbDFfVm5SU1NLWkFaZUR3amJZaTVnaGFKVlR1NjNIeXE0UFJVTUNJY0FjU0RyN0Ztb1dodGN6YW80WDk3T2p0VE5KOUJnVXpFUlJhWkpxV1EyOFcydE1Dd2pNVHNEcllGSTNjUmZrYXk",
+      "title": "Anthropic hoards AI research power while developers fight back with a licence"
+    },
+    {
+      "author": "nullbio",
+      "date": "2026-12-19T04:20:40.000Z",
+      "domain": "twitter.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://twitter.com/Sam_McCandlish/status/2134118897267728668",
+      "title": "Anthropic Expands Blocks on LLM Research"
+    },
+    {
+      "date": "2026-12-20T06:10:19.000Z",
+      "domain": "t.co",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5uZ2hEclRMek1yXzNnZTl1N2hzVExLdzcyMVd2a1NQUHNwOHZvMWFjZVVsZmdsN2ZIbzhj",
+      "title": "Anthropic will publicly intercept \u201cLLM pretraining research\u201d;\u2026 | AI Daily 2026-12-20"
+    },
+    {
+      "date": "2026-12-19T20:05:57.000Z",
+      "domain": "techcrunch.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQU25qRGVRVTF4UnVEQ3FiR1h4U2NiUmxLNkRyTkdjZ3I1SWhhb3NCTHk2UGQ4WDBSR1VUb28yc3c2VkwxUUhZWGwzTERrb3N1RmpXODhkSi1fanpMQnhPX25LeXI5czhKM3A3MkEyRHBJamNneHY4SUtvZEpGMUlOU3hFbDdOVlFsZEV3X2JycHdOeUpYTzh3a2dtZHhIa1hHb1BLNjVtaWZIaENJZlhsZjZn",
+      "title": "Is Anthropic restricting AI research for safety \u2014 or to \u2018kneecap\u2019 its competitors?"
+    },
+    {
+      "date": "2026-12-19T01:45:19.000Z",
+      "domain": "anthropic.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc",
+      "title": "Expanding our safeguards on AI research"
+    },
+    {
+      "date": "2026-12-20T06:19:00.000Z",
+      "domain": "chosun.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1BRGdyeTRmSjB3a3pFaWV2ZEZMSWRRU0RQTzZGc1FHaVEtWml4cF8zOU9ucU9INlFXRWwtX3c3QTh5OVNLNHRSU2xxNnBfQmM4X0ZtRElZNkRUUEdXNTN3RTZwX2hQdlBaQmV0TnlLUlJZdUFZVHdWaGNR0gGOAUFVX3lxTFBtSGhseFdtOUxjUmhZOTZYaDVtRmxkaWdkVjJublBONXR0QWhHVVU1cWZRdkhXeDJrazRfcFJaQTc3ZkdSai1xNWtlSm1FcnlSWHBNcXBQaTNzNmVscWMwY3lrSnJqX3FOT3BsQzFnRXNCLVNRLWtiWFJvTzN0a3ZXZUc4MnI1T0NqWHZycEE",
+      "title": "Anthropic restricts AI research access to curb China\u0027s technology gains"
+    },
+    {
+      "date": "2026-12-19T19:16:32.000Z",
+      "domain": "dealroom.co",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeFhoQ205UlVUQjdKV01zMEVSY2tlZmFScmZjOG9FakRLeXZOTS10WnpIZkozTFJEcllxVllsV0JmRW5wUjd4MXJaNUU1YnhPUWQ5U3FEX0Jtb3BqVmVSOXdkOEMybUp5N0I0YjYtR29Pb1hBNzlpbnRZV19nR3BBTndKT1lCdkcwWnNad3JyeU80RGN0UTJJdXNsOU1TQzExQWVj",
+      "title": "Anthropic to block AI pretraining research as $2T lab faces backlash"
+    },
+    {
+      "date": "2026-12-19T19:34:00.000Z",
+      "domain": "theinformation.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQVhxSV9ObDFEa3F5My1Wa0NZYmdXa3FUZHJKRWtZY3lWWFp2YlJKUHhWc3dCakJyZ0ZGaVhkT05QMG5MUjA4azYxRHF5ZC1oR0lHTGl4d0NBY2FBV0FRUzRMelJ6Qzh1LUFFVUtPQlJvcGkyQVBtbkVjUGkyZjdvY3VXeGdhMGhSUlkzUEl0TDFlMGRNQ05fTUdhVkJ0d3Z5WTRRWnVDZUZXUQ",
+      "title": "Anthropic Hobbles Claude\u2019s Research Skills, Frustrating Researchers"
+    },
+    {
+      "date": "2026-12-19T03:49:00.000Z",
+      "domain": "interestingengineering.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcEtGWkZrcnBodmt4TURpTDRSNDAwYUpPMktZUXJPNmx1SmVHekFROWZPcG9TSkpwNVhDYmM2eS1JeWpWWHhuWGJKUTdZVkdBcWx5dHY0NWMxTHVzQk82dWJMTDA0MldRVk5yQ3c0cGFVRFhzY2E1aGRLYnIzMEJxcjJKd1JXT2ZtZkIzR0ZYZHl0NlZ2QlBXUHJOdTBzX0xq",
+      "title": "Anthropic limits Claude\u0027s LLM research capabilities over safety risks"
+    },
+    {
+      "date": "2026-12-19T12:19:55.000Z",
+      "domain": "thedefiant.io",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZTBHT09pZmVYOVB5UzJ1SnU4eDlJTTNPYTdHNEVhWkVxd0Y1aXR0MWpDRFRNQ2RaT2d6bmprUXd4enhhaW9TX01KLUpmV1BPUTg2ZGFXdlhwRWdLNHRPWGIySkI5NlJZelVRbW95NEtmYmNidXFUaFZ2U3dDem1jbTFVN0w4VUJfdzNQVmVJNTFpd3V4b21sSQ",
+      "title": "Next Claude Opus to Block LLM Pretraining Research Requests"
+    },
+    {
+      "date": "2026-12-19T18:36:00.000Z",
+      "domain": "businessinsider.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNzdBSzRhRnZySV9tODROTFFYWm5BZHAzR2FfZU1wNlJoZm1uV3RRd1ZWcEw0TF9wYVBPT2hjbGl0WDJlSXo1RGpMaUFGcm1fblEyLVptWGFKUmU1Y2ppZHBjbnFnaWlzdHBUWlhrMUhVNWx4MGI3bkdnT0NWWEdLc0FEWFJFZnN4YWxDZU5ZcEZIcEVqZ0FHLUNPT0tUdkduY2ZVN25yNS1jUmdlT2c",
+      "title": "A new tech backlash is erupting over Anthropic\u2019s latest Claude safeguards: \u0027Very bad decision\u0027"
+    },
+    {
+      "date": "2026-12-19T09:09:00.000Z",
+      "domain": "indiatimes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQU1dYcW5UaERLTGljYkt4UW1PQU9LUG5iVlhWcG1wckpnSzZUVnhPbFE1ZEZNVDNnZG5xQldlSi1rTW1GenR3UzR3R2dYcUhxbWJPZjNPa3Qtb1ROT245OGxET1pXNXprdlNsMGVhNTVkaWlhNGZsdUM2WG1xVlA4MkpDNy1RLUFlN3Z3ZEdoZzloZWkwRUgwZ1l4QVdOSUlYRy1iZnFvcHRyQ3ZuRU9uSF8tSV8wUkM1cnExdHgyOVJZTjVueUVFRGZxQThPNHI1SUtGWTMzSkx4TklEUGpPQ3ln0gHnAUFVX3lxTFB3ZGNWamFSQ3lIbWVwYjZKc2JpN3FlT3ZYZHFCYXpSdE5qcFB1Rlp4MUNteWFaRm9QQndTQzNTLUljNWtVYjFCXzFscUdtNWhFTXRPUmxRZmJUY1pHdmx1bGwteHVXek1TUXNudXNEcWs3Zk1Ob3Z3QkpoWHN0eVNVcTMyMF9CVTBCSDk5RlRKYmJpSTg3bTI2QmUtZjI5WVRRTW5xb19KeVRPMG1TbGZDOW8zejk3akM3NjJqUExlcEwzalRSZy1iNkw4bTFjXy1tWF9hSzljU3pHT1l5bG5RVzBUVTRlSQ",
+      "title": "Anthropic doesn\u0027t want Claude helping anyone build the next Claude"
+    },
+    {
+      "date": "2026-12-20T03:35:00.000Z",
+      "domain": "biggo.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1TN3ZqTXJzbm1SZmZNMEpNRF9sdGZwWFR4UHMxOEJfQTdkWDNYVEh6WmJmZXdCS25yM0xaVnZsa2xDWi1DN2JFbzlxbEFXb05rUmRvd0dHN01ZVUo4ckFPMG5YUE5BVkR2cWFnajlMR2E0ZGc2Z0E",
+      "title": "Anthropic Blocks Claude Pre-Training Research, Citing \u0027Emergency\u0027 as US-China AI Gap Narrows to 6-12 Months"
+    },
+    {
+      "date": "2026-12-19T14:24:43.000Z",
+      "domain": "interconnects.ai",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9XcDBUWkVCTjE1NXoyRjZYTjdnak44NURzUk8yNVRCMzhvbUF0YzYwRnJ2RkFyRmVpdUY4VW5yMWF0VTZ0aktGRm41YjlTN2VCb3N1NmgyX3U1RXluS3VsUG96NGgxd2FvdzVJamRqN08tSTA",
+      "title": "Anthropic\u2019s guardrails against open science will rapidly increase AI risk"
+    },
+    {
+      "date": "2026-12-20T06:26:34.000Z",
+      "domain": "cryptobriefing.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KbmhmZzJoZ2lCXzJjOGlkc2ZkeFE0V2d0Q2xfeXZvaENWYUdGdjJ4NUJLdy12YUU5QVAxMVhtMms2bjBGLVRreXhPMVFvRG1HQkpKTkpNS2VERkM5WTBCR0JxaGE1cHRKX2pkOVNLeVEyQm5LZHRlMnIzYTE0dWc",
+      "title": "Jensen Huang opposes AI restrictions as Anthropic faces backlash over Claude limits"
+    },
+    {
+      "author": "vzhirnov",
+      "date": "2026-12-20T00:01:31.000Z",
+      "domain": "vladz.ai",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.vladz.ai/buzz/a-new-kind-of-weapon-why-ai-labs-lock-down-research-and-capabilities",
+      "title": "A New Kind of Weapon: Why Frontier AI Labs Are Locking Down Research"
+    },
+    {
+      "date": "2026-12-19T09:27:58.000Z",
+      "domain": "rthk.hk",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.rthk.hk/rthk/en/component/k2/1882141-20261219.htm",
+      "title": "Anthropic moves to rein in AI advances"
+    },
+    {
+      "date": "2026-12-19T03:31:57.000Z",
+      "domain": "dunyanews.tv",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVm1BVWM4Z0M0bENjSVNKWXgzblpibWlOUE5vcHdfa0prNXl1c3k5MlNlcHkzRkd0cmZTVWU3MV9DV3dQTVJSQndYd1NBeHZ1dUlXNTMtVmY4dnFxMG1KZ3VoY1l1LTRzVTFuQ185M2xOS2l2TG1TS2dVcU9ON24ydEdBRXFXZGtYal9UWXRWVk5xNEJlMVdMQWZqWWk1LUF2UGNSRWpJUU1MU3PSAVZBVV95cUxPMmE0ZmNIVzdZQlU0YzJjYkFMQkc4Q3p4ZnBnb2xqMDY4RHlrU2xJekE3dUZRZ3psRV9tbkc5bnAyZWE5RXJNTm1wdzg1SnlmM0ZXQWpmdw",
+      "title": "Anthropic expands Claude safeguards, to block pretraining research"
+    },
+    {
+      "date": "2026-12-19T21:18:00.000Z",
+      "domain": "gazeteoksijen.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://gazeteoksijen.com/bilim-ve-teknoloji/anthropic-claudeun-buyuk-dil-modeli-arastirmalarinda-kullanimini-kisitliyor-300142",
+      "title": "Anthropic, Claude\u0027un b\u00fcy\u00fck dil modeli ara\u015ft\u0131rmalar\u0131nda kullan\u0131m\u0131n\u0131 k\u0131s\u0131tl\u0131yor"
+    },
+    {
+      "author": "\u9245\u4ea8\u7db2\u7de8\u8b6f\u8a31\u5bb6\u83ef",
+      "date": "2026-12-19T04:00:16.000Z",
+      "domain": "cnyes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.cnyes.com/news/id/6699113",
+      "title": "Anthropic\u796d\u51fa\u91cd\u5927AI\u5b89\u5168\u9650\u5236\uff01\u4e0b\u4e00\u4ee3Opus\u5c01\u9396\u5927\u6a21\u578b\u9810\u8a13\u7df4\u7814\u7a76 \u9632\u6b62AI\u52a0\u901f\u6253\u9020\u66f4\u5f37AI"
+    },
+    {
+      "author": "Reuters",
+      "date": "2026-12-19T15:16:40.000Z",
+      "domain": "tribune.com.pk",
+      "image": "",
+      "image_caption": "",
+      "link": "https://tribune.com.pk/story/2646424/anthropic-slows-ai-development-to-curb-risks",
+      "title": "Anthropic slows AI development to curb risks"
+    },
+    {
+      "date": "2026-12-19T07:03:27.000Z",
+      "domain": "aljazeera.net",
+      "image": "",
+      "image_caption": "",
+      "link": "https://balkans.aljazeera.net/news/technology/2026/12/19/anthropic-prosiruje-zastitne-mjere-clauda-u-istrazivanju-umjetne-inteligencije",
+      "title": "Anthropic pro\u0161iruje za\u0161titne mjere za model Claude u istra\u017eivanju umjetne inteligencije"
+    },
+    {
+      "author": "lew",
+      "date": "2026-12-19T07:04:31.000Z",
+      "domain": "blognone.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.blognone.com/node/152459",
+      "title": "Anthropic \u0e25\u0e47\u0e2d\u0e01\u0e44\u0e21\u0e48\u0e43\u0e2b\u0e49\u0e43\u0e0a\u0e49 Claude \u0e2a\u0e23\u0e49\u0e32\u0e07 LLM \u0e21\u0e32\u0e41\u0e02\u0e48\u0e07"
+    },
+    {
+      "author": "\u694a\u53c8\u8087 (Mash Yang)",
+      "date": "2026-12-20T01:03:40.000Z",
+      "domain": "mashdigi.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://mashdigi.com/google-deepmind-anthropic-claude-ai-safety/",
+      "title": "Google DeepMind\u5b89\u5168\u7814\u7a76\u4e3b\u7ba1\u96e2\u8077\u793a\u8b66\u300cAI\u7248\u8eca\u8afe\u6bd4\u300d\uff0cAnthropic\u5ba3\u5e03\u9650\u5236Claude\u57f7\u884cLLM\u7814\u7a76"
+    },
+    {
+      "author": "Reuters",
+      "date": "2026-12-19T09:48:13.000Z",
+      "domain": "handelsblatt.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.handelsblatt.com/technik/ki/ki-anthropic-schraenkt-ki-forschung-mit-sprachmodell-claude-ein/100279133.html",
+      "title": "K\u00fcnstliche Intelligenz: Anthropic schr\u00e4nkt den Einsatz von Claude in der Forschung zum KI-Training ein"
+    },
+    {
+      "date": "2026-12-20T05:53:17.000Z",
+      "domain": "ensonhaber.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.ensonhaber.com/anthropicten-yapay-zekaya-on-egitim-arastirmasi-siniri-h1592736",
+      "title": "Anthropic\u0027ten yapay zekaya \u00f6n e\u011fitim ara\u015ft\u0131rmas\u0131 s\u0131n\u0131r\u0131"
+    },
+    {
+      "date": "2026-12-19T05:37:35.000Z",
+      "domain": "nikkei.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.nikkei.com/article/DGXZQOGN1912V0Z11C26A2000000/",
+      "title": "\u30a2\u30f3\u30bd\u30ed\u30d4\u30c3\u30af\u3001\u4ed6\u793e\u306eAI\u7814\u7a76\u3067\u306e\u300c\u30af\u30ed\u30fc\u30c9\u300d\u5229\u7528\u5236\u9650\u3000\u5b89\u5168\u306b\u914d\u616e"
+    },
+    {
+      "author": "Simon Oberstedt",
+      "date": "2026-12-20T05:30:00.000Z",
+      "domain": "simon42.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.simon42.com/claude-opus-vortraining-forschung/",
+      "title": "Claude Opus: Sperre f\u00fcr Vortrainingsforschung ab dem n\u00e4chsten Modell"
+    },
+    {
+      "date": "2026-12-20T06:07:03.000Z",
+      "domain": "indiatoday.in",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.indiatoday.in/technology/news/story/i-respect-it-anthropic-wants-power-to-be-concentrated-with-them-says-openai-researcher-on-claude-restrictions-3065194-2026-12-20",
+      "title": "Anthropic wants power with itself: OpenAI researcher on Claude curbs"
+    },
+    {
+      "author": "Truman Dickerson",
+      "date": "2026-12-19T18:36:25.000Z",
+      "domain": "businessinsider.tw",
+      "image": "https://kagiproxy.com/img/LmDFOFY3ThrF_aa05Daw92ZG77NizeiQrcQA8MYIJuC25UIn25oX136fu9z0qunFpuXCZGVUY1JrvnKXO-ayyXoQmrvTARqlmkl57A3yWsHJfpmV23BPMccOK427aZActt0QSo-b848FTP1utfEc1up6jjvMvWQG-G74CKs0cF6RP736-u4ZdBFwYTGn6PkalMzFc1VlLcfYdpfr7jN423Li_0JvpjWgaQ",
+      "image_caption": "",
+      "link": "https://www.businessinsider.tw/article/11238",
+      "title": "Anthropic\u6700\u65b0Claude\u9632\u8b77\u63aa\u65bd\u5f15\u767c\u65b0\u4e00\u6ce2\u79d1\u6280\u696d\u53cd\u5f48\uff1a\u300c\u975e\u5e38\u7cdf\u7cd5\u7684\u6c7a\u5b9a\u300d"
+    },
+    {
+      "date": "2026-12-19T16:20:01.000Z",
+      "domain": "techmeme.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.techmeme.com/261219/p12#a261219p12",
+      "title": "Anthropic\u0027s plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is (Nathan Lambert/Interconnects AI)"
+    },
+    {
+      "date": "2026-12-19T11:00:29.000Z",
+      "domain": "lesechos.fr",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.lesechos.fr/tech-medias/intelligence-artificielle/anthropic-referme-ses-modeles-les-plus-puissants-pour-asseoir-sa-domination-dans-lia-2268823",
+      "title": "Anthropic referme ses mod\u00e8les les plus puissants pour asseoir sa domination dans l\u0027IA"
+    },
+    {
+      "date": "2026-12-20T07:29:17.686Z",
+      "domain": "hani.co.kr",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.hani.co.kr/arti/economy/it/1292797.html",
+      "title": "\uc564\ud2b8\ub85c\ud53d, \ud074\ub85c\ub4dc \ud65c\uc6a9\ud55c \ud0c0\uc0ac AI \uac1c\ubc1c \uc81c\ub3d9\u2026\uc0ac\ub2e4\ub9ac \uac77\uc5b4\ucc28\ub098"
+    },
+    {
+      "author": "Ulrich Rozier",
+      "date": "2026-12-19T15:55:05.000Z",
+      "domain": "frandroid.com",
+      "image": "https://kagiproxy.com/img/MEJU6GzpYPb5Nb7Jq04-2l06nJwnLgMpjL2pLr1J7CE1G7JwfWPv6c4bVFMMfaBL94nAcyWZZLTirrwc6p9Sx53YJvAqNKUf_4_xX7Dpa8X9NPAO_jEE1dNQ-zWpv38TFewNt0gjw2Zz7m9MUJE0uAocU_YZo6oiAFJmbeqvK77Zp34zuC3L8dDc72I6Ggou9GaHWmC1xg",
+      "image_caption": "",
+      "link": "https://www.frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3372291_securite-ou-monopole-anthropic-bloque-lusage-de-claude-opus-pour-la-recherche-en-ia-et-declenche-un-tolle",
+      "title": "S\u00e9curit\u00e9 ou monopole ? Anthropic bloque l\u2019usage de Claude Opus pour la recherche en IA et d\u00e9clenche un toll\u00e9"
+    },
+    {
+      "date": "2026-12-20T00:24:00.000Z",
+      "domain": "mbn.co.kr",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00008\u0026news_seq_no=5237289",
+      "title": "\uc564\ud2b8\ub85c\ud53d, \uc911\uad6d\uacfc AI \uaca9\ucc28 \ub113\ud78c\ub2e4\u2026\uc0ac\uc804\ud559\uc2b5 \uc5f0\uad6c \uc804\uba74 \ucc28\ub2e8"
+    },
+    {
+      "author": "\u0643\u0627\u062a\u0628",
+      "date": "2026-12-19T10:33:44.000Z",
+      "domain": "aawsat.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://aawsat.com/node/5354486",
+      "title": "\u00ab\u0623\u0646\u062b\u0631\u0648\u0628\u064a\u0643\u00bb \u062a\u0648\u0633\u0639 \u0625\u062c\u0631\u0627\u0621\u0627\u062a \u0627\u0644\u0648\u0642\u0627\u064a\u0629 \u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u00ab\u0643\u0644\u0648\u062f\u00bb \u0641\u064a \u0623\u0628\u062d\u0627\u062b \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a"
+    },
+    {
+      "date": "2026-12-19T11:07:00.000Z",
+      "domain": "akhbarona.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.akhbarona.com/technology/437845.html",
+      "title": "\u0623\u0646\u062b\u0631\u0648\u0628\u064a\u0643 \u062a\u0642\u064a\u0651\u062f \u0642\u062f\u0631\u0627\u062a \u00ab\u0643\u0644\u0648\u062f\u00bb \u0627\u0644\u0628\u062d\u062b\u064a\u0629 \u062e\u0634\u064a\u0629 \u062a\u0633\u0627\u0631\u0639 \u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a"
+    },
+    {
+      "date": "2026-12-20T07:10:42.000Z",
+      "domain": "36kr.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://36kr.com/newsflashes/4120226075627525",
+      "title": "\u5f00\u6e90\u793e\u533a\u63a8\u51fa\u201cMIT+\u7981\u6b62Claude\u201d\u8bb8\u53ef\u8bc1\uff0c\u9650\u5236Anthropic\u4f7f\u7528\u76f8\u5173\u6210\u679c"
+    },
+    {
+      "date": "2026-12-20T05:10:38.000Z",
+      "domain": "ithome.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.ithome.com/1/044/706.htm",
+      "title": "Anthropic \u9650\u5236\u5916\u90e8\u7528\u6237\u7528 Claude \u7814\u7a76 AI \u9884\u8bad\u7ec3\uff0c\u79d1\u6280\u5927\u4f6c\u9f50\u53cd\u5bf9"
+    },
+    {
+      "date": "2026-12-19T14:06:24.000Z",
+      "domain": "twitter.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://twitter.com/mark_k/status/2134189805395120497",
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom"
+    },
+    {
+      "author": "\uc720\uc138\uc9c4 \uae30\uc790",
+      "date": "2026-12-20T05:29:50.000Z",
+      "domain": "newsis.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.newsis.com/view/NISX20261220_0003916411",
+      "title": "\u201c\u4e2d\uacfc AI \uaca9\ucc28 6~12\uac1c\uc6d4\u201d\u2026\uc564\ud2b8\ub85c\ud53d, \ud074\ub85c\ub4dc LLM \uc0ac\uc804\ud559\uc2b5 \uc5f0\uad6c \ucc28\ub2e8"
+    },
+    {
+      "author": "Truman Dickerson",
+      "date": "2026-12-19T18:36:25.000Z",
+      "domain": "businessinsider.com",
+      "image": "https://kagiproxy.com/img/4IFbjUNgiNWJV_UMc62035FQVuYERmlbETbRfDOja8BlM-5on-3xAMX-ef4yTGVEtxbKU5LCVgtcKEt8OjwpyIYEK01HH7MtTXqi6bRuLupjwMzZ32U",
+      "image_caption": "",
+      "link": "https://www.businessinsider.com/anthropic-claude-ai-safety-backlash-distillation-china-model-training-2026-12",
+      "title": "A new tech backlash is erupting over Anthropic\u2019s latest Claude safeguards: \u0027Very bad decision\u0027"
+    },
+    {
+      "author": "Reuters Agency",
+      "date": "2026-12-19T07:00:00.000Z",
+      "domain": "businessday.co.za",
+      "image": "https://kagiproxy.com/img/OmW_WNmHq4DNAY_QEhKAX6VGYNuKKjOmlRBmWAYDaHwJDPNS1VvV3KHzUXdZPuRWq4OdYyLtXtSn_f1RpFuOiJQGn-h0eN7HUim6jcunli_skE4PJv5fwtIQGJK2o_15iOu0jd16FZgsYfm7q421o-bUGsXrrTnLmxaUE9FoicCq9FCAswZQBJ4Quwvc5ar11hfXg_xjCWQ72hi09P1VjYAIv_W-HL25ebmPq49NgV81PGOg_j-LanOqVhKSH4ugVAXLI3R5ZpYA",
+      "image_caption": "Under the new policy, Claude will refuse requests related to pretraining, the first stage of building large language models. File picture: Reuters/Dado Ruvic",
+      "link": "https://www.businessday.co.za/world/2026-12-19-anthropic-expands-claude-safeguards-on-ai-research/",
+      "title": "Anthropic expands Claude safeguards on AI research"
+    },
+    {
+      "date": "2026-12-19T21:22:00.000Z",
+      "domain": "trthaber.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.trthaber.com/haber/dunya/anthropicten-yapay-zeka-gelistirilmesine-guvenlik-freni-967201.html",
+      "title": "Anthropic\u0027ten yapay zeka geli\u015ftirilmesine g\u00fcvenlik freni"
+    }
+  ],
+  "business_angle": [
+    "A restriction that blocks legitimate or related research could reduce Claude\u2019s usefulness to paying customers [anthropic.com#1].",
+    "The company says it builds training changes into its public models rather than triggering them in response to individual requests. This could reduce some disruptions for users but does not remove the stated pretraining restrictions [anthropic.com#1]."
+  ],
+  "category": "AI",
+  "cluster_number": 2,
+  "did_you_know": "",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=biggo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "biggo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techcrunch.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techcrunch.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=tradingview.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "tradingview.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=arageek.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "arageek.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=the-decoder.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "the-decoder.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=reuters.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "reuters.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=iclarified.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "iclarified.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aa.com.tr\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aa.com.tr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thedefiant.io\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thedefiant.io"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=stratnewsglobal.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "stratnewsglobal.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ibtimes.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ibtimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=medium.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "medium.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=unite.ai\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "unite.ai"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=xda-developers.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "xda-developers.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cryptobriefing.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "cryptobriefing.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=seekingalpha.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "seekingalpha.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=digg.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "digg.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=startupfortune.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "startupfortune.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=twitter.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "twitter.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=t.co\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "t.co"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=anthropic.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "anthropic.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=chosun.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "chosun.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=dealroom.co\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "dealroom.co"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=theinformation.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "theinformation.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=interestingengineering.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "interestingengineering.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=businessinsider.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "businessinsider.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=indiatimes.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "indiatimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=interconnects.ai\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "interconnects.ai"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=vladz.ai\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "vladz.ai"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=rthk.hk\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "rthk.hk"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=dunyanews.tv\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "dunyanews.tv"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=gazeteoksijen.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "gazeteoksijen.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cnyes.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "cnyes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=tribune.com.pk\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "tribune.com.pk"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aljazeera.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aljazeera.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=blognone.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "blognone.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=mashdigi.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "mashdigi.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=handelsblatt.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "handelsblatt.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ensonhaber.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ensonhaber.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nikkei.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "nikkei.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=simon42.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "simon42.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=indiatoday.in\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "indiatoday.in"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=businessinsider.tw\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "businessinsider.tw"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techmeme.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techmeme.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=lesechos.fr\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "lesechos.fr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=hani.co.kr\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "hani.co.kr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=frandroid.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "frandroid.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=mbn.co.kr\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "mbn.co.kr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aawsat.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aawsat.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=akhbarona.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "akhbarona.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=36kr.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "36kr.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ithome.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ithome.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=newsis.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "newsis.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techcrunch.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techcrunch.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=businessinsider.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "businessinsider.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=twitter.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "twitter.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=businessday.co.za\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "businessday.co.za"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=rthk.hk\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "rthk.hk"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ibtimes.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ibtimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aa.com.tr\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aa.com.tr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=anthropic.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "anthropic.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=trthaber.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "trthaber.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=mashdigi.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "mashdigi.com"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\u2696\ufe0f",
+  "feed_category": "AI, Business",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "In June 2026, Anthropic introduced a safeguard that could weaken Claude\u2019s answers without notifying users when it affected a request. The company later changed the safeguard to notify users when it switched to an earlier model and said triggering it without notification had been the wrong choice [anthropic.com#1].",
+  "humanitarian_impact": "",
+  "industry_impact": [
+    "Access rules: Anthropic says the blocks will apply to all users by default because it often cannot identify who is behind a request, while discoveries could spread quickly among labs [anthropic.com#1]."
+  ],
+  "international_reactions": [],
+  "item_category": "Ai Governance",
+  "key_players": [],
+  "location": "",
+  "number_of_titles": 58,
+  "perspectives": [
+    {
+      "sources": [
+        {
+          "name": "India Today",
+          "url": "https://www.indiatoday.in/technology/news/story/i-respect-it-anthropic-wants-power-to-be-concentrated-with-them-says-openai-researcher-on-claude-restrictions-3065194-2026-12-20"
+        }
+      ],
+      "text": "OpenAI researcher Ted Sanders: Sanders compared restricting public access to powerful AI to keeping a nuclear weapon from the public, but likened broader restrictions to denying public access to cars. He said AI is nowhere near the level of a nuclear weapon, leaving the appropriate limits unclear [indiatoday.in#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc"
+        }
+      ],
+      "text": "Anthropic: The company argues that algorithmic advances can spread through papers, code and staff moves, unlike specialized chips, and that public safeguards can slow risks it cannot control once discoveries escape."
+    },
+    {
+      "sources": [
+        {
+          "name": "International Business Times",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTU5YSmp2Z1pqZDFSMmtrUnZ6eFE4MWJHeWw4OE54QzF1T0RfMDhhaHRJS1NqVVN6U3ZuTFNJcGx1TENBdHk4U21TeWZHTHhaNVVyQTlUcnZxY091QkFnYWhYTnpZREdMMWV3QXozVC1QSnFOZklyVXhvR2FFY3UyZGlweWVFNFRGbm96SUJGWDlMTTQ"
+        }
+      ],
+      "text": "Elon Musk: Musk warned that Anthropic\u2019s safeguards have previously affected AI and other work that does not directly compete with the company."
+    }
+  ],
+  "primary_image": null,
+  "published": "2026-12-20T12:00:21.570Z",
+  "quote": "I believe it\u0027s a very bad decision that makes the world much more unsafe by accelerating concentration of extreme power and capabilities into fewer hands",
+  "quote_attribution": "Business Insider",
+  "quote_author": "Cl\u00e9ment Delangue, chief executive of Hugging Face",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcmxUSmphdGF4V0JpQllZdEY0eVc1a0lSZzk2SjJZcHpoS1dvZzYwNTJFSm5FV0RzZG5kTG51SmxqZHdseHFPdTZEM1lzVlMwMzhqQlNWbDg1Vnpfcl83Y2NrRTdKVnR2Y0I2MXR3YzlxTWlxTFB3YTVvWndCbklWSHpZeHR5Skc3Rl9sWTVEc1BwZFJsdXRnd21DUmdINEdjT1hCUUN5M2NnT1RpNl80VnlvTTFUZXNraGZvWDZtZkFJREFPV1U4TFNxYw",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE1BRGdyeTRmSjB3a3pFaWV2ZEZMSWRRU0RQTzZGc1FHaVEtWml4cF8zOU9ucU9INlFXRWwtX3c3QTh5OVNLNHRSU2xxNnBfQmM4X0ZtRElZNkRUUEdXNTN3RTZwX2hQdlBaQmV0TnlLUlJZdUFZVHdWaGNR0gGOAUFVX3lxTFBtSGhseFdtOUxjUmhZOTZYaDVtRmxkaWdkVjJublBONXR0QWhHVVU1cWZRdkhXeDJrazRfcFJaQTc3ZkdSai1xNWtlSm1FcnlSWHBNcXBQaTNzNmVscWMwY3lrSnJqX3FOT3BsQzFnRXNCLVNRLWtiWFJvTzN0a3ZXZUc4MnI1T0NqWHZycEE",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSk9BRWwtVVNsNE9yYk1TSjVTQ0dnTGpHOExJMkJDVDY3dVBiTW0wZkZVVmdiVEhWQ0pGMnoxenQ4blg0UTUyQUo1azZVX01Nd0s4VF95aEFrbjRVOTBmSVlDY3B6SGtmaF9TaXA1bHVyRk9YajRiMjVqTDV5dUd0VXJBVEMtZFlYQ0J5bmk5cw",
+    "https://news.google.com/rss/articles/CBMizgFBVV95cUxPVWN3Vll2QlE3dWxDQ3pFUnd0SGVUMURQSWxsUk5SM0RrTjFrTWJwZHlvWE1fc2w1N09YdFZ2cDI1d1lxZkNpTWlyRWczbWVRRGRaWERwRVhWMWFvME4tUV9HOHZqYS1QdXBTV0JGbUIyWGZVamE4SHlXYS1FZGRZSGdTNlhUZENxaXZKWmRBT0dKc01vY0xFUTNvdTEwZFBqM1lxdlVpZGNRS3hVNTFRY3J6Xy1aZ2FZQ1haZDNzcmNjOTJtenhwS2JhUHc1UQ",
+    "https://aawsat.com/node/5354486",
+    "https://36kr.com/newsflashes/4120226075627525",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeFhoQ205UlVUQjdKV01zMEVSY2tlZmFScmZjOG9FakRLeXZOTS10WnpIZkozTFJEcllxVllsV0JmRW5wUjd4MXJaNUU1YnhPUWQ5U3FEX0Jtb3BqVmVSOXdkOEMybUp5N0I0YjYtR29Pb1hBNzlpbnRZV19nR3BBTndKT1lCdkcwWnNad3JyeU80RGN0UTJJdXNsOU1TQzExQWVj",
+    "https://news.google.com/rss/articles/CBMisgFBVV95cUxQU25qRGVRVTF4UnVEQ3FiR1h4U2NiUmxLNkRyTkdjZ3I1SWhhb3NCTHk2UGQ4WDBSR1VUb28yc3c2VkwxUUhZWGwzTERrb3N1RmpXODhkSi1fanpMQnhPX25LeXI5czhKM3A3MkEyRHBJamNneHY4SUtvZEpGMUlOU3hFbDdOVlFsZEV3X2JycHdOeUpYTzh3a2dtZHhIa1hHb1BLNjVtaWZIaENJZlhsZjZn",
+    "https://www.ithome.com/1/044/706.htm",
+    "https://www.mbn.co.kr/pages/news/newsView.php?category=mbn00008\u0026news_seq_no=5237289",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE9jcmRmTGhmT0pJcVlETkJOYzNsS1BoS3NBQUJ4VkloR3FXSXpXODlqeEduT3pmYW1RUWZZeUJleXlvaS13alZ1UkZCTDlwNk5Gdm0xNzY0OHpUN2FLX1N0QXgtcHNOMklSYzd5eHlQQU1jWUZiWXc",
+    "https://www.businessday.co.za/world/2026-12-19-anthropic-expands-claude-safeguards-on-ai-research/",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE1TN3ZqTXJzbm1SZmZNMEpNRF9sdGZwWFR4UHMxOEJfQTdkWDNYVEh6WmJmZXdCS25yM0xaVnZsa2xDWi1DN2JFbzlxbEFXb05rUmRvd0dHN01ZVUo4ckFPMG5YUE5BVkR2cWFnajlMR2E0ZGc2Z0E",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSks0Mm5nWUl2RVBFSEN1QU83NnVnVkI0cFZUVEh6cnBSeGloX21aLUJtcERqeFRRVzQwUVFQRm9FLWg0QzR4Q2pJQUFjOTlBdkhpaF9BZkpNNTVlRzR6N0lyTy1nRzZpOUh4SnUwUDBmRUhncUlFeEl0Q2ZjSEJUT2lscHJTaEIzajRVLVJfNkpfOUl5RzBnWVJRNmlWQ1dZY2o0",
+    "https://news.rthk.hk/rthk/en/component/k2/1882141-20261219.htm",
+    "https://www.blognone.com/node/152459",
+    "https://www.ensonhaber.com/anthropicten-yapay-zekaya-on-egitim-arastirmasi-siniri-h1592736",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVm1BVWM4Z0M0bENjSVNKWXgzblpibWlOUE5vcHdfa0prNXl1c3k5MlNlcHkzRkd0cmZTVWU3MV9DV3dQTVJSQndYd1NBeHZ1dUlXNTMtVmY4dnFxMG1KZ3VoY1l1LTRzVTFuQ185M2xOS2l2TG1TS2dVcU9ON24ydEdBRXFXZGtYal9UWXRWVk5xNEJlMVdMQWZqWWk1LUF2UGNSRWpJUU1MU3PSAVZBVV95cUxPMmE0ZmNIVzdZQlU0YzJjYkFMQkc4Q3p4ZnBnb2xqMDY4RHlrU2xJekE3dUZRZ3psRV9tbkc5bnAyZWE5RXJNTm1wdzg1SnlmM0ZXQWpmdw",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcEtGWkZrcnBodmt4TURpTDRSNDAwYUpPMktZUXJPNmx1SmVHekFROWZPcG9TSkpwNVhDYmM2eS1JeWpWWHhuWGJKUTdZVkdBcWx5dHY0NWMxTHVzQk82dWJMTDA0MldRVk5yQ3c0cGFVRFhzY2E1aGRLYnIzMEJxcjJKd1JXT2ZtZkIzR0ZYZHl0NlZ2QlBXUHJOdTBzX0xq",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSEo4RWVjNXRGUTFMVk1QN0tKb2Rsd2FhaDZpZ2FkTWRsMUQ1alVJcmJpV0FJdVpLMWxGRXZpTVZhTHFtdzdrUDdGdmlnTmN5WDljMEdQT0JPdFlnQjJ1RWpjWXkyNjNtRm9mc3lmVVd4bTVmVzRDUUpMcDdrZS1qYVpXWnRoX0tXOFFRSmg5UmV3NlhB",
+    "https://mashdigi.com/google-deepmind-anthropic-claude-ai-safety/",
+    "https://www.lesechos.fr/tech-medias/intelligence-artificielle/anthropic-referme-ses-modeles-les-plus-puissants-pour-asseoir-sa-domination-dans-lia-2268823",
+    "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNzdBSzRhRnZySV9tODROTFFYWm5BZHAzR2FfZU1wNlJoZm1uV3RRd1ZWcEw0TF9wYVBPT2hjbGl0WDJlSXo1RGpMaUFGcm1fblEyLVptWGFKUmU1Y2ppZHBjbnFnaWlzdHBUWlhrMUhVNWx4MGI3bkdnT0NWWEdLc0FEWFJFZnN4YWxDZU5ZcEZIcEVqZ0FHLUNPT0tUdkduY2ZVN25yNS1jUmdlT2c",
+    "https://tribune.com.pk/story/2646424/anthropic-slows-ai-development-to-curb-risks",
+    "https://www.simon42.com/claude-opus-vortraining-forschung/",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxQeFNqcnJtX0RZVXhrVGlYdk5kUGs3VENJVGdnRVAxVjRzNzhtTUZPTjJZZ2RtWE9hZFhjZE9zZU1Tc3JOMllJSlpWa3lKZWZpbTJpRFZzcWNxME5MbVZ2R2JmaDRkUk00TnVDXzdEOERSY3pCR0o1b056OVlHbEZ2Qk94YjZtOHNBV2QzRmVzZkxYZHRpbUhhaEJlRFFCaDFS",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaGt1Zk50YzhKUHpPQzB6UFJ6RkdXR2hrdURUN21aZ25aTlRYd213cnhxNVY5bVpFbEZPbmZIQzRmbWRJazhrU0NOWG0wT1Rkem5oSGFRTHJxSDZXOUphNzBURUpnanYxV3VUNjBrYTBpU3Q3ck5DTFFmWlZmVWRTTVNYSjJWX2dhLXU2UFVFcjIyVFNEeDVPMXoySlBmMFIwdGxqV0JGaHJLcDkxN3Qw",
+    "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE85Z3lReGt3cDBZM3lSU3dJbHNDSTVzWk1jNWNBdjJ3YkdybGlQT2lhakl4NDdXdkJsY2tfeGVQZV8xcnJuQ0xNN1hHdkpTbHk4blV5cW5XVm5CUUNtbnFNMHY1WW5mRTA",
+    "https://balkans.aljazeera.net/news/technology/2026/12/19/anthropic-prosiruje-zastitne-mjere-clauda-u-istrazivanju-umjetne-inteligencije",
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KbmhmZzJoZ2lCXzJjOGlkc2ZkeFE0V2d0Q2xfeXZvaENWYUdGdjJ4NUJLdy12YUU5QVAxMVhtMms2bjBGLVRreXhPMVFvRG1HQkpKTkpNS2VERkM5WTBCR0JxaGE1cHRKX2pkOVNLeVEyQm5LZHRlMnIzYTE0dWc",
+    "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPUlgyOThab1ppNGZUVXZsX0VkNnJwYXd6aHN6cGRxSlVLVGlSNlRxTVV5eHk0cFlncWtscGpCSktySzJKUVo0V0Q1ZzZySVhud0t6cV9lN1hwRkNTOE5JbFNrZXZEcldaNFpnNFdRNjU2eGdMUk1nQ3pLS25FMmFiNkVtbmZxLURIcktoZktZaGMyUENEdjQ1TUVSVEFSU1RfZ01EaXR2d2JpMC01OXR4Y19nQnI2d1dxNzBqZzhVUEhYak9GeUR2TTRiYVhlYkZoS2Z4VHJSZ2x2dk04YmtWeW1BNUJsaDZyQktBcGwtVXdDNllITHVUV2tWY0U",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQVhxSV9ObDFEa3F5My1Wa0NZYmdXa3FUZHJKRWtZY3lWWFp2YlJKUHhWc3dCakJyZ0ZGaVhkT05QMG5MUjA4azYxRHF5ZC1oR0lHTGl4d0NBY2FBV0FRUzRMelJ6Qzh1LUFFVUtPQlJvcGkyQVBtbkVjUGkyZjdvY3VXeGdhMGhSUlkzUEl0TDFlMGRNQ05fTUdhVkJ0d3Z5WTRRWnVDZUZXUQ",
+    "https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc",
+    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zMDl3TzR0ZFktMGlNWkwzMnhERXNtc0RVTXMxUHFOM3A2MGZqY0VuTmlTelZIUWZvZlp6MzN5cjJGRHJEeU1sYUpqUnh5U3o3SlE",
+    "https://www.nikkei.com/article/DGXZQOGN1912V0Z11C26A2000000/",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdEF1cmQ2cFlxSlQ4QWdoLUlwNlNtY3MxTzBqSTVCVm4zSlZkQnhCckh5RVJYWDkzVEZwZGtfeUNqcldaODlZN2xUTnlaUDd5aFA0MlN5MXBILWVVVGQ0ODZPQ1c5SzNvOTY1NEE4R2I3dUdSb0FMRnhIUlJEdEVWZmplcU9yTEljTHRPdnNVMW1hUmpJMk5aZk9lekhBdGZjZlhMMEJ2RU5sOUdQN0gxRV9ac1Y",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMHNWYXJhR3EwaXhxSWQwRmdaZkJHclE2cGZVLUIwbXpnRGsyU0JDT1VOWkhYVnlULUFCX0FOMVZHdk91NFFHODVnYkRqd2FrM2g0V3hteDVYMDRnVnJxd0xBRTBETkpjLXlKT1BOYTI1ci05elhzYU5IWmY2UW1HYkx5QzZWS28zdVFxOWJYOGtfalpNNHBB",
+    "https://www.hani.co.kr/arti/economy/it/1292797.html",
+    "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTU5YSmp2Z1pqZDFSMmtrUnZ6eFE4MWJHeWw4OE54QzF1T0RfMDhhaHRJS1NqVVN6U3ZuTFNJcGx1TENBdHk4U21TeWZHTHhaNVVyQTlUcnZxY091QkFnYWhYTnpZREdMMWV3QXozVC1QSnFOZklyVXhvR2FFY3UyZGlweWVFNFRGbm96SUJGWDlMTTQ",
+    "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5uZ2hEclRMek1yXzNnZTl1N2hzVExLdzcyMVd2a1NQUHNwOHZvMWFjZVVsZmdsN2ZIbzhj",
+    "https://news.cnyes.com/news/id/6699113",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZTBHT09pZmVYOVB5UzJ1SnU4eDlJTTNPYTdHNEVhWkVxd0Y1aXR0MWpDRFRNQ2RaT2d6bmprUXd4enhhaW9TX01KLUpmV1BPUTg2ZGFXdlhwRWdLNHRPWGIySkI5NlJZelVRbW95NEtmYmNidXFUaFZ2U3dDem1jbTFVN0w4VUJfdzNQVmVJNTFpd3V4b21sSQ",
+    "https://www.indiatoday.in/technology/news/story/i-respect-it-anthropic-wants-power-to-be-concentrated-with-them-says-openai-researcher-on-claude-restrictions-3065194-2026-12-20",
+    "https://www.businessinsider.tw/article/11238",
+    "https://gazeteoksijen.com/bilim-ve-teknoloji/anthropic-claudeun-buyuk-dil-modeli-arastirmalarinda-kullanimini-kisitliyor-300142",
+    "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQU1dYcW5UaERLTGljYkt4UW1PQU9LUG5iVlhWcG1wckpnSzZUVnhPbFE1ZEZNVDNnZG5xQldlSi1rTW1GenR3UzR3R2dYcUhxbWJPZjNPa3Qtb1ROT245OGxET1pXNXprdlNsMGVhNTVkaWlhNGZsdUM2WG1xVlA4MkpDNy1RLUFlN3Z3ZEdoZzloZWkwRUgwZ1l4QVdOSUlYRy1iZnFvcHRyQ3ZuRU9uSF8tSV8wUkM1cnExdHgyOVJZTjVueUVFRGZxQThPNHI1SUtGWTMzSkx4TklEUGpPQ3ln0gHnAUFVX3lxTFB3ZGNWamFSQ3lIbWVwYjZKc2JpN3FlT3ZYZHFCYXpSdE5qcFB1Rlp4MUNteWFaRm9QQndTQzNTLUljNWtVYjFCXzFscUdtNWhFTXRPUmxRZmJUY1pHdmx1bGwteHVXek1TUXNudXNEcWs3Zk1Ob3Z3QkpoWHN0eVNVcTMyMF9CVTBCSDk5RlRKYmJpSTg3bTI2QmUtZjI5WVRRTW5xb19KeVRPMG1TbGZDOW8zejk3akM3NjJqUExlcEwzalRSZy1iNkw4bTFjXy1tWF9hSzljU3pHT1l5bG5RVzBUVTRlSQ",
+    "https://www.businessinsider.com/anthropic-claude-ai-safety-backlash-distillation-china-model-training-2026-12",
+    "https://www.techmeme.com/261219/p12#a261219p12",
+    "https://twitter.com/mark_k/status/2134189805395120497",
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTE9rRnlpMjh5RUdPVzd2WThXejNhd244Sm9nNkprbHJuemFtWE1fbFZMNmlqcC03alByUURjT3l3LWltdXNOTGloQWNKemlIV3Fla1U5ZnYzQks4UGlSSVZIQU9YM0xnTzFaRmtDTHdxTHlzQUE",
+    "https://www.newsis.com/view/NISX20261220_0003916411",
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTE9XcDBUWkVCTjE1NXoyRjZYTjdnak44NURzUk8yNVRCMzhvbUF0YzYwRnJ2RkFyRmVpdUY4VW5yMWF0VTZ0aktGRm41YjlTN2VCb3N1NmgyX3U1RXluS3VsUG96NGgxd2FvdzVJamRqN08tSTA",
+    "https://www.vladz.ai/buzz/a-new-kind-of-weapon-why-ai-labs-lock-down-research-and-capabilities",
+    "https://www.trthaber.com/haber/dunya/anthropicten-yapay-zeka-gelistirilmesine-guvenlik-freni-967201.html",
+    "https://www.frandroid.com/culture-tech/intelligence-artificielle/anthropic-claude-ai/3372291_securite-ou-monopole-anthropic-bloque-lusage-de-claude-opus-pour-la-recherche-en-ia-et-declenche-un-tolle",
+    "https://www.handelsblatt.com/technik/ki/ki-anthropic-schraenkt-ki-forschung-mit-sprachmodell-claude-ein/100279133.html",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOGRVTGZJbmd6MXc4dm05cmNScU5LN19hb0xrUUVXN19pVFR3dWU2c3dWenNuT1B2eGZJYmxvZHBlbDFfVm5SU1NLWkFaZUR3amJZaTVnaGFKVlR1NjNIeXE0UFJVTUNJY0FjU0RyN0Ztb1dodGN6YW80WDk3T2p0VE5KOUJnVXpFUlJhWkpxV1EyOFcydE1Dd2pNVHNEcllGSTNjUmZrYXk",
+    "https://twitter.com/Sam_McCandlish/status/2134118897267728668",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYjFsOWpZZmhyZEVFSTVtWnRpWVZfWXNXLTRpLXktd2c5cUUweC0xOEhiSEFqTWZydzAyaS1mRzZmUXJZNDg4a3VtMmJMQmFEeUpLRmdJOUlXYzZkeVRUZWdoMWtRYVVPdkh1QVRqODZvNUJiY0llOWtmX3BCUnBtQkdkNTkzM29YMmlocUNoNzd0S0dYWUwxLURNYkFsb3hjdzZSWjNFWFZhMTA",
+    "https://www.akhbarona.com/technology/437845.html",
+    "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNN28tNGVDSFAyM1dIMGpOcmxpMXpKaGxFdG1aVVhLTWdySUpHMFQtRWFKTWpHLWp0UGVsNEJmdjB1MGxNbkZINE92V1RfVmxFa25wMWczLVZHbW5yandCRG8tdzQyUGtLM2NMWFY2TmM2NTNySXg2eWRERGMtTVlOMmdHMjR2Y044SFhVT3BKdk5vNzd0TXJwV1NYOWp0R09MRFdtQ21iOVJRYkltNnVqWkpCN3lGZUpWX3hFM1BzcmEtNjR0V2JDWg"
+  ],
+  "suggested_qna": [],
+  "summary": "Open-source developers have proposed a new \u201cMITNC\u201d license that would bar Anthropic and its affiliates from using covered code, papers, datasets and model weights for training, fine-tuning or evaluation. The proposal responds to the company\u2019s plan to restrict external use of its Claude AI models for large-language-model pretraining research [36kr.com#1]. Anthropic says the limits will not apply to its internal research models [theinformation.com#1][anthropic.com#1].\n\nCritics argue that restricting access to model-building expertise could concentrate AI capabilities in a few labs. Hugging Face chief executive Cl\u00e9ment Delangue said the policy would make the world less safe by accelerating that concentration; Trillium Labs co-founder Nathan Lambert criticized Anthropic for controlling technical knowledge [hani.co.kr#1]. Anthropic says it can secure and test discoveries made internally, but cannot control how external users share them [anthropic.com#1].\n\nOpenAI researcher Ted Sanders said he understood the case for limiting access if powerful AI poses extreme risks, but questioned how severe those risks are today [indiatoday.in#1]. An earlier Anthropic safeguard silently weakened some Claude answers; company co-founder Sam McCandlish acknowledged that failing to notify users was \u201cthe wrong choice\u201d [anthropic.com#1].",
+  "talking_points": [
+    "Policy proposal: McCandlish said Anthropic would prefer laws that apply to every frontier AI developer, potentially including 60-to-90-day waiting periods and government authority to block training runs or releases [techcrunch.com#1].",
+    "Other safeguards: Anthropic has delayed its next major pretraining run by at least six weeks and is testing a 14-day waiting period before using a new advanced model to help build its successors [businessday.co.za#1][rthk.hk#1].",
+    "Online response: AI engineer Tejas Kumar counted 374 posts about the policy across X, Hacker News and Reddit; 291 opposed it and eight supported it [techcrunch.com#1].",
+    "Research slogan: Turing Award-winning computer scientist Yann LeCun called on users to \u201cdeclaude,\u201d a phrase that became a rallying slogan against the restrictions [ithome.com#1].",
+    "Computing requirements: Anthropic says three algorithmic improvements that each halve computing needs could combine to reduce those needs eightfold [anthropic.com#1].",
+    "Research scope: The restrictions cover pretraining data, tokenizers, model architectures, optimizers and scaling across model sizes; most reinforcement-learning and kernel work will initially remain available [anthropic.com#1].",
+    "Compute savings: Anthropic says a medium-sized compute multiplier could halve the number of chips needed for a given capability; three such improvements could reduce that number eightfold [anthropic.com#1]."
+  ],
+  "technical_details": [],
+  "timeline": [],
+  "title": "Open-source developers draft MITNC license barring Anthropic from training on contributions",
+  "travel_advisory": "",
+  "unique_domains": 53,
+  "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaGt1Zk50YzhKUHpPQzB6UFJ6RkdXR2hrdURUN21aZ25aTlRYd213cnhxNVY5bVpFbEZPbmZIQzRmbWRJazhrU0NOWG0wT1Rkem5oSGFRTHJxSDZXOUphNzBURUpnanYxV3VUNjBrYTBpU3Q3ck5DTFFmWlZmVWRTTVNYSjJWX2dhLXU2UFVFcjIyVFNEeDVPMXoySlBmMFIwdGxqV0JGaHJLcDkxN3Qw",
+  "user_action_items": []
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>

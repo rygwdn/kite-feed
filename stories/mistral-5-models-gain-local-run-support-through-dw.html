@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>Mistral 5 models gain local-run support through DwarfStar GGUF files - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>Mistral 5 models gain local-run support through DwarfStar GGUF files</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> AI</p>
+
+
+
+
+
+
+
+<div class='summary'><p>Developers can now run Mistral 5 Nano and Flash locally through DwarfStar, an inference engine that added support for the models and published seven GGUF files on Dec. 18 <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>. Mistral announced the open-weight previews, developed with Nvidia, the day before <a href="https://mistral.ai/news/mistral-5/" class="footnote-ref">[8]</a><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>. The local setup lets users generate text on their own computers rather than send prompts and data through a cloud service <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>.
+
+The files range in size from 33.76 to 226.32 GiB. The project recommends Nano’s 45.66-GiB “balanced” file for a 64-GB computer and its 54.49-GiB “best” file for a 128-GB machine; Flash requires SSD streaming on a 128-GB system or a workstation with at least 256 GB of memory <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>. The model’s context and working buffers require memory beyond the file size, and the project recommends starting with an 8,192-token context on a 64-GB Mac <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE90TGZLQ0VtV2VfdlhTNmw4WnliTE81alZjWDJXREJGZDItS2NBRkpvNE1CZXoxS043ZmRFdDBrZkJmUnpQZlVtQnpjT29XclY1ZDlhbGhPQXFkOXo0bFZwVTFpUjNDcUNOMndRNmt6NDdTVjJabVhiM29uZw">View original article</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Model access: The previews are also available through Hugging Face downloads, OpenRouter and Mistral’s platform API; Nano’s listed API rates are half Flash’s <a href="https://mistral.ai/news/mistral-5/" class="footnote-ref">[8]</a>.</li>
+
+<li>Licence terms: Mistral’s modified MIT-style licence permits testing and benchmarking, but model-hosting businesses and organizations with annual revenue above $1 billion need a separate agreement <a href="https://stadt-bremerhaven.de/mistral-5-nano-und-flash-zwei-offene-modelle-mit-dem-namen-nemochonks/" class="footnote-ref">[10]</a><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxQVHVBX1psbU92ZUM2UUpIVUN5dzBhcjNoTmhWTlNUdFlvQVVLeXFQZUItMFB2SlNqUWJYWktIUVRpQjRSRU1zb0xQOU82NWRpM2VCa1BJcGZFc2M4eDZPdUh0cWJCRWNRSDhaX2NKNHBHOGFmR3UzeUVMYVZFdHBwWFJTOA" class="footnote-ref">[2]</a>.</li>
+
+<li>Nano file trade-off: The balanced file loses 3.7% on code perplexity compared with the best version while saving almost 9 GiB; the compact file saves another 9 GiB but has a substantially larger quality penalty <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Perspectives</h2>
+
+
+<div class='perspective'><p>DwarfStar developer Salvatore Sanfilippo described the models as “a bit quantization-hostile”; his conversion measurements found that compressing the experts’ up-projection matrices caused much more loss than compressing the down-projection matrices <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>.</p>
+
+</div>
+
+
+
+
+
+
+
+
+
+<h2>Technical Details</h2><ul>
+
+<li>Two-bit file calibration: For versions that compress both expert matrices to two bits, DwarfStar measures the four strongest input directions and penalizes errors along them during conversion; this adds no computation at inference <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>.</li>
+
+<li>GGUF composition: All seven files contain dense weights in Q8_0, an image encoder in BF16 and an MTP predictor; the treatment of the experts varies between files <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Q&A</h2>
+
+
+<div class='qna'><p><strong>Q:</strong> Can Nano run on a computer with less than 64 GB of memory?</p>
+
+<p><strong>A:</strong> The DwarfStar guide says users can try SSD streaming on smaller systems, but it provides no performance measurements for computers below 64 GB <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB" class="footnote-ref">[6]</a>.</p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZ0pKYmpmVng4b3hmQjlMMW01LVAxQmlCM2YxOGlsRDNuSE5kM0JUQjBYR3lmNE1NQXZBRkFSUmNOVzE4N1d1WEdmUC05dnhNT0I2WTk4blhvdGZSUEcxMzlEd2NKb0kwV3pDb3JiOHRMWlZlVWVVbkVES1RQWS1XQ3p2OEtKTDVrUzA2X3VFQV9uX1RXT0pPZ1dSMDE0LUlXZmZYZTlwcXlydk1UZkkySDBTWXdvTVZH">https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZ0pKYmpmVng4b3hmQjlMMW01LVAxQmlCM2YxOGlsRDNuSE5kM0JUQjBYR3lmNE1NQXZBRkFSUmNOVzE4N1d1WEdmUC05dnhNT0I2WTk4blhvdGZSUEcxMzlEd2NKb0kwV3pDb3JiOHRMWlZlVWVVbkVES1RQWS1XQ3p2OEtKTDVrUzA2X3VFQV9uX1RXT0pPZ1dSMDE0LUlXZmZYZTlwcXlydk1UZkkySDBTWXdvTVZH</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB">https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBHblVzZzFPUlFCTkRHb2l6UjUzZ0tTeFNBV2xuc2p2dDVGMFpCc0dOSG5pWmZraUlmYURPX3pxTXp4VlljRnpPTlhBSlpqZk05TWxYWkl2V21fQ1k2WGFROENoQmhzcVhJSVJIVEhVYklUeEdsZTR3OFg1dw">https://news.google.com/rss/articles/CBMie0FVX3lxTFBHblVzZzFPUlFCTkRHb2l6UjUzZ0tTeFNBV2xuc2p2dDVGMFpCc0dOSG5pWmZraUlmYURPX3pxTXp4VlljRnpPTlhBSlpqZk05TWxYWkl2V21fQ1k2WGFROENoQmhzcVhJSVJIVEhVYklUeEdsZTR3OFg1dw</a></li>
+
+
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQNDRpNTVSYW9XaHRqajBQY0hGcmcydm8tU3Y5ei1IVnIzMU02cVdLemdGajZHekFuU2xaRkZWSERrZ3pISDBTX0E3MHRLTDdaUDVfRjZ3YUhrYlZOV3pFOTI3Q2I5eU5rOUMwdDNtWnlpRi1ha0JPTEhoOUd2cGlzcnF2OEpCcFVCVlp3aDRlVFM1YklYbFdDOQ">https://news.google.com/rss/articles/CBMimAFBVV95cUxQNDRpNTVSYW9XaHRqajBQY0hGcmcydm8tU3Y5ei1IVnIzMU02cVdLemdGajZHekFuU2xaRkZWSERrZ3pISDBTX0E3MHRLTDdaUDVfRjZ3YUhrYlZOV3pFOTI3Q2I5eU5rOUMwdDNtWnlpRi1ha0JPTEhoOUd2cGlzcnF2OEpCcFVCVlp3aDRlVFM1YklYbFdDOQ</a></li>
+
+
+
+<li><a href="https://tw.news.yahoo.com/mistral-ai%E8%81%AF%E6%89%8Bnvidia%E7%99%BC%E8%A1%A8%E3%80%8Cmistral-5%E3%80%8D%E9%96%8B%E6%94%BE%E6%AC%8A%E9%87%8D%E6%A8%A1%E5%9E%8B%E5%AE%B6%E6%97%8F%EF%BC%81nano%E8%88%87flash%E4%B8%BB%E6%89%93%E5%96%AE%E5%8D%A1%E5%8F%AF%E8%B7%91%E8%88%87%E6%A5%B5%E8%87%B4%E6%80%A7%E5%83%B9%E6%AF%94-070201186.html">https://tw.news.yahoo.com/mistral-ai%E8%81%AF%E6%89%8Bnvidia%E7%99%BC%E8%A1%A8%E3%80%8Cmistral-5%E3%80%8D%E9%96%8B%E6%94%BE%E6%AC%8A%E9%87%8D%E6%A8%A1%E5%9E%8B%E5%AE%B6%E6%97%8F%EF%BC%81nano%E8%88%87flash%E4%B8%BB%E6%89%93%E5%96%AE%E5%8D%A1%E5%8F%AF%E8%B7%91%E8%88%87%E6%A5%B5%E8%87%B4%E6%80%A7%E5%83%B9%E6%AF%94-070201186.html</a></li>
+
+
+
+<li><a href="https://mistral.ai/news/mistral-5/">https://mistral.ai/news/mistral-5/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE13WEhCWXFIUnhsckRXTXA5a3ZUV0JmSmstNU5xSkFZRWdvQ1pST09xR0M2ek5sS25yZEZCT055TFhneU9tMEFuN2FONmdNX2FpOTNYU2tDRE9fcGhOSS1fYnFWVnl2MnhFSEhoM0lneHQ2WGduNlVmYw">https://news.google.com/rss/articles/CBMieEFVX3lxTE13WEhCWXFIUnhsckRXTXA5a3ZUV0JmSmstNU5xSkFZRWdvQ1pST09xR0M2ek5sS25yZEZCT055TFhneU9tMEFuN2FONmdNX2FpOTNYU2tDRE9fcGhOSS1fYnFWVnl2MnhFSEhoM0lneHQ2WGduNlVmYw</a></li>
+
+
+
+<li><a href="https://stadt-bremerhaven.de/mistral-5-nano-und-flash-zwei-offene-modelle-mit-dem-namen-nemochonks/">https://stadt-bremerhaven.de/mistral-5-nano-und-flash-zwei-offene-modelle-mit-dem-namen-nemochonks/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxQVHVBX1psbU92ZUM2UUpIVUN5dzBhcjNoTmhWTlNUdFlvQVVLeXFQZUItMFB2SlNqUWJYWktIUVRpQjRSRU1zb0xQOU82NWRpM2VCa1BJcGZFc2M4eDZPdUh0cWJCRWNRSDhaX2NKNHBHOGFmR3UzeUVMYVZFdHBwWFJTOA">https://news.google.com/rss/articles/CBMigwFBVV95cUxQVHVBX1psbU92ZUM2UUpIVUN5dzBhcjNoTmhWTlNUdFlvQVVLeXFQZUItMFB2SlNqUWJYWktIUVRpQjRSRU1zb0xQOU82NWRpM2VCa1BJcGZFc2M4eDZPdUh0cWJCRWNRSDhaX2NKNHBHOGFmR3UzeUVMYVZFdHBwWFJTOA</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> forbes.com, yahoo.com, shattered.io, cryptobriefing.com, casrai.org, ghacks.net, theoptimist.news, pasqualepillitteri.it, mistral.ai, stadt-bremerhaven.de</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #5, 10 unique domains, 10 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "date": "2026-12-19T15:09:26.000Z",
+      "domain": "ghacks.net",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE90TGZLQ0VtV2VfdlhTNmw4WnliTE81alZjWDJXREJGZDItS2NBRkpvNE1CZXoxS043ZmRFdDBrZkJmUnpQZlVtQnpjT29XclY1ZDlhbGhPQXFkOXo0bFZwVTFpUjNDcUNOMndRNmt6NDdTVjJabVhiM29uZw",
+      "title": "Mistral 5 Nano and Flash Arrive as Open-Weight Previews, and Nano Runs on a Single Hopper GPU"
+    },
+    {
+      "date": "2026-12-19T06:00:00.000Z",
+      "domain": "casrai.org",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVHVBX1psbU92ZUM2UUpIVUN5dzBhcjNoTmhWTlNUdFlvQVVLeXFQZUItMFB2SlNqUWJYWktIUVRpQjRSRU1zb0xQOU82NWRpM2VCa1BJcGZFc2M4eDZPdUh0cWJCRWNRSDhaX2NKNHBHOGFmR3UzeUVMYVZFdHBwWFJTOA",
+      "title": "Mistral releases open-weight Mistral 5 Nano and Flash AI models built with Nvidia"
+    },
+    {
+      "date": "2026-12-19T17:38:13.000Z",
+      "domain": "shattered.io",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNDRpNTVSYW9XaHRqajBQY0hGcmcydm8tU3Y5ei1IVnIzMU02cVdLemdGajZHekFuU2xaRkZWSERrZ3pISDBTX0E3MHRLTDdaUDVfRjZ3YUhrYlZOV3pFOTI3Q2I5eU5rOUMwdDNtWnlpRi1ha0JPTEhoOUd2cGlzcnF2OEpCcFVCVlp3aDRlVFM1YklYbFdDOQ",
+      "title": "Mistral 5 Nano: 95B Parameters, 1 GPU, 15x Faster"
+    },
+    {
+      "date": "2026-12-18T23:43:11.000Z",
+      "domain": "cryptobriefing.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBHblVzZzFPUlFCTkRHb2l6UjUzZ0tTeFNBV2xuc2p2dDVGMFpCc0dOSG5pWmZraUlmYURPX3pxTXp4VlljRnpPTlhBSlpqZk05TWxYWkl2V21fQ1k2WGFROENoQmhzcVhJSVJIVEhVYklUeEdsZTR3OFg1dw",
+      "title": "Mistral 5 Flash reaches Agent Arena Index Pareto frontier with 1,162 points"
+    },
+    {
+      "date": "2026-12-19T21:30:25.000Z",
+      "domain": "theoptimist.news",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE13WEhCWXFIUnhsckRXTXA5a3ZUV0JmSmstNU5xSkFZRWdvQ1pST09xR0M2ek5sS25yZEZCT055TFhneU9tMEFuN2FONmdNX2FpOTNYU2tDRE9fcGhOSS1fYnFWVnl2MnhFSEhoM0lneHQ2WGduNlVmYw",
+      "title": "Mistral 5 Flash \u0026 Nano Vs DeepSeek V4.1 Flash"
+    },
+    {
+      "date": "2026-12-19T15:49:38.000Z",
+      "domain": "pasqualepillitteri.it",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB",
+      "title": "Mistral 5 Nano and Flash locally, which GGUF to pick for your RAM"
+    },
+    {
+      "date": "2026-12-19T13:00:00.000Z",
+      "domain": "forbes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZ0pKYmpmVng4b3hmQjlMMW01LVAxQmlCM2YxOGlsRDNuSE5kM0JUQjBYR3lmNE1NQXZBRkFSUmNOVzE4N1d1WEdmUC05dnhNT0I2WTk4blhvdGZSUEcxMzlEd2NKb0kwV3pDb3JiOHRMWlZlVWVVbkVES1RQWS1XQ3p2OEtKTDVrUzA2X3VFQV9uX1RXT0pPZ1dSMDE0LUlXZmZYZTlwcXlydk1UZkkySDBTWXdvTVZH",
+      "title": "Mistral\u2019s NemoChonks Open Models Are Now The Strongest Outside China"
+    },
+    {
+      "author": "crulife",
+      "date": "2026-12-19T13:20:47.000Z",
+      "domain": "mistral.ai",
+      "image": "",
+      "image_caption": "",
+      "link": "https://mistral.ai/news/mistral-5/",
+      "title": "Mistral 5 Nano and Flash"
+    },
+    {
+      "date": "2026-12-20T07:02:01.000Z",
+      "domain": "yahoo.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://tw.news.yahoo.com/mistral-ai%E8%81%AF%E6%89%8Bnvidia%E7%99%BC%E8%A1%A8%E3%80%8Cmistral-5%E3%80%8D%E9%96%8B%E6%94%BE%E6%AC%8A%E9%87%8D%E6%A8%A1%E5%9E%8B%E5%AE%B6%E6%97%8F%EF%BC%81nano%E8%88%87flash%E4%B8%BB%E6%89%93%E5%96%AE%E5%8D%A1%E5%8F%AF%E8%B7%91%E8%88%87%E6%A5%B5%E8%87%B4%E6%80%A7%E5%83%B9%E6%AF%94-070201186.html",
+      "title": "Mistral AI\u806f\u624bNVIDIA\u767c\u8868\u300cMistral 5\u300d\u958b\u653e\u6b0a\u91cd\u6a21\u578b\u5bb6\u65cf\uff01Nano\u8207Flash\u4e3b\u6253\u55ae\u5361\u53ef\u8dd1\u8207\u6975\u81f4\u6027\u50f9\u6bd4"
+    },
+    {
+      "author": "Benjamin Mamerow",
+      "date": "2026-12-19T12:30:53.000Z",
+      "domain": "stadt-bremerhaven.de",
+      "image": "",
+      "image_caption": "",
+      "link": "https://stadt-bremerhaven.de/mistral-5-nano-und-flash-zwei-offene-modelle-mit-dem-namen-nemochonks/",
+      "title": "Mistral 5 Nano und Flash: Zwei offene Modelle mit dem Namen NemoChonks"
+    }
+  ],
+  "business_angle": "",
+  "category": "AI",
+  "cluster_number": 5,
+  "did_you_know": "",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=forbes.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "forbes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=yahoo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "yahoo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=shattered.io\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "shattered.io"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cryptobriefing.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "cryptobriefing.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=casrai.org\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "casrai.org"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ghacks.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ghacks.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=theoptimist.news\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "theoptimist.news"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=pasqualepillitteri.it\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "pasqualepillitteri.it"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=mistral.ai\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "mistral.ai"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=stadt-bremerhaven.de\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "stadt-bremerhaven.de"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\ud83d\udda5\ufe0f",
+  "feed_category": "AI",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "",
+  "humanitarian_impact": "",
+  "industry_impact": [],
+  "international_reactions": [],
+  "item_category": "Ai Inference",
+  "key_players": [],
+  "location": "",
+  "number_of_titles": 10,
+  "perspectives": [
+    {
+      "sources": [],
+      "text": "DwarfStar developer Salvatore Sanfilippo described the models as \u201ca bit quantization-hostile\u201d; his conversion measurements found that compressing the experts\u2019 up-projection matrices caused much more loss than compressing the down-projection matrices [pasqualepillitteri.it#1]."
+    }
+  ],
+  "primary_image": null,
+  "published": "2026-12-20T12:00:21.570Z",
+  "quote": "",
+  "quote_attribution": "",
+  "quote_author": "",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZ0pKYmpmVng4b3hmQjlMMW01LVAxQmlCM2YxOGlsRDNuSE5kM0JUQjBYR3lmNE1NQXZBRkFSUmNOVzE4N1d1WEdmUC05dnhNT0I2WTk4blhvdGZSUEcxMzlEd2NKb0kwV3pDb3JiOHRMWlZlVWVVbkVES1RQWS1XQ3p2OEtKTDVrUzA2X3VFQV9uX1RXT0pPZ1dSMDE0LUlXZmZYZTlwcXlydk1UZkkySDBTWXdvTVZH",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxPelBsUFhfd29sSk5ZV3h3dnk4Z2Y3SjhzTXRlZWN6UVVPc1U2QUo2MlVhWkJ6X21SNm1raktlUkxyQlBPVGhZYzFXeURnTnpTSDdPWWgwWGtZdnJtZlZYajN0VEVJcmVFYUxpaXg2OUhUT1BMQ1UxbE9OYWVSVUhQbk44VlNkZFR2dlBweFdB",
+    "https://news.google.com/rss/articles/CBMie0FVX3lxTFBHblVzZzFPUlFCTkRHb2l6UjUzZ0tTeFNBV2xuc2p2dDVGMFpCc0dOSG5pWmZraUlmYURPX3pxTXp4VlljRnpPTlhBSlpqZk05TWxYWkl2V21fQ1k2WGFROENoQmhzcVhJSVJIVEhVYklUeEdsZTR3OFg1dw",
+    "https://news.google.com/rss/articles/CBMie0FVX3lxTE90TGZLQ0VtV2VfdlhTNmw4WnliTE81alZjWDJXREJGZDItS2NBRkpvNE1CZXoxS043ZmRFdDBrZkJmUnpQZlVtQnpjT29XclY1ZDlhbGhPQXFkOXo0bFZwVTFpUjNDcUNOMndRNmt6NDdTVjJabVhiM29uZw",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNDRpNTVSYW9XaHRqajBQY0hGcmcydm8tU3Y5ei1IVnIzMU02cVdLemdGajZHekFuU2xaRkZWSERrZ3pISDBTX0E3MHRLTDdaUDVfRjZ3YUhrYlZOV3pFOTI3Q2I5eU5rOUMwdDNtWnlpRi1ha0JPTEhoOUd2cGlzcnF2OEpCcFVCVlp3aDRlVFM1YklYbFdDOQ",
+    "https://tw.news.yahoo.com/mistral-ai%E8%81%AF%E6%89%8Bnvidia%E7%99%BC%E8%A1%A8%E3%80%8Cmistral-5%E3%80%8D%E9%96%8B%E6%94%BE%E6%AC%8A%E9%87%8D%E6%A8%A1%E5%9E%8B%E5%AE%B6%E6%97%8F%EF%BC%81nano%E8%88%87flash%E4%B8%BB%E6%89%93%E5%96%AE%E5%8D%A1%E5%8F%AF%E8%B7%91%E8%88%87%E6%A5%B5%E8%87%B4%E6%80%A7%E5%83%B9%E6%AF%94-070201186.html",
+    "https://mistral.ai/news/mistral-5/",
+    "https://news.google.com/rss/articles/CBMieEFVX3lxTE13WEhCWXFIUnhsckRXTXA5a3ZUV0JmSmstNU5xSkFZRWdvQ1pST09xR0M2ek5sS25yZEZCT055TFhneU9tMEFuN2FONmdNX2FpOTNYU2tDRE9fcGhOSS1fYnFWVnl2MnhFSEhoM0lneHQ2WGduNlVmYw",
+    "https://stadt-bremerhaven.de/mistral-5-nano-und-flash-zwei-offene-modelle-mit-dem-namen-nemochonks/",
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVHVBX1psbU92ZUM2UUpIVUN5dzBhcjNoTmhWTlNUdFlvQVVLeXFQZUItMFB2SlNqUWJYWktIUVRpQjRSRU1zb0xQOU82NWRpM2VCa1BJcGZFc2M4eDZPdUh0cWJCRWNRSDhaX2NKNHBHOGFmR3UzeUVMYVZFdHBwWFJTOA"
+  ],
+  "suggested_qna": [
+    {
+      "answer": "The DwarfStar guide says users can try SSD streaming on smaller systems, but it provides no performance measurements for computers below 64 GB [pasqualepillitteri.it#1].",
+      "question": "Can Nano run on a computer with less than 64 GB of memory?"
+    }
+  ],
+  "summary": "Developers can now run Mistral 5 Nano and Flash locally through DwarfStar, an inference engine that added support for the models and published seven GGUF files on Dec. 18 [pasqualepillitteri.it#1]. Mistral announced the open-weight previews, developed with Nvidia, the day before [mistral.ai#1][pasqualepillitteri.it#1]. The local setup lets users generate text on their own computers rather than send prompts and data through a cloud service [pasqualepillitteri.it#1].\n\nThe files range in size from 33.76 to 226.32 GiB. The project recommends Nano\u2019s 45.66-GiB \u201cbalanced\u201d file for a 64-GB computer and its 54.49-GiB \u201cbest\u201d file for a 128-GB machine; Flash requires SSD streaming on a 128-GB system or a workstation with at least 256 GB of memory [pasqualepillitteri.it#1]. The model\u2019s context and working buffers require memory beyond the file size, and the project recommends starting with an 8,192-token context on a 64-GB Mac [pasqualepillitteri.it#1].",
+  "talking_points": [
+    "Model access: The previews are also available through Hugging Face downloads, OpenRouter and Mistral\u2019s platform API; Nano\u2019s listed API rates are half Flash\u2019s [mistral.ai#1].",
+    "Licence terms: Mistral\u2019s modified MIT-style licence permits testing and benchmarking, but model-hosting businesses and organizations with annual revenue above $1 billion need a separate agreement [stadt-bremerhaven.de#1][casrai.org#1].",
+    "Nano file trade-off: The balanced file loses 3.7% on code perplexity compared with the best version while saving almost 9 GiB; the compact file saves another 9 GiB but has a substantially larger quality penalty [pasqualepillitteri.it#1]."
+  ],
+  "technical_details": [
+    "Two-bit file calibration: For versions that compress both expert matrices to two bits, DwarfStar measures the four strongest input directions and penalizes errors along them during conversion; this adds no computation at inference [pasqualepillitteri.it#1].",
+    "GGUF composition: All seven files contain dense weights in Q8_0, an image encoder in BF16 and an MTP predictor; the treatment of the experts varies between files [pasqualepillitteri.it#1]."
+  ],
+  "timeline": [],
+  "title": "Mistral 5 models gain local-run support through DwarfStar GGUF files",
+  "travel_advisory": "",
+  "unique_domains": 10,
+  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE90TGZLQ0VtV2VfdlhTNmw4WnliTE81alZjWDJXREJGZDItS2NBRkpvNE1CZXoxS043ZmRFdDBrZkJmUnpQZlVtQnpjT29XclY1ZDlhbGhPQXFkOXo0bFZwVTFpUjNDcUNOMndRNmt6NDdTVjJabVhiM29uZw",
+  "user_action_items": []
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>
