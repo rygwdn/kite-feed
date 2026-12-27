@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>Google explains how Anacron backdoor hid root commands from logs - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>Google explains how Anacron backdoor hid root commands from logs</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> Technology</p>
+
+
+
+
+
+
+
+<div class='summary'><p>Google Security described how a concealed trigger in Anacron, the Linux utility for running missed scheduled jobs, could execute a prepared file with root privileges while keeping the job out of ordinary logs. The disclosure provides details of a backdoor found in Anacron versions 2.3-46 through 2.3-53, which reached Debian development branches, Kali Linux and Ubuntu 26.10. An attacker needed local access to place the file <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOMkNGSE5NN1ZpWmw2MkFGT0ZxNEI2ZF9tVTVKclE1OVZJMnJLcWJKWHowc2xqZFhTNGRwamRzSmc4RzBoeDlvQlQwMTNFcUwySWpndVBweFBQZXoxMW90N0doMV96VVZacWRqeTdDYUxCc1hWVE5XOUI1UmpDQkJOc3MyMHNMQVpiWUItSllJaktvQl9zZWtzVGMwbGRSc01IX2JZdjFmUHQ4cHoxMDNnVUVoWTZFVGEteHfSAb8BQVVfeXFMTVJvbk1vaVdTVWd4TVpWQVZJUHJoUlJrN0JCT1JTWUlENk1vUWdCM05KU0xhMHl0c2xpOTE0UU9weXRmc04wWHlJNHczS0tpUEY5NERxZmxxT2hRQ3RFY05nQ0pXdC1aRF80WWRfbkMwVHoxOEVDeE45TXl3YUhCZjU5Z1JvRUhYcy1UZndaVTc4UlRmR3dxNEFVdlk3WXB5REVkcHFBOUZ4dzRpNS00TjVBdTJwaEM1TjRSTHViRWM" class="footnote-ref">[9]</a><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M" class="footnote-ref">[11]</a><a href="https://digitechbytes.com/technology-news-gadgets/a-backdoor-lurked-in-a-linux-fix-for-a-year-how-did-it-pass/" class="footnote-ref">[4]</a>.
+
+The trigger checks for a 4-kilobyte file in the temporary directory and compares it with a concealed SHA-256 hash. Google has not recovered the original payload or reported confirmed exploitation. Debian released version 2.3-53.1, Ubuntu 26.10 users can install 2.3-50ubuntu1.1, and Kali imported the patched package. Debian 13 and Ubuntu 26.04 LTS were not affected <a href="https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/" class="footnote-ref">[3]</a><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M" class="footnote-ref">[11]</a><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOMkNGSE5NN1ZpWmw2MkFGT0ZxNEI2ZF9tVTVKclE1OVZJMnJLcWJKWHowc2xqZFhTNGRwamRzSmc4RzBoeDlvQlQwMTNFcUwySWpndVBweFBQZXoxMW90N0doMV96VVZacWRqeTdDYUxCc1hWVE5XOUI1UmpDQkJOc3MyMHNMQVpiWUItSllJaktvQl9zZWtzVGMwbGRSc01IX2JZdjFmUHQ4cHoxMDNnVUVoWTZFVGEteHfSAb8BQVVfeXFMTVJvbk1vaVdTVWd4TVpWQVZJUHJoUlJrN0JCT1JTWUlENk1vUWdCM05KU0xhMHl0c2xpOTE0UU9weXRmc04wWHlJNHczS0tpUEY5NERxZmxxT2hRQ3RFY05nQ0pXdC1aRF80WWRfbkMwVHoxOEVDeE45TXl3YUhCZjU5Z1JvRUhYcy1UZndaVTc4UlRmR3dxNEFVdlk3WXB5REVkcHFBOUZ4dzRpNS00TjVBdTJwaEM1TjRSTHViRWM" class="footnote-ref">[9]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://habr.com/ru/articles/1125572/">View original article</a></p>
+
+
+
+
+
+
+<blockquote><p>The specific payload is unknown, but presumably is a stager that runs additional code.</p>
+
+<cite>— Google security researcher Charlie Schaezlein (BetaNews)</cite>
+
+</blockquote>
+
+
+
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Risk rating: Ubuntu assigned the flaw a high-priority rating and a CVSS score of 7.0 <a href="https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/" class="footnote-ref">[3]</a><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M" class="footnote-ref">[11]</a>.</li>
+
+<li>Review debate: Linux developer Matthew Garrett raised the issue of using AI systems for code review after the Habr article reported that several AI models flagged problems in the patch <a href="https://habr.com/ru/articles/1125572/" class="footnote-ref">[1]</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+<h2>Timeline</h2><ul>
+
+
+<li><strong>November 2025:</strong> A contributor filed the bug report that the patch later addressed <a href="https://lxer.com/module/newswire/ext_link.php?rid=370696" class="footnote-ref">[6]</a>.</li>
+
+
+
+<li><strong>18 December 2025:</strong> Anacron 2.3-46 incorporated the submitted code change <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOMkNGSE5NN1ZpWmw2MkFGT0ZxNEI2ZF9tVTVKclE1OVZJMnJLcWJKWHowc2xqZFhTNGRwamRzSmc4RzBoeDlvQlQwMTNFcUwySWpndVBweFBQZXoxMW90N0doMV96VVZacWRqeTdDYUxCc1hWVE5XOUI1UmpDQkJOc3MyMHNMQVpiWUItSllJaktvQl9zZWtzVGMwbGRSc01IX2JZdjFmUHQ4cHoxMDNnVUVoWTZFVGEteHfSAb8BQVVfeXFMTVJvbk1vaVdTVWd4TVpWQVZJUHJoUlJrN0JCT1JTWUlENk1vUWdCM05KU0xhMHl0c2xpOTE0UU9weXRmc04wWHlJNHczS0tpUEY5NERxZmxxT2hRQ3RFY05nQ0pXdC1aRF80WWRfbkMwVHoxOEVDeE45TXl3YUhCZjU5Z1JvRUhYcy1UZndaVTc4UlRmR3dxNEFVdlk3WXB5REVkcHFBOUZ4dzRpNS00TjVBdTJwaEM1TjRSTHViRWM" class="footnote-ref">[9]</a><a href="https://lxer.com/module/newswire/ext_link.php?rid=370696" class="footnote-ref">[6]</a>.</li>
+
+
+
+<li><strong>23 December 2026:</strong> Google privately notified Debian’s security team of the backdoor <a href="https://betanews.com/article/linux-backdoor-debian-anacron-root-access/" class="footnote-ref">[2]</a><a href="https://digitechbytes.com/technology-news-gadgets/a-backdoor-lurked-in-a-linux-fix-for-a-year-how-did-it-pass/" class="footnote-ref">[4]</a>.</li>
+
+
+
+<li><strong>24 December 2026:</strong> Debian reverted the change and Google disclosed its findings <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOMkNGSE5NN1ZpWmw2MkFGT0ZxNEI2ZF9tVTVKclE1OVZJMnJLcWJKWHowc2xqZFhTNGRwamRzSmc4RzBoeDlvQlQwMTNFcUwySWpndVBweFBQZXoxMW90N0doMV96VVZacWRqeTdDYUxCc1hWVE5XOUI1UmpDQkJOc3MyMHNMQVpiWUItSllJaktvQl9zZWtzVGMwbGRSc01IX2JZdjFmUHQ4cHoxMDNnVUVoWTZFVGEteHfSAb8BQVVfeXFMTVJvbk1vaVdTVWd4TVpWQVZJUHJoUlJrN0JCT1JTWUlENk1vUWdCM05KU0xhMHl0c2xpOTE0UU9weXRmc04wWHlJNHczS0tpUEY5NERxZmxxT2hRQ3RFY05nQ0pXdC1aRF80WWRfbkMwVHoxOEVDeE45TXl3YUhCZjU5Z1JvRUhYcy1UZndaVTc4UlRmR3dxNEFVdlk3WXB5REVkcHFBOUZ4dzRpNS00TjVBdTJwaEM1TjRSTHViRWM" class="footnote-ref">[9]</a><a href="https://lxer.com/module/newswire/ext_link.php?rid=370672" class="footnote-ref">[7]</a>.</li>
+
+
+
+<li><strong>25 December 2026:</strong> Ubuntu and Kali distributed patched Anacron packages <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M" class="footnote-ref">[11]</a><a href="https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/" class="footnote-ref">[3]</a>.</li>
+
+
+</ul>
+
+
+
+
+<h2>Technical Details</h2><ul>
+
+<li>Decoding a Base64 string embedded in an example error message yielded the expected SHA-256 value <a href="https://lxer.com/module/newswire/ext_link.php?rid=370696" class="footnote-ref">[6]</a><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOMkNGSE5NN1ZpWmw2MkFGT0ZxNEI2ZF9tVTVKclE1OVZJMnJLcWJKWHowc2xqZFhTNGRwamRzSmc4RzBoeDlvQlQwMTNFcUwySWpndVBweFBQZXoxMW90N0doMV96VVZacWRqeTdDYUxCc1hWVE5XOUI1UmpDQkJOc3MyMHNMQVpiWUItSllJaktvQl9zZWtzVGMwbGRSc01IX2JZdjFmUHQ4cHoxMDNnVUVoWTZFVGEteHfSAb8BQVVfeXFMTVJvbk1vaVdTVWd4TVpWQVZJUHJoUlJrN0JCT1JTWUlENk1vUWdCM05KU0xhMHl0c2xpOTE0UU9weXRmc04wWHlJNHczS0tpUEY5NERxZmxxT2hRQ3RFY05nQ0pXdC1aRF80WWRfbkMwVHoxOEVDeE45TXl3YUhCZjU5Z1JvRUhYcy1UZndaVTc4UlRmR3dxNEFVdlk3WXB5REVkcHFBOUZ4dzRpNS00TjVBdTJwaEM1TjRSTHViRWM" class="footnote-ref">[9]</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+<h2>Historical Background</h2><p>Anacron’s original upstream development stopped in 2000, after which Debian took over maintenance, according to Lxer. Debian then became the maintenance source for Anacron packages used across the Debian-derived ecosystem <a href="https://lxer.com/module/newswire/ext_link.php?rid=370696" class="footnote-ref">[6]</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Q&A</h2>
+
+
+<div class='qna'><p><strong>Q:</strong> Why were Debian 13 and Ubuntu 26.04 LTS unaffected?</p>
+
+<p><strong>A:</strong> Debian 13 shipped Anacron 2.3-43, before the affected series; Ubuntu 26.04 LTS never shipped a backdoored version <a href="https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/" class="footnote-ref">[3]</a><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M" class="footnote-ref">[11]</a>.</p>
+
+</div>
+
+
+
+
+
+
+<h2>Action Items</h2><ul>
+
+<li>Check whether an installed Anacron package is affected: Run `apt policy anacron` and compare the installed version with the fixed package for your distribution; Ubuntu 26.10 should be on 2.3-50ubuntu1.1 or later, while Debian testing and unstable should use 2.3-53.1 or later <a href="https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/" class="footnote-ref">[3]</a>.</li>
+
+<li>Install the distribution’s corrected package: Use the system’s package manager to apply available security updates, then verify that Anacron reports the corrected version <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M" class="footnote-ref">[11]</a><a href="https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/" class="footnote-ref">[3]</a>.</li>
+
+</ul>
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+
+
+<li><a href="https://lxer.com/module/newswire/ext_link.php?rid=370696">https://lxer.com/module/newswire/ext_link.php?rid=370696</a></li>
+
+
+
+<li><a href="https://lxer.com/module/newswire/ext_link.php?rid=370672">https://lxer.com/module/newswire/ext_link.php?rid=370672</a></li>
+
+
+
+<li><a href="https://tuxmachines.org/n/2026/12/26/Immich_Security_and_Anacron_Back_Doors.shtml">https://tuxmachines.org/n/2026/12/26/Immich_Security_and_Anacron_Back_Doors.shtml</a></li>
+
+
+
+<li><a href="https://betanews.com/article/linux-backdoor-debian-anacron-root-access/">https://betanews.com/article/linux-backdoor-debian-anacron-root-access/</a></li>
+
+
+
+<li><a href="https://www.blognone.com/node/152493">https://www.blognone.com/node/152493</a></li>
+
+
+
+<li><a href="https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/">https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/</a></li>
+
+
+
+<li><a href="https://tweakers.net/nieuws/255944/google-ontdekt-backdoor-die-aanvallers-rootrechten-op-ubuntu-en-kali-kon-geven.html">https://tweakers.net/nieuws/255944/google-ontdekt-backdoor-die-aanvallers-rootrechten-op-ubuntu-en-kali-kon-geven.html</a></li>
+
+
+
+<li><a href="https://digitechbytes.com/technology-news-gadgets/a-backdoor-lurked-in-a-linux-fix-for-a-year-how-did-it-pass/">https://digitechbytes.com/technology-news-gadgets/a-backdoor-lurked-in-a-linux-fix-for-a-year-how-did-it-pass/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOMkNGSE5NN1ZpWmw2MkFGT0ZxNEI2ZF9tVTVKclE1OVZJMnJLcWJKWHowc2xqZFhTNGRwamRzSmc4RzBoeDlvQlQwMTNFcUwySWpndVBweFBQZXoxMW90N0doMV96VVZacWRqeTdDYUxCc1hWVE5XOUI1UmpDQkJOc3MyMHNMQVpiWUItSllJaktvQl9zZWtzVGMwbGRSc01IX2JZdjFmUHQ4cHoxMDNnVUVoWTZFVGEteHfSAb8BQVVfeXFMTVJvbk1vaVdTVWd4TVpWQVZJUHJoUlJrN0JCT1JTWUlENk1vUWdCM05KU0xhMHl0c2xpOTE0UU9weXRmc04wWHlJNHczS0tpUEY5NERxZmxxT2hRQ3RFY05nQ0pXdC1aRF80WWRfbkMwVHoxOEVDeE45TXl3YUhCZjU5Z1JvRUhYcy1UZndaVTc4UlRmR3dxNEFVdlk3WXB5REVkcHFBOUZ4dzRpNS00TjVBdTJwaEM1TjRSTHViRWM">https://news.google.com/rss/articles/CBMiugFBVV95cUxOMkNGSE5NN1ZpWmw2MkFGT0ZxNEI2ZF9tVTVKclE1OVZJMnJLcWJKWHowc2xqZFhTNGRwamRzSmc4RzBoeDlvQlQwMTNFcUwySWpndVBweFBQZXoxMW90N0doMV96VVZacWRqeTdDYUxCc1hWVE5XOUI1UmpDQkJOc3MyMHNMQVpiWUItSllJaktvQl9zZWtzVGMwbGRSc01IX2JZdjFmUHQ4cHoxMDNnVUVoWTZFVGEteHfSAb8BQVVfeXFMTVJvbk1vaVdTVWd4TVpWQVZJUHJoUlJrN0JCT1JTWUlENk1vUWdCM05KU0xhMHl0c2xpOTE0UU9weXRmc04wWHlJNHczS0tpUEY5NERxZmxxT2hRQ3RFY05nQ0pXdC1aRF80WWRfbkMwVHoxOEVDeE45TXl3YUhCZjU5Z1JvRUhYcy1UZndaVTc4UlRmR3dxNEFVdlk3WXB5REVkcHFBOUZ4dzRpNS00TjVBdTJwaEM1TjRSTHViRWM</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M">https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M</a></li>
+
+
+
+<li><a href="https://soylentnews.org/breakingnews/article.pl">https://soylentnews.org/breakingnews/article.pl</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> ghacks.net, digitechbytes.com, habr.com, betanews.com, soylentnews.org, lxer.com, blognone.com, securityaffairs.com, tweakers.net, notebookcheck.net, tuxmachines.org</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #2, 11 unique domains, 12 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "author": "ne555",
+      "date": "2026-12-27T02:08:55.000Z",
+      "domain": "habr.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://habr.com/ru/articles/1125572/",
+      "title": "[WARNING] \u0412 Debian \u0438 \u0434\u0440\u0443\u0433\u0438\u0445 \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u043d\u044b\u0445 \u0434\u0438\u0441\u0442\u0440\u0438\u0431\u0443\u0442\u0438\u0432\u0430\u0445 GNU/Linux \u0432\u044b\u044f\u0432\u043b\u0435\u043d \u0431\u044d\u043a\u0434\u043e\u0440, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043f\u0440\u043e\u0441\u0443\u0449\u0435\u0441\u0442\u0432\u043e\u0432\u0430\u043b \u0446\u0435\u043b\u044b\u0439 \u0433\u043e\u0434"
+    },
+    {
+      "author": "Sofia Elizabella Wyci\u015blik-Wilson",
+      "date": "2026-12-26T10:17:40.000Z",
+      "domain": "betanews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://betanews.com/article/linux-backdoor-debian-anacron-root-access/",
+      "title": "Linux: Google uncovers backdoor in Debian\u0027s Anacron packages allowing root access"
+    },
+    {
+      "author": "Arthur Kay",
+      "date": "2026-12-26T14:25:33.000Z",
+      "domain": "ghacks.net",
+      "image": "https://kagiproxy.com/img/6sHfGMQNM3KG171xIhiXwmOoN5yCZb3Ed9neLrI-3dSiMOAr7eJ18D7Q2c8Q1rlnLXatbfKzoEzAwBbpQylhT9R5E7ehfN79JMr07_ZqqquaMIzVwuQoYXyDdo0fufceX9xHSpvAdy1FCuuLHK5083E6zeulZgNu",
+      "image_caption": "Linux Tux mascot on a red background",
+      "link": "https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/",
+      "title": "Anacron Backdoor Reached Ubuntu 26.10 and Debian Testing Before Google Found It"
+    },
+    {
+      "author": "Digitech Bytes",
+      "date": "2026-12-26T19:46:15.000Z",
+      "domain": "digitechbytes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://digitechbytes.com/technology-news-gadgets/a-backdoor-lurked-in-a-linux-fix-for-a-year-how-did-it-pass/",
+      "title": "A Backdoor Lurked In A Linux Fix For A Year. How Did It Pass?"
+    },
+    {
+      "author": "hubie",
+      "date": "2026-12-26T16:31:00.000Z",
+      "domain": "soylentnews.org",
+      "image": "",
+      "image_caption": "",
+      "link": "https://soylentnews.org/breakingnews/article.pl",
+      "title": "Debian\u0027s anacron Package Includes Backdoor"
+    },
+    {
+      "date": "2026-12-26T22:14:17.000Z",
+      "domain": "lxer.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://lxer.com/module/newswire/ext_link.php?rid=370696",
+      "title": "Anacron Backdoor Discovered in Debian and Ubuntu After a Year"
+    },
+    {
+      "date": "2026-12-26T05:25:59.000Z",
+      "domain": "lxer.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://lxer.com/module/newswire/ext_link.php?rid=370672",
+      "title": "Year-Old Backdoor Discovered in Anacron Packages Shipped by Debian, Ubuntu"
+    },
+    {
+      "author": "arjin",
+      "date": "2026-12-26T02:58:00.000Z",
+      "domain": "blognone.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.blognone.com/node/152493",
+      "title": "Google \u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e0a\u0e48\u0e2d\u0e07\u0e42\u0e2b\u0e27\u0e48\u0e41\u0e1e\u0e47\u0e04\u0e40\u0e01\u0e08 Anacron \u0e43\u0e19 Debian \u0e1d\u0e31\u0e07 backdoor \u0e21\u0e32\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e1b\u0e35"
+    },
+    {
+      "date": "2026-12-26T08:03:45.000Z",
+      "domain": "securityaffairs.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMkNGSE5NN1ZpWmw2MkFGT0ZxNEI2ZF9tVTVKclE1OVZJMnJLcWJKWHowc2xqZFhTNGRwamRzSmc4RzBoeDlvQlQwMTNFcUwySWpndVBweFBQZXoxMW90N0doMV96VVZacWRqeTdDYUxCc1hWVE5XOUI1UmpDQkJOc3MyMHNMQVpiWUItSllJaktvQl9zZWtzVGMwbGRSc01IX2JZdjFmUHQ4cHoxMDNnVUVoWTZFVGEteHfSAb8BQVVfeXFMTVJvbk1vaVdTVWd4TVpWQVZJUHJoUlJrN0JCT1JTWUlENk1vUWdCM05KU0xhMHl0c2xpOTE0UU9weXRmc04wWHlJNHczS0tpUEY5NERxZmxxT2hRQ3RFY05nQ0pXdC1aRF80WWRfbkMwVHoxOEVDeE45TXl3YUhCZjU5Z1JvRUhYcy1UZndaVTc4UlRmR3dxNEFVdlk3WXB5REVkcHFBOUZ4dzRpNS00TjVBdTJwaEM1TjRSTHViRWM",
+      "title": "CVE-2026-159651: Google Uncovers Hidden Root Backdoor in Linux Anacron"
+    },
+    {
+      "author": "Kevin Krikhaar",
+      "date": "2026-12-26T09:20:18.000Z",
+      "domain": "tweakers.net",
+      "image": "",
+      "image_caption": "",
+      "link": "https://tweakers.net/nieuws/255944/google-ontdekt-backdoor-die-aanvallers-rootrechten-op-ubuntu-en-kali-kon-geven.html",
+      "title": "Google ontdekt backdoor die aanvallers rootrechten op Ubuntu en Kali kon geven"
+    },
+    {
+      "date": "2026-12-26T17:28:00.000Z",
+      "domain": "notebookcheck.net",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M",
+      "title": "Google finds year-old Linux backdoor as Ubuntu and Debian release fixes"
+    },
+    {
+      "date": "2026-12-26T10:16:00.000Z",
+      "domain": "tuxmachines.org",
+      "image": "",
+      "image_caption": "",
+      "link": "https://tuxmachines.org/n/2026/12/26/Immich_Security_and_Anacron_Back_Doors.shtml",
+      "title": "Immich Security and Anacron Back Doors"
+    }
+  ],
+  "business_angle": "",
+  "category": "Technology",
+  "cluster_number": 2,
+  "did_you_know": "",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=ghacks.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ghacks.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=digitechbytes.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "digitechbytes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=habr.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "habr.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=betanews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "betanews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=soylentnews.org\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "soylentnews.org"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=lxer.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "lxer.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=blognone.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "blognone.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=securityaffairs.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "securityaffairs.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=tweakers.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "tweakers.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=notebookcheck.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "notebookcheck.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=tuxmachines.org\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "tuxmachines.org"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\ud83d\udd10",
+  "feed_category": "Technology",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "Anacron\u2019s original upstream development stopped in 2000, after which Debian took over maintenance, according to Lxer. Debian then became the maintenance source for Anacron packages used across the Debian-derived ecosystem [lxer.com#1].",
+  "humanitarian_impact": "",
+  "industry_impact": [],
+  "international_reactions": [],
+  "item_category": "Cybersecurity",
+  "key_players": [],
+  "location": "",
+  "number_of_titles": 12,
+  "perspectives": [],
+  "primary_image": null,
+  "published": "2026-12-27T12:00:23.509Z",
+  "quote": "The specific payload is unknown, but presumably is a stager that runs additional code.",
+  "quote_attribution": "BetaNews",
+  "quote_author": "Google security researcher Charlie Schaezlein",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://habr.com/ru/articles/1125572/",
+    "https://lxer.com/module/newswire/ext_link.php?rid=370696",
+    "https://lxer.com/module/newswire/ext_link.php?rid=370672",
+    "https://tuxmachines.org/n/2026/12/26/Immich_Security_and_Anacron_Back_Doors.shtml",
+    "https://betanews.com/article/linux-backdoor-debian-anacron-root-access/",
+    "https://www.blognone.com/node/152493",
+    "https://www.ghacks.net/2026/12/26/anacron-backdoor-ubuntu-debian-google/",
+    "https://tweakers.net/nieuws/255944/google-ontdekt-backdoor-die-aanvallers-rootrechten-op-ubuntu-en-kali-kon-geven.html",
+    "https://digitechbytes.com/technology-news-gadgets/a-backdoor-lurked-in-a-linux-fix-for-a-year-how-did-it-pass/",
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMkNGSE5NN1ZpWmw2MkFGT0ZxNEI2ZF9tVTVKclE1OVZJMnJLcWJKWHowc2xqZFhTNGRwamRzSmc4RzBoeDlvQlQwMTNFcUwySWpndVBweFBQZXoxMW90N0doMV96VVZacWRqeTdDYUxCc1hWVE5XOUI1UmpDQkJOc3MyMHNMQVpiWUItSllJaktvQl9zZWtzVGMwbGRSc01IX2JZdjFmUHQ4cHoxMDNnVUVoWTZFVGEteHfSAb8BQVVfeXFMTVJvbk1vaVdTVWd4TVpWQVZJUHJoUlJrN0JCT1JTWUlENk1vUWdCM05KU0xhMHl0c2xpOTE0UU9weXRmc04wWHlJNHczS0tpUEY5NERxZmxxT2hRQ3RFY05nQ0pXdC1aRF80WWRfbkMwVHoxOEVDeE45TXl3YUhCZjU5Z1JvRUhYcy1UZndaVTc4UlRmR3dxNEFVdlk3WXB5REVkcHFBOUZ4dzRpNS00TjVBdTJwaEM1TjRSTHViRWM",
+    "https://news.google.com/rss/articles/CBMitwFBVV95cUxOLWRSTGRYYURBTXgxM2E3MEVXQWlWYV9SeW93QkRxWFJsb2tEd0d4S0Y0YkJManh1bHEtNUZQSHJGSURwNDNOT2kzVzIxNTBrTXk1cnRhR1BEUVM1alJYNzhVbFgwblVvekprTzc2c09jRTZDc3hHa1pTMjhmdVlVczd0OVI2aTdvUzBkbjUxay1RZXhheU1PdTRpN1dHUDVOZG5UQ0VJeHdIOUU4TkFZS1ZEdWhOM3M",
+    "https://soylentnews.org/breakingnews/article.pl"
+  ],
+  "suggested_qna": [
+    {
+      "answer": "Debian 13 shipped Anacron 2.3-43, before the affected series; Ubuntu 26.04 LTS never shipped a backdoored version [ghacks.net#1][notebookcheck.net#1].",
+      "question": "Why were Debian 13 and Ubuntu 26.04 LTS unaffected?"
+    }
+  ],
+  "summary": "Google Security described how a concealed trigger in Anacron, the Linux utility for running missed scheduled jobs, could execute a prepared file with root privileges while keeping the job out of ordinary logs. The disclosure provides details of a backdoor found in Anacron versions 2.3-46 through 2.3-53, which reached Debian development branches, Kali Linux and Ubuntu 26.10. An attacker needed local access to place the file [securityaffairs.com#1][notebookcheck.net#1][digitechbytes.com#1].\n\nThe trigger checks for a 4-kilobyte file in the temporary directory and compares it with a concealed SHA-256 hash. Google has not recovered the original payload or reported confirmed exploitation. Debian released version 2.3-53.1, Ubuntu 26.10 users can install 2.3-50ubuntu1.1, and Kali imported the patched package. Debian 13 and Ubuntu 26.04 LTS were not affected [ghacks.net#1][notebookcheck.net#1][securityaffairs.com#1].",
+  "talking_points": [
+    "Risk rating: Ubuntu assigned the flaw a high-priority rating and a CVSS score of 7.0 [ghacks.net#1][notebookcheck.net#1].",
+    "Review debate: Linux developer Matthew Garrett raised the issue of using AI systems for code review after the Habr article reported that several AI models flagged problems in the patch [habr.com#1]."
+  ],
+  "technical_details": [
+    "Decoding a Base64 string embedded in an example error message yielded the expected SHA-256 value [lxer.com#1][securityaffairs.com#1]."
+  ],
+  "timeline": [
+    {
+      "content": "A contributor filed the bug report that the patch later addressed [lxer.com#1].",
+      "date": "November 2025",
+      "date_iso": "2025-11"
+    },
+    {
+      "content": "Anacron 2.3-46 incorporated the submitted code change [securityaffairs.com#1][lxer.com#1].",
+      "date": "18 December 2025",
+      "date_iso": "2025-12-18"
+    },
+    {
+      "content": "Google privately notified Debian\u2019s security team of the backdoor [betanews.com#1][digitechbytes.com#1].",
+      "date": "23 December 2026",
+      "date_iso": "2026-12-23"
+    },
+    {
+      "content": "Debian reverted the change and Google disclosed its findings [securityaffairs.com#1][lxer.com#2].",
+      "date": "24 December 2026",
+      "date_iso": "2026-12-24"
+    },
+    {
+      "content": "Ubuntu and Kali distributed patched Anacron packages [notebookcheck.net#1][ghacks.net#1].",
+      "date": "25 December 2026",
+      "date_iso": "2026-12-25"
+    }
+  ],
+  "title": "Google explains how Anacron backdoor hid root commands from logs",
+  "travel_advisory": "",
+  "unique_domains": 11,
+  "url": "https://habr.com/ru/articles/1125572/",
+  "user_action_items": [
+    "Check whether an installed Anacron package is affected: Run `apt policy anacron` and compare the installed version with the fixed package for your distribution; Ubuntu 26.10 should be on 2.3-50ubuntu1.1 or later, while Debian testing and unstable should use 2.3-53.1 or later [ghacks.net#1].",
+    "Install the distribution\u2019s corrected package: Use the system\u2019s package manager to apply available security updates, then verify that Anacron reports the corrected version [notebookcheck.net#1][ghacks.net#1]."
+  ]
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>

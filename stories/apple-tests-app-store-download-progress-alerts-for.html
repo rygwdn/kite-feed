@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>Apple tests App Store download progress alerts for iOS 27.4 - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>Apple tests App Store download progress alerts for iOS 27.4</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> Technology</p>
+
+
+
+
+
+
+
+<div class='summary'><p>Apple is testing a feature that would show App Store download progress in Live Activities on an iPhone’s Lock Screen and Dynamic Island, then offer a control to open the app once installation finishes. Code researcher pdfu found the feature behind a feature flag in the iOS 27.4 beta; Apple has not confirmed it will reach the public release <a href="https://appleinsider.com/articles/26/12/26/live-activities-for-app-store-downloads-could-arrive-in-ios-274" class="footnote-ref">[3]</a><a href="https://www.ithome.com/1/048/018.htm" class="footnote-ref">[7]</a>.
+
+The feature would let users check installation progress in the Dynamic Island rather than watching the App Library when a large app or network congestion slows a download <a href="https://appleinsider.com/articles/26/12/26/live-activities-for-app-store-downloads-could-arrive-in-ios-274" class="footnote-ref">[3]</a>. Apple has not announced the feature for release. Many app installations finish quickly, while some games download their main content only after the app launches <a href="https://appleinsider.com/articles/26/12/26/live-activities-for-app-store-downloads-could-arrive-in-ios-274" class="footnote-ref">[3]</a><a href="https://www.ithome.com/1/048/018.htm" class="footnote-ref">[7]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://www.macrumors.com/2026/12/26/top-stories-new-things-ios-27-3/">View original article</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Developer option: AppleInsider notes that game makers could add their own Live Activity to cover game or update downloads that occur after launch <a href="https://appleinsider.com/articles/26/12/26/live-activities-for-app-store-downloads-could-arrive-in-ios-274" class="footnote-ref">[3]</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+<li><a href="https://arstechnica.com/civis/threads/best-apple-product-of-the-year.1516202/">https://arstechnica.com/civis/threads/best-apple-product-of-the-year.1516202/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQLTgzTktXLTFKdHNWVjF5VTJjTW13Nzc0Q1ZPSnh1aXJCWXdpblJzLTFGb3dSTG9ZdVFmaElqUXRpb05wLVMyUjhGRVdJMmwtVXBCSGtzdXJxMzRjMWFJN2JCNDJ1WkhFV29OVl95Z01xRFBrc3VxV3d5bndXbW9QaTBKZlVlMFBNcjlyaUZLMUIteFMwRzB1SWF3TEhGWmhUYUlLWjQ0U1JiejgyYVF5d2xLaEd2bmZZakthNmp2a9IBxAFBVV95cUxPdlplWC1KRDZqMmx1TGVtV1pPVlBteEVMU3FVaHV0YTVNSk5RM04xdnpUb2Q4SVRuWHRxdzdPSTlQSlBzSXc3c2ZKUHZaMjluUGxaXy0waFEwdl9KZVBDSUhWc28tb0lWYWNoY19QYmJDV1JJM3lxN1M2Ry1LVU5BS3B6TXBuZTloekxJRGdYdHNSVlNhMURFOTBYRHpIWEo2M3czQ21Nc2FUVUxxOVNzWTlqNlNVTEtnUl9lQ0RWcTJpb0Ux">https://news.google.com/rss/articles/CBMivwFBVV95cUxQLTgzTktXLTFKdHNWVjF5VTJjTW13Nzc0Q1ZPSnh1aXJCWXdpblJzLTFGb3dSTG9ZdVFmaElqUXRpb05wLVMyUjhGRVdJMmwtVXBCSGtzdXJxMzRjMWFJN2JCNDJ1WkhFV29OVl95Z01xRFBrc3VxV3d5bndXbW9QaTBKZlVlMFBNcjlyaUZLMUIteFMwRzB1SWF3TEhGWmhUYUlLWjQ0U1JiejgyYVF5d2xLaEd2bmZZakthNmp2a9IBxAFBVV95cUxPdlplWC1KRDZqMmx1TGVtV1pPVlBteEVMU3FVaHV0YTVNSk5RM04xdnpUb2Q4SVRuWHRxdzdPSTlQSlBzSXc3c2ZKUHZaMjluUGxaXy0waFEwdl9KZVBDSUhWc28tb0lWYWNoY19QYmJDV1JJM3lxN1M2Ry1LVU5BS3B6TXBuZTloekxJRGdYdHNSVlNhMURFOTBYRHpIWEo2M3czQ21Nc2FUVUxxOVNzWTlqNlNVTEtnUl9lQ0RWcTJpb0Ux</a></li>
+
+
+
+<li><a href="https://appleinsider.com/articles/26/12/26/live-activities-for-app-store-downloads-could-arrive-in-ios-274">https://appleinsider.com/articles/26/12/26/live-activities-for-app-store-downloads-could-arrive-in-ios-274</a></li>
+
+
+
+<li><a href="https://www.ithome.com/1/048/018.htm">https://www.ithome.com/1/048/018.htm</a></li>
+
+
+
+<li><a href="https://forums.macrumors.com/threads/ios-27-3-1-bug-fixes-changes-and-improvements.2497089/">https://forums.macrumors.com/threads/ios-27-3-1-bug-fixes-changes-and-improvements.2497089/</a></li>
+
+
+
+
+
+<li><a href="https://www.engadget.com/2352725/ios-27-coolest-new-features-released-in-2026/">https://www.engadget.com/2352725/ios-27-coolest-new-features-released-in-2026/</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> macrumors.com, engadget.com, appleinsider.com, theapplepost.com, arstechnica.com, ithome.com</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #3, 6 unique domains, 7 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "author": "MacRumors Staff",
+      "date": "2026-12-26T14:00:13.000Z",
+      "domain": "macrumors.com",
+      "image": "https://kagiproxy.com/img/E4dFI-l4QXf_LIDF39tmY-PyfIYpjs1efDKXrw-6HRLaoQnpER2nb76C8DD3OIa9b7VFaBJHkovcaVRkYMJ0SAvKcv9pEVi-HU84rfGP_dyKwxRwc4SjaOU411_pxNMdY00sFvGIB1PH2J-Hn_fsOdfPwZH3jJRYmHQ3WGc21iPThA0xf98",
+      "image_caption": "",
+      "link": "https://www.macrumors.com/2026/12/26/top-stories-new-things-ios-27-3/",
+      "title": "Top Stories: New Things in iOS 27.3, Apple\u0027s 2026 Product of the Year, and More"
+    },
+    {
+      "author": "Filipe Esp\u00f3sito",
+      "date": "2026-12-26T20:30:00.000Z",
+      "domain": "engadget.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.engadget.com/2352725/ios-27-coolest-new-features-released-in-2026/",
+      "title": "The 5 coolest new iOS 27 features that came out in 2026"
+    },
+    {
+      "author": "Wesley Hilliard",
+      "date": "2026-12-26T19:35:51.000Z",
+      "domain": "appleinsider.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://appleinsider.com/articles/26/12/26/live-activities-for-app-store-downloads-could-arrive-in-ios-274",
+      "title": "Live Activities for App Store downloads could arrive in iOS 27.4"
+    },
+    {
+      "date": "2026-12-26T16:02:05.000Z",
+      "domain": "theapplepost.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQLTgzTktXLTFKdHNWVjF5VTJjTW13Nzc0Q1ZPSnh1aXJCWXdpblJzLTFGb3dSTG9ZdVFmaElqUXRpb05wLVMyUjhGRVdJMmwtVXBCSGtzdXJxMzRjMWFJN2JCNDJ1WkhFV29OVl95Z01xRFBrc3VxV3d5bndXbW9QaTBKZlVlMFBNcjlyaUZLMUIteFMwRzB1SWF3TEhGWmhUYUlLWjQ0U1JiejgyYVF5d2xLaEd2bmZZakthNmp2a9IBxAFBVV95cUxPdlplWC1KRDZqMmx1TGVtV1pPVlBteEVMU3FVaHV0YTVNSk5RM04xdnpUb2Q4SVRuWHRxdzdPSTlQSlBzSXc3c2ZKUHZaMjluUGxaXy0waFEwdl9KZVBDSUhWc28tb0lWYWNoY19QYmJDV1JJM3lxN1M2Ry1LVU5BS3B6TXBuZTloekxJRGdYdHNSVlNhMURFOTBYRHpIWEo2M3czQ21Nc2FUVUxxOVNzWTlqNlNVTEtnUl9lQ0RWcTJpb0Ux",
+      "title": "Everything Apple announced in 2026: Every major product and software release"
+    },
+    {
+      "author": "Banglazed",
+      "date": "2026-12-27T03:35:31.000Z",
+      "domain": "macrumors.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://forums.macrumors.com/threads/ios-27-3-1-bug-fixes-changes-and-improvements.2497089/",
+      "title": "iOS 27.3.1 \u2015 Bug Fixes, Changes, and Improvements"
+    },
+    {
+      "author": "Louis XVI",
+      "date": "2026-12-27T05:45:17.000Z",
+      "domain": "arstechnica.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://arstechnica.com/civis/threads/best-apple-product-of-the-year.1516202/",
+      "title": "Best Apple product of the year?"
+    },
+    {
+      "date": "2026-12-27T01:15:55.000Z",
+      "domain": "ithome.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.ithome.com/1/048/018.htm",
+      "title": "\u4ee3\u7801\u663e\u793a\u82f9\u679c\u6b63\u4e3a iOS 27.4 \u7684 App Store \u5f15\u5165\u5b9e\u65f6\u6d3b\u52a8\u529f\u80fd\uff0c\u53ef\u5728\u9501\u5c4f / \u7075\u52a8\u5c9b\u663e\u793a\u5e94\u7528\u4e0b\u8f7d\u5b89\u88c5\u8fdb\u5ea6"
+    }
+  ],
+  "business_angle": "",
+  "category": "Technology",
+  "cluster_number": 3,
+  "did_you_know": "",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=macrumors.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "macrumors.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=engadget.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "engadget.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=appleinsider.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "appleinsider.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=theapplepost.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "theapplepost.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=arstechnica.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "arstechnica.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ithome.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ithome.com"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\ud83d\udcf1",
+  "feed_category": "Technology",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "",
+  "humanitarian_impact": "",
+  "industry_impact": [],
+  "international_reactions": [],
+  "item_category": "Mobile Software",
+  "key_players": [],
+  "location": "",
+  "number_of_titles": 7,
+  "perspectives": [],
+  "primary_image": null,
+  "published": "2026-12-27T12:00:23.509Z",
+  "quote": "",
+  "quote_attribution": "",
+  "quote_author": "",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://arstechnica.com/civis/threads/best-apple-product-of-the-year.1516202/",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxQLTgzTktXLTFKdHNWVjF5VTJjTW13Nzc0Q1ZPSnh1aXJCWXdpblJzLTFGb3dSTG9ZdVFmaElqUXRpb05wLVMyUjhGRVdJMmwtVXBCSGtzdXJxMzRjMWFJN2JCNDJ1WkhFV29OVl95Z01xRFBrc3VxV3d5bndXbW9QaTBKZlVlMFBNcjlyaUZLMUIteFMwRzB1SWF3TEhGWmhUYUlLWjQ0U1JiejgyYVF5d2xLaEd2bmZZakthNmp2a9IBxAFBVV95cUxPdlplWC1KRDZqMmx1TGVtV1pPVlBteEVMU3FVaHV0YTVNSk5RM04xdnpUb2Q4SVRuWHRxdzdPSTlQSlBzSXc3c2ZKUHZaMjluUGxaXy0waFEwdl9KZVBDSUhWc28tb0lWYWNoY19QYmJDV1JJM3lxN1M2Ry1LVU5BS3B6TXBuZTloekxJRGdYdHNSVlNhMURFOTBYRHpIWEo2M3czQ21Nc2FUVUxxOVNzWTlqNlNVTEtnUl9lQ0RWcTJpb0Ux",
+    "https://appleinsider.com/articles/26/12/26/live-activities-for-app-store-downloads-could-arrive-in-ios-274",
+    "https://www.ithome.com/1/048/018.htm",
+    "https://forums.macrumors.com/threads/ios-27-3-1-bug-fixes-changes-and-improvements.2497089/",
+    "https://www.macrumors.com/2026/12/26/top-stories-new-things-ios-27-3/",
+    "https://www.engadget.com/2352725/ios-27-coolest-new-features-released-in-2026/"
+  ],
+  "suggested_qna": [],
+  "summary": "Apple is testing a feature that would show App Store download progress in Live Activities on an iPhone\u2019s Lock Screen and Dynamic Island, then offer a control to open the app once installation finishes. Code researcher pdfu found the feature behind a feature flag in the iOS 27.4 beta; Apple has not confirmed it will reach the public release [appleinsider.com#1][ithome.com#1].\n\nThe feature would let users check installation progress in the Dynamic Island rather than watching the App Library when a large app or network congestion slows a download [appleinsider.com#1]. Apple has not announced the feature for release. Many app installations finish quickly, while some games download their main content only after the app launches [appleinsider.com#1][ithome.com#1].",
+  "talking_points": [
+    "Developer option: AppleInsider notes that game makers could add their own Live Activity to cover game or update downloads that occur after launch [appleinsider.com#1]."
+  ],
+  "technical_details": [],
+  "timeline": [],
+  "title": "Apple tests App Store download progress alerts for iOS 27.4",
+  "travel_advisory": "",
+  "unique_domains": 6,
+  "url": "https://www.macrumors.com/2026/12/26/top-stories-new-things-ios-27-3/",
+  "user_action_items": []
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>
