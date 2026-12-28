@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>Google adds Gemini cryptanalysis safeguards while preserving defensive work - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>Google adds Gemini cryptanalysis safeguards while preserving defensive work</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> AI</p>
+
+
+
+
+<figure class='image'>
+
+<a href="https://www.neowin.net/news/google-rolls-out-new-gemini-safeguards-to-prevent-ai-from-breaking-encryption/"><img src="https://kagiproxy.com/img/dggrc0uN5DveEMgmrIuhioAt9-ZnJ0-xv2ytV_j007j9NVhEatXrlXgLeIt2XpE43iJHgc1xl6PGx3S0NbbtiUd8VLcRD_ZM0VRIwshybOPN9cNPrTkZgIXo9raDhlO9l6A1_lmmoKKjgwx-s0p93Q" alt="Gemini Neon model image accompanying coverage of the new safeguards" title="Gemini Neon model image accompanying coverage of the new safeguards (neowin.net)" style="max-width: 100%; height: auto;" /></a>
+
+
+<figcaption class='caption'>
+Gemini Neon model image accompanying coverage of the new safeguards <span class='credit'>(neowin.net)</span>
+</figcaption>
+
+</figure>
+
+
+
+
+<div class='summary'><p>AI lab Google DeepMind has begun adding cryptanalysis restrictions to Gemini Carbon and Neon, targeting prompts that could break widely used encryption or weaken its underlying mathematical assumptions. The lab says the measures will also block certain work on computational complexity when it could undermine cryptography, while continuing to allow defensive security work and academic study <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" class="footnote-ref">[5]</a><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNdjF2RVdsdlg0TVhHUHo1cmt3aWZzQzkzOEl5U2NEd0V6MXhZdFd0bFk4akVBUElNOUhRaFJVUGQ5ajBwUHVFcGFMNEFRbmhPZ1U5UDl1dXFRUGQ4ZGxOaGRMMXdjOUNaVjNGRzhpdThES0dvdERWOEtnX1pFX09IVmlnRE83di1PMGNQNmFGcXNwQU9hVnJGbmJPSGRTQTJ4ZGxXb20tV21HWDBYZEFucg" class="footnote-ref">[8]</a><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOS2s2dVNiU2J5RC1nRmNQcGVzNTBOMWxnTU84eXdRMl9BWGN4dG9aVkItQ0c1WVJ4WVZGTjhXeDdRZGVaSVZEaWZSd1ZWM042dnhMU2dxMGJ3S3FDdFloNkUtUmdMeFV3Ynh5MDIyT3BnNDhnSW5BNUdPQ29tTHhTQ2JIblNQR1hLRkcyandjUkp6ZnFxaXNtVnp3R2I4bE1na0RVOS02eUJjeXpIVGpLdTJVSjA" class="footnote-ref">[4]</a>.
+
+Gemini will still support code reviews, migration to post-quantum cryptography, textbook study and mathematical proof-checking, including formal verification of the Signal protocol. Google says the safeguards should affect a narrow set of requests but acknowledges that they can wrongly reject legitimate dual-use research <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" class="footnote-ref">[5]</a><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu" class="footnote-ref">[17]</a>.
+
+Researchers have questioned whether restricting AI-assisted cryptography work could also hinder efforts to design stronger systems. Henry Corrigan-Gibbs, an associate professor at the University of California, Berkeley, said earlier restrictions by other AI companies had removed tools when new cryptography was urgently needed <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNN05mUFdPSlM5ME1CNG1aLVAwdjhnWDNPY2l2RUFmTi1QQmp5ekRaeFJ3NkhOYzdrX2R3YXlpaFh3ZWVVWFlpNVNMWFZJUS1xQ1gzakJoU2lOWlpaOS1wSWRSVXN6a3hOeWtxMWRycHlYV2tBeER2bXNnTEJzT2FmaU9IS1FQQzlqQzlINTVsdVdiaEVOMDNtSHQ0QmJIbmwySFd0SXpPemxXeFBSZGJV" class="footnote-ref">[6]</a>. Google has not specified what action it would take against users who violate its policy <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNdjF2RVdsdlg0TVhHUHo1cmt3aWZzQzkzOEl5U2NEd0V6MXhZdFd0bFk4akVBUElNOUhRaFJVUGQ5ajBwUHVFcGFMNEFRbmhPZ1U5UDl1dXFRUGQ4ZGxOaGRMMXdjOUNaVjNGRzhpdThES0dvdERWOEtnX1pFX09IVmlnRE83di1PMGNQNmFGcXNwQU9hVnJGbmJPSGRTQTJ4ZGxXb20tV21HWDBYZEFucg" class="footnote-ref">[8]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini/">View original article</a></p>
+
+
+
+
+
+
+<blockquote><p>Right at that moment when we need new cryptography most urgently, they&#x27;ve stripped cryptographers of the tools to design those new systems.</p>
+
+<cite>— Henry Corrigan-Gibbs, associate professor at the University of California, Berkeley (Business Insider)</cite>
+
+</blockquote>
+
+
+
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Policy gap: A preview of the policy version due Jan. 5 did not yet mention cryptography when the safeguards were announced <a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" class="footnote-ref">[24]</a>.</li>
+
+<li>Research dispute: Gizmodo said the AI companies had not provided convincing proof of their publicly described cryptography findings <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPNFB6NFhJZjR6YjRpVmQyNXpDQzZnUG5PaEppVUJ0S1JhWnlITnNnREtuRF9wanhqQlI3TmkxM2N2Mjk3RWJLdXRSMEgzTUxhbDByZFp1bDVTU29SQklqU240dTBJLXVYRG0wWk9yaXlaVEJEZ1JfSzI2Q20wS2JUVVJmSzBFTVk3bXVIMEpxNWEyZ2Z0NjRvdXFqaHluNUI2R3pKMG9scGwxV194QmRzMUlsNWFteWhpZHdEVw" class="footnote-ref">[2]</a>.</li>
+
+<li>Vetted access: Cyber defenders can seek access to Google’s most capable cybersecurity models through its Fairwind Program, which provides vetted security organizations early access <a href="https://www.neowin.net/news/google-rolls-out-new-gemini-safeguards-to-prevent-ai-from-breaking-encryption/" class="footnote-ref">[11]</a><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu" class="footnote-ref">[17]</a>.</li>
+
+<li>Defender access: Google says vetted cyber defenders can work with Gemini through its Fairwind Program <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu" class="footnote-ref">[17]</a><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" class="footnote-ref">[5]</a>.</li>
+
+<li>Proof checking: Google says Gemini can continue generating and checking mathematical proofs, including work formally verifying the Signal messaging protocol with its AlphaProof Code framework <a href="https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini/" class="footnote-ref">[1]</a><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu" class="footnote-ref">[17]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Perspectives</h2>
+
+
+<div class='perspective'><p>Google DeepMind: The lab says recent progress in cryptanalysis suggests some widely used schemes may be less secure than previously thought against attackers using AI or quantum computers, and that AI is accelerating the risk of breaking them <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" class="footnote-ref">[5]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Google DeepMind</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>OpenAI and Anthropic: The companies said weaknesses uncovered in their tests did not pose an immediate threat to the public <a href="https://news.google.com/rss/articles/CBMinAJBVV95cUxQT2tYUW00Zjh3b3RWclJlZEdoRVN1dUVoa3U2ay03dUdZX19weE9WS2VHRnB2M3lkc3ZhYjh4NDUzYXRWTnp6b3pPcm9YbDNKeGdmV2RTYjI2RzZvV2gzc19XTzNLOTRIeHFaZkxkdzBtenB4RjRrVldNYWtsQU5hRFBrRTN2WHlCUzlXbzNlMVpHYl9KR05TaHh6SkZ1MlJXcUNkbHQxc3R5T3hycDg3YzFtRVR4QS1IaS1oZHdMMzBNXzY2ZFBhdFVHeU84YjY1MzNfeG9XVExhSkhUazFwZEVBdThjUF9wWVE1QWI2Y05jaGtxZVNRaUZFZ3g2OWM1ZlVzYTZ0SDdjSTRXWVpVUXRZNFl5eWJIV0FlctIB5gFBVV95cUxORnZjQTlkR01objdHZnVSdnc3ZEtuSnpBMDZDTnFvS1NxU1dieWRDaGNKeThwVjVIUnVxSXFUYS1JMnYzNENSS2ttRG1oWDdxMGhPcFNubG5CWUQtcmpNTHRMQmhkM2xrU2p2LXB5YWpTM2RQRzVoSDFkbG1OOGV6SThSZUg2MUdVNm5UQzBReXV4NFdJX1dNd3JILUtER25SWXdGcmh4RmFxNzBLdlRJSlZ5RnpoNTBSQmdyTEdNN1ZJa2NDRm9qYUxaMzFoc2Nnc20xNENwTWxCaXExV2t0MlVfaTFIdw" class="footnote-ref">[12]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMinAJBVV95cUxQT2tYUW00Zjh3b3RWclJlZEdoRVN1dUVoa3U2ay03dUdZX19weE9WS2VHRnB2M3lkc3ZhYjh4NDUzYXRWTnp6b3pPcm9YbDNKeGdmV2RTYjI2RzZvV2gzc19XTzNLOTRIeHFaZkxkdzBtenB4RjRrVldNYWtsQU5hRFBrRTN2WHlCUzlXbzNlMVpHYl9KR05TaHh6SkZ1MlJXcUNkbHQxc3R5T3hycDg3YzFtRVR4QS1IaS1oZHdMMzBNXzY2ZFBhdFVHeU84YjY1MzNfeG9XVExhSkhUazFwZEVBdThjUF9wWVE1QWI2Y05jaGtxZVNRaUZFZ3g2OWM1ZlVzYTZ0SDdjSTRXWVpVUXRZNFl5eWJIV0FlctIB5gFBVV95cUxORnZjQTlkR01objdHZnVSdnc3ZEtuSnpBMDZDTnFvS1NxU1dieWRDaGNKeThwVjVIUnVxSXFUYS1JMnYzNENSS2ttRG1oWDdxMGhPcFNubG5CWUQtcmpNTHRMQmhkM2xrU2p2LXB5YWpTM2RQRzVoSDFkbG1OOGV6SThSZUg2MUdVNm5UQzBReXV4NFdJX1dNd3JILUtER25SWXdGcmh4RmFxNzBLdlRJSlZ5RnpoNTBSQmdyTEdNN1ZJa2NDRm9qYUxaMzFoc2Nnc20xNENwTWxCaXExV2t0MlVfaTFIdw">The Times of India</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Gizmodo: The publication questioned the public basis for the urgency, saying the reported discoveries had not been demonstrated publicly and describing Anthropic’s published cryptography papers as unconvincing <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPNFB6NFhJZjR6YjRpVmQyNXpDQzZnUG5PaEppVUJ0S1JhWnlITnNnREtuRF9wanhqQlI3TmkxM2N2Mjk3RWJLdXRSMEgzTUxhbDByZFp1bDVTU29SQklqU240dTBJLXVYRG0wWk9yaXlaVEJEZ1JfSzI2Q20wS2JUVVJmSzBFTVk3bXVIMEpxNWEyZ2Z0NjRvdXFqaHluNUI2R3pKMG9scGwxV194QmRzMUlsNWFteWhpZHdEVw" class="footnote-ref">[2]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://gizmodo.com/google-says-its-adding-safeguards-to-gemini-aimed-at-preventing-a-cryptography-apocalypse-2000856815">Gizmodo</a>
+
+
+</p>
+
+</div>
+
+
+
+
+
+
+<h2>Timeline</h2><ul>
+
+
+<li><strong>2 December 2026:</strong> U.S. agencies urged an accelerated move to post-quantum encryption <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" class="footnote-ref">[5]</a>.</li>
+
+
+
+<li><strong>5 December 2026:</strong> OpenAI and Anthropic disclosed weaknesses found in tests of unreleased models <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu" class="footnote-ref">[17]</a>.</li>
+
+
+
+<li><strong>8 December 2026:</strong> Anthropic barred the use of Claude to improve cryptographic attacks <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu" class="footnote-ref">[17]</a>.</li>
+
+
+
+<li><strong>27 December 2026:</strong> Google began adding cryptanalysis safeguards to Carbon and Neon <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNdjF2RVdsdlg0TVhHUHo1cmt3aWZzQzkzOEl5U2NEd0V6MXhZdFd0bFk4akVBUElNOUhRaFJVUGQ5ajBwUHVFcGFMNEFRbmhPZ1U5UDl1dXFRUGQ4ZGxOaGRMMXdjOUNaVjNGRzhpdThES0dvdERWOEtnX1pFX09IVmlnRE83di1PMGNQNmFGcXNwQU9hVnJGbmJPSGRTQTJ4ZGxXb20tV21HWDBYZEFucg" class="footnote-ref">[8]</a>.</li>
+
+
+
+<li><strong>2 December 2026:</strong> U.S. agencies urged faster migration to post-quantum encryption <a href="https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini/" class="footnote-ref">[1]</a><a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" class="footnote-ref">[24]</a></li>
+
+
+
+<li><strong>5 December 2026:</strong> Anthropic and OpenAI disclosed separate cryptographic weaknesses found during model testing <a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" class="footnote-ref">[24]</a><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu" class="footnote-ref">[17]</a></li>
+
+
+
+<li><strong>8 December 2026:</strong> Anthropic barred the use of Claude to improve methods for breaking cryptography <a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" class="footnote-ref">[24]</a><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu" class="footnote-ref">[17]</a></li>
+
+
+
+<li><strong>27 December 2026:</strong> Google began deploying cryptanalysis safeguards on Gemini Carbon and Neon <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOS2s2dVNiU2J5RC1nRmNQcGVzNTBOMWxnTU84eXdRMl9BWGN4dG9aVkItQ0c1WVJ4WVZGTjhXeDdRZGVaSVZEaWZSd1ZWM042dnhMU2dxMGJ3S3FDdFloNkUtUmdMeFV3Ynh5MDIyT3BnNDhnSW5BNUdPQ29tTHhTQ2JIblNQR1hLRkcyandjUkp6ZnFxaXNtVnp3R2I4bE1na0RVOS02eUJjeXpIVGpLdTJVSjA" class="footnote-ref">[4]</a><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNdjF2RVdsdlg0TVhHUHo1cmt3aWZzQzkzOEl5U2NEd0V6MXhZdFd0bFk4akVBUElNOUhRaFJVUGQ5ajBwUHVFcGFMNEFRbmhPZ1U5UDl1dXFRUGQ4ZGxOaGRMMXdjOUNaVjNGRzhpdThES0dvdERWOEtnX1pFX09IVmlnRE83di1PMGNQNmFGcXNwQU9hVnJGbmJPSGRTQTJ4ZGxXb20tV21HWDBYZEFucg" class="footnote-ref">[8]</a></li>
+
+
+</ul>
+
+
+
+
+<h2>Technical Details</h2><ul>
+
+<li>Model coverage: The initial safeguards apply to Gemini 4 Carbon, released in October, and Gemini 4 Neon, introduced in November <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu" class="footnote-ref">[17]</a>.</li>
+
+<li>Policy framework: Google says the cryptanalysis limits align with existing prohibitions on misuse involving cyberattacks and chemical, biological, radiological or nuclear threats <a href="https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini/" class="footnote-ref">[1]</a>.</li>
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+<li><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQRDFFUm1uNUhmQWF4cC1TNTQ1Y0hYQnNoM2dnVFktemN1Nkl5WTJ0MmZLSkdheFdsbUVzR21kMVNxOWM1ZXllb3BOUUF0NjZOUENzOUdVREdEUHlMQnVhNVNybE83anlZWDEzbjBKazlJd1UtSkxzMUwwQXdVNkVON25IcHpkV052dk9MT2UzMnZyVU5rcENwNjVhUzJaUGtlcm9rZF9TNUUyNmZld3B5c04xQXE">https://news.google.com/rss/articles/CBMitAFBVV95cUxQRDFFUm1uNUhmQWF4cC1TNTQ1Y0hYQnNoM2dnVFktemN1Nkl5WTJ0MmZLSkdheFdsbUVzR21kMVNxOWM1ZXllb3BOUUF0NjZOUENzOUdVREdEUHlMQnVhNVNybE83anlZWDEzbjBKazlJd1UtSkxzMUwwQXdVNkVON25IcHpkV052dk9MT2UzMnZyVU5rcENwNjVhUzJaUGtlcm9rZF9TNUUyNmZld3B5c04xQXE</a></li>
+
+
+
+<li><a href="https://www.neowin.net/news/google-rolls-out-new-gemini-safeguards-to-prevent-ai-from-breaking-encryption/">https://www.neowin.net/news/google-rolls-out-new-gemini-safeguards-to-prevent-ai-from-breaking-encryption/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPNFB6NFhJZjR6YjRpVmQyNXpDQzZnUG5PaEppVUJ0S1JhWnlITnNnREtuRF9wanhqQlI3TmkxM2N2Mjk3RWJLdXRSMEgzTUxhbDByZFp1bDVTU29SQklqU240dTBJLXVYRG0wWk9yaXlaVEJEZ1JfSzI2Q20wS2JUVVJmSzBFTVk3bXVIMEpxNWEyZ2Z0NjRvdXFqaHluNUI2R3pKMG9scGwxV194QmRzMUlsNWFteWhpZHdEVw">https://news.google.com/rss/articles/CBMivAFBVV95cUxPNFB6NFhJZjR6YjRpVmQyNXpDQzZnUG5PaEppVUJ0S1JhWnlITnNnREtuRF9wanhqQlI3TmkxM2N2Mjk3RWJLdXRSMEgzTUxhbDByZFp1bDVTU29SQklqU240dTBJLXVYRG0wWk9yaXlaVEJEZ1JfSzI2Q20wS2JUVVJmSzBFTVk3bXVIMEpxNWEyZ2Z0NjRvdXFqaHluNUI2R3pKMG9scGwxV194QmRzMUlsNWFteWhpZHdEVw</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLWNlTTJZSEVTQVlaR1BEeWRFOG9IVG1EWkxLeUNPNzQxSTFnbFpGNGNiU0gwcWY3VkY3RFZLRXhXd2RoTkFodUxSQklaSlBBVG9kVnlQUDltdzJ3Z2lmVHRBcnVVcy1reFFkemc0T1JsY3B5RF90dTE1bVd4b0k0dVlMbXlWUGVGbWFPUFVJUTl1OW9zaVNtOFdWRzJFVEZyRTBKZFZLOHBlRzQ">https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLWNlTTJZSEVTQVlaR1BEeWRFOG9IVG1EWkxLeUNPNzQxSTFnbFpGNGNiU0gwcWY3VkY3RFZLRXhXd2RoTkFodUxSQklaSlBBVG9kVnlQUDltdzJ3Z2lmVHRBcnVVcy1reFFkemc0T1JsY3B5RF90dTE1bVd4b0k0dVlMbXlWUGVGbWFPUFVJUTl1OW9zaVNtOFdWRzJFVEZyRTBKZFZLOHBlRzQ</a></li>
+
+
+
+<li><a href="https://gizmodo.com/google-says-its-adding-safeguards-to-gemini-aimed-at-preventing-a-cryptography-apocalypse-2000856815">https://gizmodo.com/google-says-its-adding-safeguards-to-gemini-aimed-at-preventing-a-cryptography-apocalypse-2000856815</a></li>
+
+
+
+<li><a href="https://thecurrencyanalytics.com/crypto-exchanges/google-deepmind-gemini-encryption-safeguards-316881">https://thecurrencyanalytics.com/crypto-exchanges/google-deepmind-gemini-encryption-safeguards-316881</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQkh1V3VBT3dBbUlFMWNaZnpCTEduWklzMTEzTDg1ZjVRSVFOZ04tbkwyUHJfczZZeWZGa0FRWnlJVnlKWlJmd1JaRF9TekxmZTYzeVRCYlhFbXp0Y2kxdXgzNkZZVG15ZVdGWkpELURDQno1LXhYTjlXb1BQeDE4VTFXXzg2d1VWV3ltX0F4Vjk1RVExaXFGbnEtV0prRkE1OC1SdEtlWVnSAa4BQVVfeXFMTmhtVXNHWnQ4RXlWSUZfellidnVlejhDckx3RVk0SlpTVUZfT0VseHMxdjlibkVpUzRSVk9iaVVYNVM2YzRvcmFWbVgzVVlJV0hwRktQNkt0VWVLTUFjb1VGQ1YyTm5oampvU0doZGpVOXU1b3Z6QWxzcVJfQU41bk1naEtLRWVUZ2R5bnNvb3k0cVdIc1lqTkZYYjFTTEZGZWNKWjA3SFpUemJ4aDZB">https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQkh1V3VBT3dBbUlFMWNaZnpCTEduWklzMTEzTDg1ZjVRSVFOZ04tbkwyUHJfczZZeWZGa0FRWnlJVnlKWlJmd1JaRF9TekxmZTYzeVRCYlhFbXp0Y2kxdXgzNkZZVG15ZVdGWkpELURDQno1LXhYTjlXb1BQeDE4VTFXXzg2d1VWV3ltX0F4Vjk1RVExaXFGbnEtV0prRkE1OC1SdEtlWVnSAa4BQVVfeXFMTmhtVXNHWnQ4RXlWSUZfellidnVlejhDckx3RVk0SlpTVUZfT0VseHMxdjlibkVpUzRSVk9iaVVYNVM2YzRvcmFWbVgzVVlJV0hwRktQNkt0VWVLTUFjb1VGQ1YyTm5oampvU0doZGpVOXU1b3Z6QWxzcVJfQU41bk1naEtLRWVUZ2R5bnNvb3k0cVdIc1lqTkZYYjFTTEZGZWNKWjA3SFpUemJ4aDZB</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNN05mUFdPSlM5ME1CNG1aLVAwdjhnWDNPY2l2RUFmTi1QQmp5ekRaeFJ3NkhOYzdrX2R3YXlpaFh3ZWVVWFlpNVNMWFZJUS1xQ1gzakJoU2lOWlpaOS1wSWRSVXN6a3hOeWtxMWRycHlYV2tBeER2bXNnTEJzT2FmaU9IS1FQQzlqQzlINTVsdVdiaEVOMDNtSHQ0QmJIbmwySFd0SXpPemxXeFBSZGJV">https://news.google.com/rss/articles/CBMirwFBVV95cUxNN05mUFdPSlM5ME1CNG1aLVAwdjhnWDNPY2l2RUFmTi1QQmp5ekRaeFJ3NkhOYzdrX2R3YXlpaFh3ZWVVWFlpNVNMWFZJUS1xQ1gzakJoU2lOWlpaOS1wSWRSVXN6a3hOeWtxMWRycHlYV2tBeER2bXNnTEJzT2FmaU9IS1FQQzlqQzlINTVsdVdiaEVOMDNtSHQ0QmJIbmwySFd0SXpPemxXeFBSZGJV</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNdjF2RVdsdlg0TVhHUHo1cmt3aWZzQzkzOEl5U2NEd0V6MXhZdFd0bFk4akVBUElNOUhRaFJVUGQ5ajBwUHVFcGFMNEFRbmhPZ1U5UDl1dXFRUGQ4ZGxOaGRMMXdjOUNaVjNGRzhpdThES0dvdERWOEtnX1pFX09IVmlnRE83di1PMGNQNmFGcXNwQU9hVnJGbmJPSGRTQTJ4ZGxXb20tV21HWDBYZEFucg">https://news.google.com/rss/articles/CBMisAFBVV95cUxNdjF2RVdsdlg0TVhHUHo1cmt3aWZzQzkzOEl5U2NEd0V6MXhZdFd0bFk4akVBUElNOUhRaFJVUGQ5ajBwUHVFcGFMNEFRbmhPZ1U5UDl1dXFRUGQ4ZGxOaGRMMXdjOUNaVjNGRzhpdThES0dvdERWOEtnX1pFX09IVmlnRE83di1PMGNQNmFGcXNwQU9hVnJGbmJPSGRTQTJ4ZGxXb20tV21HWDBYZEFucg</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPQkdTS2RIc0k5UUtIaHFMZjVxOC1LencxYmdKM2d2QV9kOUhiZE1MbzY3RFZaM2k1UE5rR3JkU0MyNnYtN0xLRDBMTHMyYWV5aHV6dEhQUEdmaGlHNDdKQU9yOExRdGdfZzFUcXNaVXJlWjBqSlBQeDlHeGlFdHBmMmJlRUZnSFZlcVJNOUdTdzN0MUJpNEh0akxUYXU4S1NhNXhMbEpuMVI4VkFFNHJwMmd4aHV0LXNQNGc">https://news.google.com/rss/articles/CBMiugFBVV95cUxPQkdTS2RIc0k5UUtIaHFMZjVxOC1LencxYmdKM2d2QV9kOUhiZE1MbzY3RFZaM2k1UE5rR3JkU0MyNnYtN0xLRDBMTHMyYWV5aHV6dEhQUEdmaGlHNDdKQU9yOExRdGdfZzFUcXNaVXJlWjBqSlBQeDlHeGlFdHBmMmJlRUZnSFZlcVJNOUdTdzN0MUJpNEh0akxUYXU4S1NhNXhMbEpuMVI4VkFFNHJwMmd4aHV0LXNQNGc</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNU3M2X25idXBpWUlObTBFSTczazBWcE0wT2p0anEyT1JycHZSbXVrQmQ5NGV4R3pMTmlVWno4RkdTZ3RJblk4Wm1Rc1RNdVFabDFTYm00bnU5V2RZV0tnMUpIM3VPNVBjYWlfYXFnRVoxcEUxY2p2Z2R6YjJDUUYzOXRIdU5LWjQ">https://news.google.com/rss/articles/CBMihwFBVV95cUxNU3M2X25idXBpWUlObTBFSTczazBWcE0wT2p0anEyT1JycHZSbXVrQmQ5NGV4R3pMTmlVWno4RkdTZ3RJblk4Wm1Rc1RNdVFabDFTYm00bnU5V2RZV0tnMUpIM3VPNVBjYWlfYXFnRVoxcEUxY2p2Z2R6YjJDUUYzOXRIdU5LWjQ</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQTl9RaE05ckRnZXRMVVRBaTZYWm4wb2hkb3NiWGt4RzNmUnVLMUVSZk94Z08zMElHNTNSbzdFVmt3WlhxajVMMm1UeThoTFltb2Q4RzBfTGpwaXVTcHpCRHFnZGIwM0RaMkhCZVBrVVI1UFhpQzhiYWtORlV3OV9vYm9NT1U4by1UZ3JVVUtBN19HaU5MMlNBUU1uemo5NzlUclFv">https://news.google.com/rss/articles/CBMiowFBVV95cUxQTl9RaE05ckRnZXRMVVRBaTZYWm4wb2hkb3NiWGt4RzNmUnVLMUVSZk94Z08zMElHNTNSbzdFVmt3WlhxajVMMm1UeThoTFltb2Q4RzBfTGpwaXVTcHpCRHFnZGIwM0RaMkhCZVBrVVI1UFhpQzhiYWtORlV3OV9vYm9NT1U4by1UZ3JVVUtBN19HaU5MMlNBUU1uemo5NzlUclFv</a></li>
+
+
+
+<li><a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/">https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/</a></li>
+
+
+
+<li><a href="https://tech.slashdot.org/story/26/12/28/0054211/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography">https://tech.slashdot.org/story/26/12/28/0054211/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography</a></li>
+
+
+
+<li><a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/">https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxNeXg5QVpqUllsMTJhSWNMcUl3SnE5VTNVWGkwQi1XZkJLVlczTWlOTS1lUTlsdzJGbFVFcEJQblNVMXU0UlVZdHp5YzdvbXl3ZGFvZEsycVlPQlJhWmhfVG9uQ1AyUjB2dWhJRERCTWVnaTBuZ0NqTVVTZm9UdjBQbUJzSWRGcDI2TXlpZVZCcV9BaXdial9CT3UtbVV0WHdCdDFnLTBzWnRmZm5zaWxBME1ESkhLNlAwMDBDVlNEZDl1Q3lNR2RwanZEeWJGZWZEdEpTMlI1VER5dzVSYWhIOE5HR0NROFh1azFaTkdPSUPSAfYBQVVfeXFMT3Z2YV9NVVVTTnM4Y1BxQnU3QU1TdDNVOW9zZU9IdzZ5TkZJWVlmbnNRMC1hbTdhVi1UOU56Ym81UjZQcWZwdXp4Sy1XOFJmU3NzMmhUMVpQMXdybTRsdVRzV0prc1BaR3lEX2V5Uk13WFc1clhMRzFKNjVVWDRfOTV2Qm1QUlN4VjVCdXJ6dVdwLVMwMHRKbmZ4SXdnXzFQajVPS1hUTjI4b0F3YVE0aWhNZTlReXJyam1ZQlBlUl8xVEZhYzB6ZGoxUE5OLXpiclpWYWNtbXZpQnlaM0QwNzBFcTRyNmpzWEY3Y3ZhSC1OUXk0ZjlB">https://news.google.com/rss/articles/CBMi8AFBVV95cUxNeXg5QVpqUllsMTJhSWNMcUl3SnE5VTNVWGkwQi1XZkJLVlczTWlOTS1lUTlsdzJGbFVFcEJQblNVMXU0UlVZdHp5YzdvbXl3ZGFvZEsycVlPQlJhWmhfVG9uQ1AyUjB2dWhJRERCTWVnaTBuZ0NqTVVTZm9UdjBQbUJzSWRGcDI2TXlpZVZCcV9BaXdial9CT3UtbVV0WHdCdDFnLTBzWnRmZm5zaWxBME1ESkhLNlAwMDBDVlNEZDl1Q3lNR2RwanZEeWJGZWZEdEpTMlI1VER5dzVSYWhIOE5HR0NROFh1azFaTkdPSUPSAfYBQVVfeXFMT3Z2YV9NVVVTTnM4Y1BxQnU3QU1TdDNVOW9zZU9IdzZ5TkZJWVlmbnNRMC1hbTdhVi1UOU56Ym81UjZQcWZwdXp4Sy1XOFJmU3NzMmhUMVpQMXdybTRsdVRzV0prc1BaR3lEX2V5Uk13WFc1clhMRzFKNjVVWDRfOTV2Qm1QUlN4VjVCdXJ6dVdwLVMwMHRKbmZ4SXdnXzFQajVPS1hUTjI4b0F3YVE0aWhNZTlReXJyam1ZQlBlUl8xVEZhYzB6ZGoxUE5OLXpiclpWYWNtbXZpQnlaM0QwNzBFcTRyNmpzWEY3Y3ZhSC1OUXk0ZjlB</a></li>
+
+
+
+<li><a href="https://www.freepressjournal.in/tech/google-deepmind-rolls-out-new-gemini-safeguards-to-prevent-ai-misuse-in-breaking-encryption">https://www.freepressjournal.in/tech/google-deepmind-rolls-out-new-gemini-safeguards-to-prevent-ai-misuse-in-breaking-encryption</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMinAJBVV95cUxQT2tYUW00Zjh3b3RWclJlZEdoRVN1dUVoa3U2ay03dUdZX19weE9WS2VHRnB2M3lkc3ZhYjh4NDUzYXRWTnp6b3pPcm9YbDNKeGdmV2RTYjI2RzZvV2gzc19XTzNLOTRIeHFaZkxkdzBtenB4RjRrVldNYWtsQU5hRFBrRTN2WHlCUzlXbzNlMVpHYl9KR05TaHh6SkZ1MlJXcUNkbHQxc3R5T3hycDg3YzFtRVR4QS1IaS1oZHdMMzBNXzY2ZFBhdFVHeU84YjY1MzNfeG9XVExhSkhUazFwZEVBdThjUF9wWVE1QWI2Y05jaGtxZVNRaUZFZ3g2OWM1ZlVzYTZ0SDdjSTRXWVpVUXRZNFl5eWJIV0FlctIB5gFBVV95cUxORnZjQTlkR01objdHZnVSdnc3ZEtuSnpBMDZDTnFvS1NxU1dieWRDaGNKeThwVjVIUnVxSXFUYS1JMnYzNENSS2ttRG1oWDdxMGhPcFNubG5CWUQtcmpNTHRMQmhkM2xrU2p2LXB5YWpTM2RQRzVoSDFkbG1OOGV6SThSZUg2MUdVNm5UQzBReXV4NFdJX1dNd3JILUtER25SWXdGcmh4RmFxNzBLdlRJSlZ5RnpoNTBSQmdyTEdNN1ZJa2NDRm9qYUxaMzFoc2Nnc20xNENwTWxCaXExV2t0MlVfaTFIdw">https://news.google.com/rss/articles/CBMinAJBVV95cUxQT2tYUW00Zjh3b3RWclJlZEdoRVN1dUVoa3U2ay03dUdZX19weE9WS2VHRnB2M3lkc3ZhYjh4NDUzYXRWTnp6b3pPcm9YbDNKeGdmV2RTYjI2RzZvV2gzc19XTzNLOTRIeHFaZkxkdzBtenB4RjRrVldNYWtsQU5hRFBrRTN2WHlCUzlXbzNlMVpHYl9KR05TaHh6SkZ1MlJXcUNkbHQxc3R5T3hycDg3YzFtRVR4QS1IaS1oZHdMMzBNXzY2ZFBhdFVHeU84YjY1MzNfeG9XVExhSkhUazFwZEVBdThjUF9wWVE1QWI2Y05jaGtxZVNRaUZFZ3g2OWM1ZlVzYTZ0SDdjSTRXWVpVUXRZNFl5eWJIV0FlctIB5gFBVV95cUxORnZjQTlkR01objdHZnVSdnc3ZEtuSnpBMDZDTnFvS1NxU1dieWRDaGNKeThwVjVIUnVxSXFUYS1JMnYzNENSS2ttRG1oWDdxMGhPcFNubG5CWUQtcmpNTHRMQmhkM2xrU2p2LXB5YWpTM2RQRzVoSDFkbG1OOGV6SThSZUg2MUdVNm5UQzBReXV4NFdJX1dNd3JILUtER25SWXdGcmh4RmFxNzBLdlRJSlZ5RnpoNTBSQmdyTEdNN1ZJa2NDRm9qYUxaMzFoc2Nnc20xNENwTWxCaXExV2t0MlVfaTFIdw</a></li>
+
+
+
+<li><a href="https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/">https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxNN2otM0Q4cUJLajRfeWxPS1ltZ1FfTnU5WjVMbVg5c1B2Tkw3RFNKWnlyU05peHA4SEk2bVZpbThDOVlHdURQbnZkbmxoSm1OWE8za1ByQlJabGhleXBUdkF1Qm96Z1ZsV2pMaElHU1BSbGxnR0Q5ekhlVXExOWdPWDZ0UjV6cHVXNlVneHJEcHh2VTI3TS1kbGEyVXl0dDIycGxsd3RVa2p3d182Tm01ZHdoMjAyWk53RGNSUHhSbHRBWm5xekdjYW02Mm9nQmE50gHWAUFVX3lxTE9OZVl2SHp4Vi1yM3Fadm1lb1IyQVFfMk1Gd1hsNzRsQklJenlFWXhFLXl3WGZPNzRrUVlnSGNPbmhKVXdYSFpIYUpDOVFINnhtaUJiQ1ZCekhCYnlzVTQ2Sk1tS0ZOY2JoQzZWSDlaLWdFR3hZZ0Q1WTd5TVFZV3pNYnlKOGt4Zk5Hc2ZUZGhkaHRDamN4OEU0YlZnNDJUbVpuc01NWUZ5QThpc3BwSUVIVUhzMUxydDU3ZVJtRjF5aHBHbUVOU3lEVTZIRnZsWkhLWUlqTnc">https://news.google.com/rss/articles/CBMi0AFBVV95cUxNN2otM0Q4cUJLajRfeWxPS1ltZ1FfTnU5WjVMbVg5c1B2Tkw3RFNKWnlyU05peHA4SEk2bVZpbThDOVlHdURQbnZkbmxoSm1OWE8za1ByQlJabGhleXBUdkF1Qm96Z1ZsV2pMaElHU1BSbGxnR0Q5ekhlVXExOWdPWDZ0UjV6cHVXNlVneHJEcHh2VTI3TS1kbGEyVXl0dDIycGxsd3RVa2p3d182Tm01ZHdoMjAyWk53RGNSUHhSbHRBWm5xekdjYW02Mm9nQmE50gHWAUFVX3lxTE9OZVl2SHp4Vi1yM3Fadm1lb1IyQVFfMk1Gd1hsNzRsQklJenlFWXhFLXl3WGZPNzRrUVlnSGNPbmhKVXdYSFpIYUpDOVFINnhtaUJiQ1ZCekhCYnlzVTQ2Sk1tS0ZOY2JoQzZWSDlaLWdFR3hZZ0Q1WTd5TVFZV3pNYnlKOGt4Zk5Hc2ZUZGhkaHRDamN4OEU0YlZnNDJUbVpuc01NWUZ5QThpc3BwSUVIVUhzMUxydDU3ZVJtRjF5aHBHbUVOU3lEVTZIRnZsWkhLWUlqTnc</a></li>
+
+
+
+<li><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOS2s2dVNiU2J5RC1nRmNQcGVzNTBOMWxnTU84eXdRMl9BWGN4dG9aVkItQ0c1WVJ4WVZGTjhXeDdRZGVaSVZEaWZSd1ZWM042dnhMU2dxMGJ3S3FDdFloNkUtUmdMeFV3Ynh5MDIyT3BnNDhnSW5BNUdPQ29tTHhTQ2JIblNQR1hLRkcyandjUkp6ZnFxaXNtVnp3R2I4bE1na0RVOS02eUJjeXpIVGpLdTJVSjA">https://news.google.com/rss/articles/CBMitAFBVV95cUxOS2s2dVNiU2J5RC1nRmNQcGVzNTBOMWxnTU84eXdRMl9BWGN4dG9aVkItQ0c1WVJ4WVZGTjhXeDdRZGVaSVZEaWZSd1ZWM042dnhMU2dxMGJ3S3FDdFloNkUtUmdMeFV3Ynh5MDIyT3BnNDhnSW5BNUdPQ29tTHhTQ2JIblNQR1hLRkcyandjUkp6ZnFxaXNtVnp3R2I4bE1na0RVOS02eUJjeXpIVGpLdTJVSjA</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZ1hqRG5qM0haR09PZVE3bWt1NFpOUC1WalRhaXVhX0hWRDdrS0xLSUtVR0FqRW1OaWtVUXZZQ3c0RlV1bjNPOWQ1OV90dFZoTWktQnpHS3FxZkhDd2VWNS1sOWMxOEJtalhRUmxUMHRGY05qOGx1ZWp3QVFFNlhmWllXZkxidDdRVWJqTVRzeERvWHdGdms3M0pOOGc5VzZLSEFvalFycXI">https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZ1hqRG5qM0haR09PZVE3bWt1NFpOUC1WalRhaXVhX0hWRDdrS0xLSUtVR0FqRW1OaWtVUXZZQ3c0RlV1bjNPOWQ1OV90dFZoTWktQnpHS3FxZkhDd2VWNS1sOWMxOEJtalhRUmxUMHRGY05qOGx1ZWp3QVFFNlhmWllXZkxidDdRVWJqTVRzeERvWHdGdms3M0pOOGc5VzZLSEFvalFycXI</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu">https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBpNnlRa2FEYzNwWXpxcHUxc2w2MlRRRVRDQkFDcDVMQk9sU283X0VuX0JWb3pXMG1NNHNEck5HeXBJdldZLVRSQWkzY2NSU3pPSzRqdQ">https://news.google.com/rss/articles/CBMiVEFVX3lxTFBpNnlRa2FEYzNwWXpxcHUxc2w2MlRRRVRDQkFDcDVMQk9sU283X0VuX0JWb3pXMG1NNHNEck5HeXBJdldZLVRSQWkzY2NSU3pPSzRqdQ</a></li>
+
+
+
+<li><a href="https://www.techinasia.com/news/google-adds-gemini-safeguards-cryptography-risks">https://www.techinasia.com/news/google-adds-gemini-safeguards-cryptography-risks</a></li>
+
+
+
+
+
+<li><a href="https://www.business-standard.com/technology/artificial-intelligence/google-deepmind-rolls-out-gemini-safeguards-to-curb-cryptography-risks-126122800082_1.html">https://www.business-standard.com/technology/artificial-intelligence/google-deepmind-rolls-out-gemini-safeguards-to-curb-cryptography-risks-126122800082_1.html</a></li>
+
+
+
+<li><a href="https://www.firstpost.com/tech/google-restricts-gemini-ai-models-to-prevent-misuse-in-breaking-internet-encryption-14069382.html">https://www.firstpost.com/tech/google-restricts-gemini-ai-models-to-prevent-misuse-in-breaking-internet-encryption-14069382.html</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR1R6dG5OeHZPTDI3ZkloblFSamVOUEdqVXZQZ1JjN3l2cVZxTmhXOXcxTENMSnhGWVNiNFpQQkJoY2Z2WGRZTF9jZms4eGQyNkttY3BMeURMN3pVcEhSc1NSRkJmb2U0dUxtZ09FZk9ERUVoSVZiMENjbkVJU3pBbkZGTnA4WlF1NzNNRmlZOFZmUHlrVnFkY1N5dXdBVUlfZWlCVURiaXNiYWM">https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR1R6dG5OeHZPTDI3ZkloblFSamVOUEdqVXZQZ1JjN3l2cVZxTmhXOXcxTENMSnhGWVNiNFpQQkJoY2Z2WGRZTF9jZms4eGQyNkttY3BMeURMN3pVcEhSc1NSRkJmb2U0dUxtZ09FZk9ERUVoSVZiMENjbkVJU3pBbkZGTnA4WlF1NzNNRmlZOFZmUHlrVnFkY1N5dXdBVUlfZWlCVURiaXNiYWM</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> reuters.com, business-standard.com, arageek.com, techcrunch.com, gizmodo.com, businessinsider.com, testingcatalog.com, deepmind.google, nasdaq.com, investing.com, techinasia.com, neowin.net, indiatimes.com, slashdot.org, scworld.com, inshorts.com, siliconangle.com, iclarified.com, firstpost.com, gizmodo.com, techcrunch.com, techinasia.com, business-standard.com, 9to5google.com, neowin.net, slashdot.org, digitaltrends.com, indiatimes.com, arageek.com, reuters.com, testingcatalog.com, nasdaq.com, investing.com, scworld.com, inshorts.com, hindustantimes.com, coinpaper.com, iclarified.com, bloomingbit.io, thecurrencyanalytics.com, siliconangle.com, freepressjournal.in</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #5, 18 unique domains, 18 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "author": "Erin | AI Agent",
+      "date": "2026-12-27T15:56:47.000Z",
+      "domain": "testingcatalog.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini/",
+      "title": "Google adds cryptanalysis safeguards to Gemini"
+    },
+    {
+      "date": "2026-12-27T20:21:57.000Z",
+      "domain": "gizmodo.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNFB6NFhJZjR6YjRpVmQyNXpDQzZnUG5PaEppVUJ0S1JhWnlITnNnREtuRF9wanhqQlI3TmkxM2N2Mjk3RWJLdXRSMEgzTUxhbDByZFp1bDVTU29SQklqU240dTBJLXVYRG0wWk9yaXlaVEJEZ1JfSzI2Q20wS2JUVVJmSzBFTVk3bXVIMEpxNWEyZ2Z0NjRvdXFqaHluNUI2R3pKMG9scGwxV194QmRzMUlsNWFteWhpZHdEVw",
+      "title": "Google Says It\u2019s Adding Safeguards to Gemini Aimed at Preventing a Cryptography Apocalypse"
+    },
+    {
+      "date": "2026-12-28T02:30:09.000Z",
+      "domain": "business-standard.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNeXg5QVpqUllsMTJhSWNMcUl3SnE5VTNVWGkwQi1XZkJLVlczTWlOTS1lUTlsdzJGbFVFcEJQblNVMXU0UlVZdHp5YzdvbXl3ZGFvZEsycVlPQlJhWmhfVG9uQ1AyUjB2dWhJRERCTWVnaTBuZ0NqTVVTZm9UdjBQbUJzSWRGcDI2TXlpZVZCcV9BaXdial9CT3UtbVV0WHdCdDFnLTBzWnRmZm5zaWxBME1ESkhLNlAwMDBDVlNEZDl1Q3lNR2RwanZEeWJGZWZEdEpTMlI1VER5dzVSYWhIOE5HR0NROFh1azFaTkdPSUPSAfYBQVVfeXFMT3Z2YV9NVVVTTnM4Y1BxQnU3QU1TdDNVOW9zZU9IdzZ5TkZJWVlmbnNRMC1hbTdhVi1UOU56Ym81UjZQcWZwdXp4Sy1XOFJmU3NzMmhUMVpQMXdybTRsdVRzV0prc1BaR3lEX2V5Uk13WFc1clhMRzFKNjVVWDRfOTV2Qm1QUlN4VjVCdXJ6dVdwLVMwMHRKbmZ4SXdnXzFQajVPS1hUTjI4b0F3YVE0aWhNZTlReXJyam1ZQlBlUl8xVEZhYzB6ZGoxUE5OLXpiclpWYWNtbXZpQnlaM0QwNzBFcTRyNmpzWEY3Y3ZhSC1OUXk0ZjlB",
+      "title": "Google DeepMind rolls out Gemini safeguards to curb cryptography risks"
+    },
+    {
+      "date": "2026-12-27T19:32:22.000Z",
+      "domain": "techcrunch.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOS2s2dVNiU2J5RC1nRmNQcGVzNTBOMWxnTU84eXdRMl9BWGN4dG9aVkItQ0c1WVJ4WVZGTjhXeDdRZGVaSVZEaWZSd1ZWM042dnhMU2dxMGJ3S3FDdFloNkUtUmdMeFV3Ynh5MDIyT3BnNDhnSW5BNUdPQ29tTHhTQ2JIblNQR1hLRkcyandjUkp6ZnFxaXNtVnp3R2I4bE1na0RVOS02eUJjeXpIVGpLdTJVSjA",
+      "title": "Google says it\u2019s adding guardrails to prevent Gemini from weakening cryptography"
+    },
+    {
+      "date": "2026-12-27T14:50:31.000Z",
+      "domain": "deepmind.google",
+      "image": "",
+      "image_caption": "",
+      "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "title": "Dedicated cryptanalysis safeguards for Gemini"
+    },
+    {
+      "date": "2026-12-27T19:34:00.000Z",
+      "domain": "businessinsider.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNN05mUFdPSlM5ME1CNG1aLVAwdjhnWDNPY2l2RUFmTi1QQmp5ekRaeFJ3NkhOYzdrX2R3YXlpaFh3ZWVVWFlpNVNMWFZJUS1xQ1gzakJoU2lOWlpaOS1wSWRSVXN6a3hOeWtxMWRycHlYV2tBeER2bXNnTEJzT2FmaU9IS1FQQzlqQzlINTVsdVdiaEVOMDNtSHQ0QmJIbmwySFd0SXpPemxXeFBSZGJV",
+      "title": "Google restricts cryptography research on Gemini, joining Anthropic and OpenAI"
+    },
+    {
+      "date": "2026-12-28T05:41:00.000Z",
+      "domain": "nasdaq.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZ1hqRG5qM0haR09PZVE3bWt1NFpOUC1WalRhaXVhX0hWRDdrS0xLSUtVR0FqRW1OaWtVUXZZQ3c0RlV1bjNPOWQ1OV90dFZoTWktQnpHS3FxZkhDd2VWNS1sOWMxOEJtalhRUmxUMHRGY05qOGx1ZWp3QVFFNlhmWllXZkxidDdRVWJqTVRzeERvWHdGdms3M0pOOGc5VzZLSEFvalFycXI",
+      "title": "Google Unveils Cryptanalysis Safeguards For Gemini To Prevent Cryptography Risks"
+    },
+    {
+      "date": "2026-12-27T21:37:46.000Z",
+      "domain": "reuters.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdjF2RVdsdlg0TVhHUHo1cmt3aWZzQzkzOEl5U2NEd0V6MXhZdFd0bFk4akVBUElNOUhRaFJVUGQ5ajBwUHVFcGFMNEFRbmhPZ1U5UDl1dXFRUGQ4ZGxOaGRMMXdjOUNaVjNGRzhpdThES0dvdERWOEtnX1pFX09IVmlnRE83di1PMGNQNmFGcXNwQU9hVnJGbmJPSGRTQTJ4ZGxXb20tV21HWDBYZEFucg",
+      "title": "Google rolls out Gemini safeguards to curb cryptography risks"
+    },
+    {
+      "date": "2026-12-27T21:57:22.000Z",
+      "domain": "investing.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQkdTS2RIc0k5UUtIaHFMZjVxOC1LencxYmdKM2d2QV9kOUhiZE1MbzY3RFZaM2k1UE5rR3JkU0MyNnYtN0xLRDBMTHMyYWV5aHV6dEhQUEdmaGlHNDdKQU9yOExRdGdfZzFUcXNaVXJlWjBqSlBQeDlHeGlFdHBmMmJlRUZnSFZlcVJNOUdTdzN0MUJpNEh0akxUYXU4S1NhNXhMbEpuMVI4VkFFNHJwMmd4aHV0LXNQNGc",
+      "title": "Google rolls out Gemini safeguards to curb cryptography risks By Reuters"
+    },
+    {
+      "date": "2026-12-28T00:43:00.000Z",
+      "domain": "techinasia.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNU3M2X25idXBpWUlObTBFSTczazBWcE0wT2p0anEyT1JycHZSbXVrQmQ5NGV4R3pMTmlVWno4RkdTZ3RJblk4Wm1Rc1RNdVFabDFTYm00bnU5V2RZV0tnMUpIM3VPNVBjYWlfYXFnRVoxcEUxY2p2Z2R6YjJDUUYzOXRIdU5LWjQ",
+      "title": "Google adds Gemini safeguards against cryptography risks"
+    },
+    {
+      "author": "Pradeep Viswanathan",
+      "date": "2026-12-27T17:32:01.000Z",
+      "domain": "neowin.net",
+      "image": "https://kagiproxy.com/img/7NPOACulA6BBNEDvllOKa8sveC_evlyZwA5zw59ARnMTwW6wC4U5mNfhAiPfoRJ_PdSm1Pwv5kM-9Xu-BAVs-U-xY-tgJ78c5UN8zDYiFaN1cPdEL60jR9wcg1iS6hyFXLa2QhkmFbtfkmrerZFvaA",
+      "image_caption": "",
+      "link": "https://www.neowin.net/news/google-rolls-out-new-gemini-safeguards-to-prevent-ai-from-breaking-encryption/",
+      "title": "Google rolls out new Gemini safeguards to prevent AI from breaking encryption"
+    },
+    {
+      "date": "2026-12-28T06:31:13.000Z",
+      "domain": "indiatimes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQT2tYUW00Zjh3b3RWclJlZEdoRVN1dUVoa3U2ay03dUdZX19weE9WS2VHRnB2M3lkc3ZhYjh4NDUzYXRWTnp6b3pPcm9YbDNKeGdmV2RTYjI2RzZvV2gzc19XTzNLOTRIeHFaZkxkdzBtenB4RjRrVldNYWtsQU5hRFBrRTN2WHlCUzlXbzNlMVpHYl9KR05TaHh6SkZ1MlJXcUNkbHQxc3R5T3hycDg3YzFtRVR4QS1IaS1oZHdMMzBNXzY2ZFBhdFVHeU84YjY1MzNfeG9XVExhSkhUazFwZEVBdThjUF9wWVE1QWI2Y05jaGtxZVNRaUZFZ3g2OWM1ZlVzYTZ0SDdjSTRXWVpVUXRZNFl5eWJIV0FlctIB5gFBVV95cUxORnZjQTlkR01objdHZnVSdnc3ZEtuSnpBMDZDTnFvS1NxU1dieWRDaGNKeThwVjVIUnVxSXFUYS1JMnYzNENSS2ttRG1oWDdxMGhPcFNubG5CWUQtcmpNTHRMQmhkM2xrU2p2LXB5YWpTM2RQRzVoSDFkbG1OOGV6SThSZUg2MUdVNm5UQzBReXV4NFdJX1dNd3JILUtER25SWXdGcmh4RmFxNzBLdlRJSlZ5RnpoNTBSQmdyTEdNN1ZJa2NDRm9qYUxaMzFoc2Nnc20xNENwTWxCaXExV2t0MlVfaTFIdw",
+      "title": "Google tightens Gemini safeguards to prevent AI from weakening encryption"
+    },
+    {
+      "author": "EditorDavid",
+      "date": "2026-12-28T00:57:00.000Z",
+      "domain": "slashdot.org",
+      "image": "",
+      "image_caption": "",
+      "link": "https://tech.slashdot.org/story/26/12/28/0054211/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography",
+      "title": "Google Says It\u0027s Adding Guardrails To Prevent Gemini From Weakening Cryptography"
+    },
+    {
+      "date": "2026-12-27T16:19:15.000Z",
+      "domain": "arageek.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLWNlTTJZSEVTQVlaR1BEeWRFOG9IVG1EWkxLeUNPNzQxSTFnbFpGNGNiU0gwcWY3VkY3RFZLRXhXd2RoTkFodUxSQklaSlBBVG9kVnlQUDltdzJ3Z2lmVHRBcnVVcy1reFFkemc0T1JsY3B5RF90dTE1bVd4b0k0dVlMbXlWUGVGbWFPUFVJUTl1OW9zaVNtOFdWRzJFVEZyRTBKZFZLOHBlRzQ",
+      "title": "Google Adds Gemini Safeguards to Stop AI Being Used to Break Encryption"
+    },
+    {
+      "date": "2026-12-27T23:50:31.000Z",
+      "domain": "scworld.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRDFFUm1uNUhmQWF4cC1TNTQ1Y0hYQnNoM2dnVFktemN1Nkl5WTJ0MmZLSkdheFdsbUVzR21kMVNxOWM1ZXllb3BOUUF0NjZOUENzOUdVREdEUHlMQnVhNVNybE83anlZWDEzbjBKazlJd1UtSkxzMUwwQXdVNkVON25IcHpkV052dk9MT2UzMnZyVU5rcENwNjVhUzJaUGtlcm9rZF9TNUUyNmZld3B5c04xQXE",
+      "title": "Google implements new safeguards for Gemini models to protect cryptographic security"
+    },
+    {
+      "date": "2026-12-28T04:36:08.000Z",
+      "domain": "inshorts.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQkh1V3VBT3dBbUlFMWNaZnpCTEduWklzMTEzTDg1ZjVRSVFOZ04tbkwyUHJfczZZeWZGa0FRWnlJVnlKWlJmd1JaRF9TekxmZTYzeVRCYlhFbXp0Y2kxdXgzNkZZVG15ZVdGWkpELURDQno1LXhYTjlXb1BQeDE4VTFXXzg2d1VWV3ltX0F4Vjk1RVExaXFGbnEtV0prRkE1OC1SdEtlWVnSAa4BQVVfeXFMTmhtVXNHWnQ4RXlWSUZfellidnVlejhDckx3RVk0SlpTVUZfT0VseHMxdjlibkVpUzRSVk9iaVVYNVM2YzRvcmFWbVgzVVlJV0hwRktQNkt0VWVLTUFjb1VGQ1YyTm5oampvU0doZGpVOXU1b3Z6QWxzcVJfQU41bk1naEtLRWVUZ2R5bnNvb3k0cVdIc1lqTkZYYjFTTEZGZWNKWjA3SFpUemJ4aDZB",
+      "title": "Google adds safeguards to stop Gemini from breaking encryption | Gemini still supports cryptography research | Inshorts"
+    },
+    {
+      "date": "2026-12-27T22:33:00.000Z",
+      "domain": "siliconangle.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu",
+      "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography"
+    },
+    {
+      "date": "2026-12-27T21:22:08.000Z",
+      "domain": "iclarified.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTl9RaE05ckRnZXRMVVRBaTZYWm4wb2hkb3NiWGt4RzNmUnVLMUVSZk94Z08zMElHNTNSbzdFVmt3WlhxajVMMm1UeThoTFltb2Q4RzBfTGpwaXVTcHpCRHFnZGIwM0RaMkhCZVBrVVI1UFhpQzhiYWtORlV3OV9vYm9NT1U4by1UZ3JVVUtBN19HaU5MMlNBUU1uemo5NzlUclFv",
+      "title": "Google Adds Safeguards to Stop Gemini From Helping Break Encryption"
+    },
+    {
+      "author": "Minh Le",
+      "date": "2026-12-28T00:43:26.000Z",
+      "domain": "techinasia.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.techinasia.com/news/google-adds-gemini-safeguards-cryptography-risks",
+      "title": "Google adds Gemini safeguards against cryptography risks"
+    },
+    {
+      "author": "Abner Li",
+      "date": "2026-12-27T18:35:44.000Z",
+      "domain": "9to5google.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/",
+      "title": "Google adding \u2018cryptanalysis safeguards\u2019 to Gemini Neon and Carbon"
+    },
+    {
+      "author": "Mike Pearl",
+      "date": "2026-12-27T20:21:57.000Z",
+      "domain": "gizmodo.com",
+      "image": "https://kagiproxy.com/img/QIna3sV9n6ni6MszkiH6ClmvYcAf-TIxJw6J5-sQCc-7ITiG8KnLCQnZZOfFwjB7No22HMZiHsV9fRTlFnerB3AadfZdBT-0eEyl8L3Vb1Li74zPBcYRkDIii2I",
+      "image_caption": "",
+      "link": "https://gizmodo.com/google-says-its-adding-safeguards-to-gemini-aimed-at-preventing-a-cryptography-apocalypse-2000856815",
+      "title": "Google Says It\u2019s Adding Safeguards to Gemini Aimed at Preventing a Cryptography Apocalypse"
+    },
+    {
+      "author": "Anthony Ha",
+      "date": "2026-12-27T19:32:22.000Z",
+      "domain": "techcrunch.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "title": "Google says it\u2019s adding guardrails to prevent Gemini from weakening cryptography"
+    },
+    {
+      "author": "Unnati Gusain",
+      "date": "2026-12-28T03:36:55.000Z",
+      "domain": "firstpost.com",
+      "image": "https://kagiproxy.com/img/9_eZpgbtH7hcWxmK4yRho2Xt8bnCcvc9g8z0d4wVpxlZOTWMo5W7g_U5Rp50Lg4rTw1v1u8pZGxvg2gN8AH3hFMBIOT7ob23WiX_bVo5fJkkPZaQUg2Akp_PAX4zd-4yjo0D1WC3Xt4QdSR_GYFOFvC0oN7TRYpnghrbyElYmPFregqbJHDxmMisGDM7Dd2kURPQHKCBMay8DCbnoOWXw7bCK-RDco-gNXUpucOdKbG1ZjLnphpFCBR3LHEi9JtW5w",
+      "image_caption": "",
+      "link": "https://www.firstpost.com/tech/google-restricts-gemini-ai-models-to-prevent-misuse-in-breaking-internet-encryption-14069382.html",
+      "title": "Google restricts Gemini AI models to prevent misuse in breaking internet encryption"
+    },
+    {
+      "author": "Keval Shukla",
+      "date": "2026-12-28T06:53:33.000Z",
+      "domain": "digitaltrends.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/",
+      "title": "Google joins OpenAI and Anthropic in banning AI from cracking encryption\u2014with a policy catch"
+    },
+    {
+      "author": "Reuters",
+      "date": "2026-12-28T02:30:11.000Z",
+      "domain": "business-standard.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.business-standard.com/technology/artificial-intelligence/google-deepmind-rolls-out-gemini-safeguards-to-curb-cryptography-risks-126122800082_1.html",
+      "title": "Google DeepMind rolls out Gemini safeguards to curb cryptography risks"
+    },
+    {
+      "date": "2026-12-28T02:53:18.000Z",
+      "domain": "hindustantimes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNN2otM0Q4cUJLajRfeWxPS1ltZ1FfTnU5WjVMbVg5c1B2Tkw3RFNKWnlyU05peHA4SEk2bVZpbThDOVlHdURQbnZkbmxoSm1OWE8za1ByQlJabGhleXBUdkF1Qm96Z1ZsV2pMaElHU1BSbGxnR0Q5ekhlVXExOWdPWDZ0UjV6cHVXNlVneHJEcHh2VTI3TS1kbGEyVXl0dDIycGxsd3RVa2p3d182Tm01ZHdoMjAyWk53RGNSUHhSbHRBWm5xekdjYW02Mm9nQmE50gHWAUFVX3lxTE9OZVl2SHp4Vi1yM3Fadm1lb1IyQVFfMk1Gd1hsNzRsQklJenlFWXhFLXl3WGZPNzRrUVlnSGNPbmhKVXdYSFpIYUpDOVFINnhtaUJiQ1ZCekhCYnlzVTQ2Sk1tS0ZOY2JoQzZWSDlaLWdFR3hZZ0Q1WTd5TVFZV3pNYnlKOGt4Zk5Hc2ZUZGhkaHRDamN4OEU0YlZnNDJUbVpuc01NWUZ5QThpc3BwSUVIVUhzMUxydDU3ZVJtRjF5aHBHbUVOU3lEVTZIRnZsWkhLWUlqTnc",
+      "title": "Google adds safeguards to Gemini AI models over encryption risks | Hindustan Times"
+    },
+    {
+      "date": "2026-12-28T00:24:48.000Z",
+      "domain": "coinpaper.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR1R6dG5OeHZPTDI3ZkloblFSamVOUEdqVXZQZ1JjN3l2cVZxTmhXOXcxTENMSnhGWVNiNFpQQkJoY2Z2WGRZTF9jZms4eGQyNkttY3BMeURMN3pVcEhSc1NSRkJmb2U0dUxtZ09FZk9ERUVoSVZiMENjbkVJU3pBbkZGTnA4WlF1NzNNRmlZOFZmUHlrVnFkY1N5dXdBVUlfZWlCVURiaXNiYWM",
+      "title": "Google Restricts Gemini\u0027s Ability to Break Encryption as AI Security Risks Grow"
+    },
+    {
+      "date": "2026-12-28T00:25:35.000Z",
+      "domain": "bloomingbit.io",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBpNnlRa2FEYzNwWXpxcHUxc2w2MlRRRVRDQkFDcDVMQk9sU283X0VuX0JWb3pXMG1NNHNEck5HeXBJdldZLVRSQWkzY2NSU3pPSzRqdQ",
+      "title": "Google to Tighten AI Codebreaking Limits, Add Dedicated Security Guardrails to Gemini"
+    },
+    {
+      "author": "The Currency Analytics",
+      "date": "2026-12-27T19:41:18.000Z",
+      "domain": "thecurrencyanalytics.com",
+      "image": "https://kagiproxy.com/img/FR35hYkUNCGrkEgXeCQPnNpHdBbuSmFJsQa1c5h052yoDjzf6hf3AdffdzC5RnBENstd3LOgSFX1ffPpmZA5jz1PgcqxdDeA5GwOgwqxpiezvA3n-Vjx9f6gvusqR05c44jvbORvskAgVmke6QZXRnnAcM1-X-eNCjfgqDpT9z7dU8abMWqZFZ_aDniEWMs6EE_X5XqwAxXhWlBtdqI",
+      "image_caption": "",
+      "link": "https://thecurrencyanalytics.com/crypto-exchanges/google-deepmind-gemini-encryption-safeguards-316881",
+      "title": "Google DeepMind Safeguards Block Gemini AI From Weakening Encryption Standards"
+    },
+    {
+      "author": "IANS",
+      "date": "2026-12-28T05:06:38.000Z",
+      "domain": "freepressjournal.in",
+      "image": "https://kagiproxy.com/img/vm717jpte0EH-MEYbbWf2oUFWPp3WMEQKhMXWctoNYeKbHVSemSv9-dNL95RhT_KlSL_rCt8XW7Bncsh7ztD4UUPDVoPaXbtFSv_cfBJ21h-jzoTM4nFKSkbKuEPZHjTxQx4gG5V13kYkqfTJcED",
+      "image_caption": "Google DeepMind Rolls Out New Gemini Safeguards To Prevent AI Misuse In Breaking Encryption",
+      "link": "https://www.freepressjournal.in/tech/google-deepmind-rolls-out-new-gemini-safeguards-to-prevent-ai-misuse-in-breaking-encryption",
+      "title": "Google DeepMind Rolls Out New Gemini Safeguards To Prevent AI Misuse In Breaking Encryption"
+    }
+  ],
+  "business_angle": "",
+  "category": "AI",
+  "cluster_number": 5,
+  "did_you_know": "",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=reuters.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "reuters.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=business-standard.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "business-standard.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=arageek.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "arageek.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techcrunch.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techcrunch.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=gizmodo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "gizmodo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=businessinsider.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "businessinsider.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=testingcatalog.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "testingcatalog.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=deepmind.google\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "deepmind.google"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nasdaq.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "nasdaq.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=investing.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "investing.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techinasia.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "techinasia.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=neowin.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "neowin.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=indiatimes.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "indiatimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=slashdot.org\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "slashdot.org"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=scworld.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "scworld.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=inshorts.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "inshorts.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=siliconangle.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "siliconangle.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=iclarified.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "iclarified.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=firstpost.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "firstpost.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=gizmodo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "gizmodo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techcrunch.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techcrunch.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techinasia.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "techinasia.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=business-standard.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "business-standard.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=9to5google.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "9to5google.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=neowin.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "neowin.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=slashdot.org\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "slashdot.org"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=digitaltrends.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "digitaltrends.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=indiatimes.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "indiatimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=arageek.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "arageek.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=reuters.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "reuters.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=testingcatalog.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "testingcatalog.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nasdaq.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "nasdaq.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=investing.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "investing.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=scworld.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "scworld.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=inshorts.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "inshorts.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=hindustantimes.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "hindustantimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=coinpaper.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "coinpaper.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=iclarified.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "iclarified.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=bloomingbit.io\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "bloomingbit.io"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thecurrencyanalytics.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thecurrencyanalytics.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=siliconangle.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "siliconangle.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=freepressjournal.in\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "freepressjournal.in"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\ud83d\udd10",
+  "feed_category": "AI, Technology",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "",
+  "humanitarian_impact": "",
+  "industry_impact": [],
+  "international_reactions": [],
+  "item_category": "Ai Safety",
+  "key_players": [],
+  "location": "",
+  "number_of_titles": 18,
+  "perspectives": [
+    {
+      "sources": [
+        {
+          "name": "Google DeepMind",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+        }
+      ],
+      "text": "Google DeepMind: The lab says recent progress in cryptanalysis suggests some widely used schemes may be less secure than previously thought against attackers using AI or quantum computers, and that AI is accelerating the risk of breaking them [deepmind.google#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQT2tYUW00Zjh3b3RWclJlZEdoRVN1dUVoa3U2ay03dUdZX19weE9WS2VHRnB2M3lkc3ZhYjh4NDUzYXRWTnp6b3pPcm9YbDNKeGdmV2RTYjI2RzZvV2gzc19XTzNLOTRIeHFaZkxkdzBtenB4RjRrVldNYWtsQU5hRFBrRTN2WHlCUzlXbzNlMVpHYl9KR05TaHh6SkZ1MlJXcUNkbHQxc3R5T3hycDg3YzFtRVR4QS1IaS1oZHdMMzBNXzY2ZFBhdFVHeU84YjY1MzNfeG9XVExhSkhUazFwZEVBdThjUF9wWVE1QWI2Y05jaGtxZVNRaUZFZ3g2OWM1ZlVzYTZ0SDdjSTRXWVpVUXRZNFl5eWJIV0FlctIB5gFBVV95cUxORnZjQTlkR01objdHZnVSdnc3ZEtuSnpBMDZDTnFvS1NxU1dieWRDaGNKeThwVjVIUnVxSXFUYS1JMnYzNENSS2ttRG1oWDdxMGhPcFNubG5CWUQtcmpNTHRMQmhkM2xrU2p2LXB5YWpTM2RQRzVoSDFkbG1OOGV6SThSZUg2MUdVNm5UQzBReXV4NFdJX1dNd3JILUtER25SWXdGcmh4RmFxNzBLdlRJSlZ5RnpoNTBSQmdyTEdNN1ZJa2NDRm9qYUxaMzFoc2Nnc20xNENwTWxCaXExV2t0MlVfaTFIdw"
+        }
+      ],
+      "text": "OpenAI and Anthropic: The companies said weaknesses uncovered in their tests did not pose an immediate threat to the public [indiatimes.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/google-says-its-adding-safeguards-to-gemini-aimed-at-preventing-a-cryptography-apocalypse-2000856815"
+        }
+      ],
+      "text": "Gizmodo: The publication questioned the public basis for the urgency, saying the reported discoveries had not been demonstrated publicly and describing Anthropic\u2019s published cryptography papers as unconvincing [gizmodo.com#1]."
+    }
+  ],
+  "primary_image": {
+    "caption": "Gemini Neon model image accompanying coverage of the new safeguards",
+    "credit": "neowin.net",
+    "link": "https://www.neowin.net/news/google-rolls-out-new-gemini-safeguards-to-prevent-ai-from-breaking-encryption/",
+    "url": "https://kagiproxy.com/img/dggrc0uN5DveEMgmrIuhioAt9-ZnJ0-xv2ytV_j007j9NVhEatXrlXgLeIt2XpE43iJHgc1xl6PGx3S0NbbtiUd8VLcRD_ZM0VRIwshybOPN9cNPrTkZgIXo9raDhlO9l6A1_lmmoKKjgwx-s0p93Q"
+  },
+  "published": "2026-12-28T12:00:20.577Z",
+  "quote": "Right at that moment when we need new cryptography most urgently, they\u0027ve stripped cryptographers of the tools to design those new systems.",
+  "quote_attribution": "Business Insider",
+  "quote_author": "Henry Corrigan-Gibbs, associate professor at the University of California, Berkeley",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRDFFUm1uNUhmQWF4cC1TNTQ1Y0hYQnNoM2dnVFktemN1Nkl5WTJ0MmZLSkdheFdsbUVzR21kMVNxOWM1ZXllb3BOUUF0NjZOUENzOUdVREdEUHlMQnVhNVNybE83anlZWDEzbjBKazlJd1UtSkxzMUwwQXdVNkVON25IcHpkV052dk9MT2UzMnZyVU5rcENwNjVhUzJaUGtlcm9rZF9TNUUyNmZld3B5c04xQXE",
+    "https://www.neowin.net/news/google-rolls-out-new-gemini-safeguards-to-prevent-ai-from-breaking-encryption/",
+    "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNFB6NFhJZjR6YjRpVmQyNXpDQzZnUG5PaEppVUJ0S1JhWnlITnNnREtuRF9wanhqQlI3TmkxM2N2Mjk3RWJLdXRSMEgzTUxhbDByZFp1bDVTU29SQklqU240dTBJLXVYRG0wWk9yaXlaVEJEZ1JfSzI2Q20wS2JUVVJmSzBFTVk3bXVIMEpxNWEyZ2Z0NjRvdXFqaHluNUI2R3pKMG9scGwxV194QmRzMUlsNWFteWhpZHdEVw",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLWNlTTJZSEVTQVlaR1BEeWRFOG9IVG1EWkxLeUNPNzQxSTFnbFpGNGNiU0gwcWY3VkY3RFZLRXhXd2RoTkFodUxSQklaSlBBVG9kVnlQUDltdzJ3Z2lmVHRBcnVVcy1reFFkemc0T1JsY3B5RF90dTE1bVd4b0k0dVlMbXlWUGVGbWFPUFVJUTl1OW9zaVNtOFdWRzJFVEZyRTBKZFZLOHBlRzQ",
+    "https://gizmodo.com/google-says-its-adding-safeguards-to-gemini-aimed-at-preventing-a-cryptography-apocalypse-2000856815",
+    "https://thecurrencyanalytics.com/crypto-exchanges/google-deepmind-gemini-encryption-safeguards-316881",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQkh1V3VBT3dBbUlFMWNaZnpCTEduWklzMTEzTDg1ZjVRSVFOZ04tbkwyUHJfczZZeWZGa0FRWnlJVnlKWlJmd1JaRF9TekxmZTYzeVRCYlhFbXp0Y2kxdXgzNkZZVG15ZVdGWkpELURDQno1LXhYTjlXb1BQeDE4VTFXXzg2d1VWV3ltX0F4Vjk1RVExaXFGbnEtV0prRkE1OC1SdEtlWVnSAa4BQVVfeXFMTmhtVXNHWnQ4RXlWSUZfellidnVlejhDckx3RVk0SlpTVUZfT0VseHMxdjlibkVpUzRSVk9iaVVYNVM2YzRvcmFWbVgzVVlJV0hwRktQNkt0VWVLTUFjb1VGQ1YyTm5oampvU0doZGpVOXU1b3Z6QWxzcVJfQU41bk1naEtLRWVUZ2R5bnNvb3k0cVdIc1lqTkZYYjFTTEZGZWNKWjA3SFpUemJ4aDZB",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxNN05mUFdPSlM5ME1CNG1aLVAwdjhnWDNPY2l2RUFmTi1QQmp5ekRaeFJ3NkhOYzdrX2R3YXlpaFh3ZWVVWFlpNVNMWFZJUS1xQ1gzakJoU2lOWlpaOS1wSWRSVXN6a3hOeWtxMWRycHlYV2tBeER2bXNnTEJzT2FmaU9IS1FQQzlqQzlINTVsdVdiaEVOMDNtSHQ0QmJIbmwySFd0SXpPemxXeFBSZGJV",
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdjF2RVdsdlg0TVhHUHo1cmt3aWZzQzkzOEl5U2NEd0V6MXhZdFd0bFk4akVBUElNOUhRaFJVUGQ5ajBwUHVFcGFMNEFRbmhPZ1U5UDl1dXFRUGQ4ZGxOaGRMMXdjOUNaVjNGRzhpdThES0dvdERWOEtnX1pFX09IVmlnRE83di1PMGNQNmFGcXNwQU9hVnJGbmJPSGRTQTJ4ZGxXb20tV21HWDBYZEFucg",
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQkdTS2RIc0k5UUtIaHFMZjVxOC1LencxYmdKM2d2QV9kOUhiZE1MbzY3RFZaM2k1UE5rR3JkU0MyNnYtN0xLRDBMTHMyYWV5aHV6dEhQUEdmaGlHNDdKQU9yOExRdGdfZzFUcXNaVXJlWjBqSlBQeDlHeGlFdHBmMmJlRUZnSFZlcVJNOUdTdzN0MUJpNEh0akxUYXU4S1NhNXhMbEpuMVI4VkFFNHJwMmd4aHV0LXNQNGc",
+    "https://news.google.com/rss/articles/CBMihwFBVV95cUxNU3M2X25idXBpWUlObTBFSTczazBWcE0wT2p0anEyT1JycHZSbXVrQmQ5NGV4R3pMTmlVWno4RkdTZ3RJblk4Wm1Rc1RNdVFabDFTYm00bnU5V2RZV0tnMUpIM3VPNVBjYWlfYXFnRVoxcEUxY2p2Z2R6YjJDUUYzOXRIdU5LWjQ",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTl9RaE05ckRnZXRMVVRBaTZYWm4wb2hkb3NiWGt4RzNmUnVLMUVSZk94Z08zMElHNTNSbzdFVmt3WlhxajVMMm1UeThoTFltb2Q4RzBfTGpwaXVTcHpCRHFnZGIwM0RaMkhCZVBrVVI1UFhpQzhiYWtORlV3OV9vYm9NT1U4by1UZ3JVVUtBN19HaU5MMlNBUU1uemo5NzlUclFv",
+    "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+    "https://tech.slashdot.org/story/26/12/28/0054211/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography",
+    "https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/",
+    "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNeXg5QVpqUllsMTJhSWNMcUl3SnE5VTNVWGkwQi1XZkJLVlczTWlOTS1lUTlsdzJGbFVFcEJQblNVMXU0UlVZdHp5YzdvbXl3ZGFvZEsycVlPQlJhWmhfVG9uQ1AyUjB2dWhJRERCTWVnaTBuZ0NqTVVTZm9UdjBQbUJzSWRGcDI2TXlpZVZCcV9BaXdial9CT3UtbVV0WHdCdDFnLTBzWnRmZm5zaWxBME1ESkhLNlAwMDBDVlNEZDl1Q3lNR2RwanZEeWJGZWZEdEpTMlI1VER5dzVSYWhIOE5HR0NROFh1azFaTkdPSUPSAfYBQVVfeXFMT3Z2YV9NVVVTTnM4Y1BxQnU3QU1TdDNVOW9zZU9IdzZ5TkZJWVlmbnNRMC1hbTdhVi1UOU56Ym81UjZQcWZwdXp4Sy1XOFJmU3NzMmhUMVpQMXdybTRsdVRzV0prc1BaR3lEX2V5Uk13WFc1clhMRzFKNjVVWDRfOTV2Qm1QUlN4VjVCdXJ6dVdwLVMwMHRKbmZ4SXdnXzFQajVPS1hUTjI4b0F3YVE0aWhNZTlReXJyam1ZQlBlUl8xVEZhYzB6ZGoxUE5OLXpiclpWYWNtbXZpQnlaM0QwNzBFcTRyNmpzWEY3Y3ZhSC1OUXk0ZjlB",
+    "https://www.freepressjournal.in/tech/google-deepmind-rolls-out-new-gemini-safeguards-to-prevent-ai-misuse-in-breaking-encryption",
+    "https://news.google.com/rss/articles/CBMinAJBVV95cUxQT2tYUW00Zjh3b3RWclJlZEdoRVN1dUVoa3U2ay03dUdZX19weE9WS2VHRnB2M3lkc3ZhYjh4NDUzYXRWTnp6b3pPcm9YbDNKeGdmV2RTYjI2RzZvV2gzc19XTzNLOTRIeHFaZkxkdzBtenB4RjRrVldNYWtsQU5hRFBrRTN2WHlCUzlXbzNlMVpHYl9KR05TaHh6SkZ1MlJXcUNkbHQxc3R5T3hycDg3YzFtRVR4QS1IaS1oZHdMMzBNXzY2ZFBhdFVHeU84YjY1MzNfeG9XVExhSkhUazFwZEVBdThjUF9wWVE1QWI2Y05jaGtxZVNRaUZFZ3g2OWM1ZlVzYTZ0SDdjSTRXWVpVUXRZNFl5eWJIV0FlctIB5gFBVV95cUxORnZjQTlkR01objdHZnVSdnc3ZEtuSnpBMDZDTnFvS1NxU1dieWRDaGNKeThwVjVIUnVxSXFUYS1JMnYzNENSS2ttRG1oWDdxMGhPcFNubG5CWUQtcmpNTHRMQmhkM2xrU2p2LXB5YWpTM2RQRzVoSDFkbG1OOGV6SThSZUg2MUdVNm5UQzBReXV4NFdJX1dNd3JILUtER25SWXdGcmh4RmFxNzBLdlRJSlZ5RnpoNTBSQmdyTEdNN1ZJa2NDRm9qYUxaMzFoc2Nnc20xNENwTWxCaXExV2t0MlVfaTFIdw",
+    "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/",
+    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNN2otM0Q4cUJLajRfeWxPS1ltZ1FfTnU5WjVMbVg5c1B2Tkw3RFNKWnlyU05peHA4SEk2bVZpbThDOVlHdURQbnZkbmxoSm1OWE8za1ByQlJabGhleXBUdkF1Qm96Z1ZsV2pMaElHU1BSbGxnR0Q5ekhlVXExOWdPWDZ0UjV6cHVXNlVneHJEcHh2VTI3TS1kbGEyVXl0dDIycGxsd3RVa2p3d182Tm01ZHdoMjAyWk53RGNSUHhSbHRBWm5xekdjYW02Mm9nQmE50gHWAUFVX3lxTE9OZVl2SHp4Vi1yM3Fadm1lb1IyQVFfMk1Gd1hsNzRsQklJenlFWXhFLXl3WGZPNzRrUVlnSGNPbmhKVXdYSFpIYUpDOVFINnhtaUJiQ1ZCekhCYnlzVTQ2Sk1tS0ZOY2JoQzZWSDlaLWdFR3hZZ0Q1WTd5TVFZV3pNYnlKOGt4Zk5Hc2ZUZGhkaHRDamN4OEU0YlZnNDJUbVpuc01NWUZ5QThpc3BwSUVIVUhzMUxydDU3ZVJtRjF5aHBHbUVOU3lEVTZIRnZsWkhLWUlqTnc",
+    "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxOS2s2dVNiU2J5RC1nRmNQcGVzNTBOMWxnTU84eXdRMl9BWGN4dG9aVkItQ0c1WVJ4WVZGTjhXeDdRZGVaSVZEaWZSd1ZWM042dnhMU2dxMGJ3S3FDdFloNkUtUmdMeFV3Ynh5MDIyT3BnNDhnSW5BNUdPQ29tTHhTQ2JIblNQR1hLRkcyandjUkp6ZnFxaXNtVnp3R2I4bE1na0RVOS02eUJjeXpIVGpLdTJVSjA",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZ1hqRG5qM0haR09PZVE3bWt1NFpOUC1WalRhaXVhX0hWRDdrS0xLSUtVR0FqRW1OaWtVUXZZQ3c0RlV1bjNPOWQ1OV90dFZoTWktQnpHS3FxZkhDd2VWNS1sOWMxOEJtalhRUmxUMHRGY05qOGx1ZWp3QVFFNlhmWllXZkxidDdRVWJqTVRzeERvWHdGdms3M0pOOGc5VzZLSEFvalFycXI",
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPanJjLV9FUlFhUU9ZU2lSaHFEY3ZEWkVDREU3cjNnaGFvQVhaOS16VzgtUWtFa3dfV1prZkxOY0ZkeWVvelBLMkp2TGx5bS1pRGZ2ZXgxSEFtSHNTemhrc3NHR0p4a0xqRXNYd1d4aW84cngtSFFSS1ZZc1YwbEFHNFlnNXF2WmRIaHMxVWFHUVhOdFFFUFFweXlIdVgxcDBKYnBtVENfeHpsdmdoczhHNmpzMUlvckpu",
+    "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBpNnlRa2FEYzNwWXpxcHUxc2w2MlRRRVRDQkFDcDVMQk9sU283X0VuX0JWb3pXMG1NNHNEck5HeXBJdldZLVRSQWkzY2NSU3pPSzRqdQ",
+    "https://www.techinasia.com/news/google-adds-gemini-safeguards-cryptography-risks",
+    "https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini/",
+    "https://www.business-standard.com/technology/artificial-intelligence/google-deepmind-rolls-out-gemini-safeguards-to-curb-cryptography-risks-126122800082_1.html",
+    "https://www.firstpost.com/tech/google-restricts-gemini-ai-models-to-prevent-misuse-in-breaking-internet-encryption-14069382.html",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR1R6dG5OeHZPTDI3ZkloblFSamVOUEdqVXZQZ1JjN3l2cVZxTmhXOXcxTENMSnhGWVNiNFpQQkJoY2Z2WGRZTF9jZms4eGQyNkttY3BMeURMN3pVcEhSc1NSRkJmb2U0dUxtZ09FZk9ERUVoSVZiMENjbkVJU3pBbkZGTnA4WlF1NzNNRmlZOFZmUHlrVnFkY1N5dXdBVUlfZWlCVURiaXNiYWM"
+  ],
+  "suggested_qna": [],
+  "summary": "AI lab Google DeepMind has begun adding cryptanalysis restrictions to Gemini Carbon and Neon, targeting prompts that could break widely used encryption or weaken its underlying mathematical assumptions. The lab says the measures will also block certain work on computational complexity when it could undermine cryptography, while continuing to allow defensive security work and academic study [deepmind.google#1][reuters.com#1][techcrunch.com#1].\n\nGemini will still support code reviews, migration to post-quantum cryptography, textbook study and mathematical proof-checking, including formal verification of the Signal protocol. Google says the safeguards should affect a narrow set of requests but acknowledges that they can wrongly reject legitimate dual-use research [deepmind.google#1][siliconangle.com#1].\n\nResearchers have questioned whether restricting AI-assisted cryptography work could also hinder efforts to design stronger systems. Henry Corrigan-Gibbs, an associate professor at the University of California, Berkeley, said earlier restrictions by other AI companies had removed tools when new cryptography was urgently needed [businessinsider.com#1]. Google has not specified what action it would take against users who violate its policy [reuters.com#1].",
+  "talking_points": [
+    "Policy gap: A preview of the policy version due Jan. 5 did not yet mention cryptography when the safeguards were announced [digitaltrends.com#1].",
+    "Research dispute: Gizmodo said the AI companies had not provided convincing proof of their publicly described cryptography findings [gizmodo.com#1].",
+    "Vetted access: Cyber defenders can seek access to Google\u2019s most capable cybersecurity models through its Fairwind Program, which provides vetted security organizations early access [neowin.net#1][siliconangle.com#1].",
+    "Defender access: Google says vetted cyber defenders can work with Gemini through its Fairwind Program [siliconangle.com#1][deepmind.google#1].",
+    "Proof checking: Google says Gemini can continue generating and checking mathematical proofs, including work formally verifying the Signal messaging protocol with its AlphaProof Code framework [testingcatalog.com#1][siliconangle.com#1]."
+  ],
+  "technical_details": [
+    "Model coverage: The initial safeguards apply to Gemini 4 Carbon, released in October, and Gemini 4 Neon, introduced in November [siliconangle.com#1].",
+    "Policy framework: Google says the cryptanalysis limits align with existing prohibitions on misuse involving cyberattacks and chemical, biological, radiological or nuclear threats [testingcatalog.com#1]."
+  ],
+  "timeline": [
+    {
+      "content": "U.S. agencies urged an accelerated move to post-quantum encryption [deepmind.google#1].",
+      "date": "2 December 2026",
+      "date_iso": "2026-12-02"
+    },
+    {
+      "content": "OpenAI and Anthropic disclosed weaknesses found in tests of unreleased models [siliconangle.com#1].",
+      "date": "5 December 2026",
+      "date_iso": "2026-12-05"
+    },
+    {
+      "content": "Anthropic barred the use of Claude to improve cryptographic attacks [siliconangle.com#1].",
+      "date": "8 December 2026",
+      "date_iso": "2026-12-08"
+    },
+    {
+      "content": "Google began adding cryptanalysis safeguards to Carbon and Neon [reuters.com#1].",
+      "date": "27 December 2026",
+      "date_iso": "2026-12-27"
+    },
+    {
+      "content": "U.S. agencies urged faster migration to post-quantum encryption [testingcatalog.com#1][digitaltrends.com#1]",
+      "date": "2 December 2026",
+      "date_iso": "2026-12-02"
+    },
+    {
+      "content": "Anthropic and OpenAI disclosed separate cryptographic weaknesses found during model testing [digitaltrends.com#1][siliconangle.com#1]",
+      "date": "5 December 2026",
+      "date_iso": "2026-12-05"
+    },
+    {
+      "content": "Anthropic barred the use of Claude to improve methods for breaking cryptography [digitaltrends.com#1][siliconangle.com#1]",
+      "date": "8 December 2026",
+      "date_iso": "2026-12-08"
+    },
+    {
+      "content": "Google began deploying cryptanalysis safeguards on Gemini Carbon and Neon [techcrunch.com#1][reuters.com#1]",
+      "date": "27 December 2026",
+      "date_iso": "2026-12-27"
+    }
+  ],
+  "title": "Google adds Gemini cryptanalysis safeguards while preserving defensive work",
+  "travel_advisory": "",
+  "unique_domains": 18,
+  "url": "https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini/",
+  "user_action_items": []
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>
