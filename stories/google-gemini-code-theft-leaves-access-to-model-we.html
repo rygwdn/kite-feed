@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/kagisearch/kite-public/main/static/kite-icon.png">
+    <title>Google Gemini code theft leaves access to model weights unclear - Kite Static</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .category {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .did-you-know {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .perspective {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .qna {
+            background-color: #e7f3ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        figure.image {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure.image img {
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        .caption, figcaption.caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .credit {
+            font-style: italic;
+        }
+        .sources {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .metadata {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-size: 0.9em;
+            color: #666;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footnote-ref {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: normal;
+            font-size: 0.9em;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+        .footnote-ref:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+            text-decoration: none;
+        }
+        details {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            border: 1px solid #ddd;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://rygwdn.github.io/kite-feed/index.html" class="back-link">← Back to Feed</a>
+    
+
+
+
+
+<h1>Google Gemini code theft leaves access to model weights unclear</h1>
+
+
+
+
+<p class='category'><strong>Category:</strong> AI</p>
+
+
+
+
+<figure class='image'>
+
+<a href="https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach"><img src="https://kagiproxy.com/img/P9neiDYbqUYGMa6fBwNKUbnjTQmQzFVOeC6T4PChLm10GmzhQBg5fYr2CHlIL5ScqkZjDel8aUU7YPh_fgGMGRoG4ucRfVbdnm0TkwUd6_gK" alt="Google Gemini lettering, during the opening of Google&#39;s new Artificial Intelligence (AI) centre in Berlin, Germany, March 5, 2026. — Reuters" title="Google Gemini lettering, during the opening of Google&#39;s new Artificial Intelligence (AI) centre in Berlin, Germany, March 5, 2026. — Reuters (dawn.com)" style="max-width: 100%; height: auto;" /></a>
+
+
+<figcaption class='caption'>
+Google Gemini lettering, during the opening of Google&#39;s new Artificial Intelligence (AI) centre in Berlin, Germany, March 5, 2026. — Reuters <span class='credit'>(dawn.com)</span>
+</figcaption>
+
+</figure>
+
+
+
+
+<div class='summary'><p>Google has not said whether material stolen from its Gemini AI models included their trained model weights. One targeted model, Gemini 4 Carbon, has advanced cybersecurity capabilities <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQSFB5MzhiRUtDOEFlOGhmR25teGdZR3U1dVljZjNzRmVFWHppcFlZMWxMdm5fNnFiRjdGQUU3Q041NXJjZkktaUtXNEJpd3ViVmR5WmkweDJaUWV3UHE3X0g1Z2x5QTlSQU1TbmhIVzZNTmg0QUFsYk10cldvTjZrTkNhVFM" class="footnote-ref">[25]</a>. The attacker exploited a vulnerability involving an employee credential to enter a standalone cloud testing environment on Dec. 24 and 25 and copy code from Carbon and Gemini 4 Hydrogen <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNcHJVN3RXek1YMVRxemduUG11djU0QlNQRUE4dzRnalI4VlJJT0ljSV81REhTT0V4SkdEd3dSQzVKZVRoSzU0Vm9JbU04bUJWYUY2YW5mWThfS2hDUGRKbFd4UnplN1NaalRGWnM4cWxmdFpXMEJoOWdySGpkdG1RdzNTTTFLNjU0Z0RxclR2NncwMU9sRldSUjJWNGVFeUVLcUhFMlhQY9IBrAFBVV95cUxONUk0dUQwYkxmcXhMTlAyU0hjX1Mwd09ZMUV2VkE5a1cyWGZjZlNLSEpYb2ZMVWtPUWlDOTJLelJjUTFmWEVkUDNkT0VDbk0ydHJpajNOclZhM1RrU0lWOThYaUx3OGpRaFBQRm00UFdvcU9uR1FYcUxZcXRtSHNVRW9pQTlVNHBtcWZ0VzVyeENMZElITjdrdXNTckNXTWZCSTB0QVYzU2NubDl0" class="footnote-ref">[4]</a>.
+
+Weights encode the results of model training; security specialists say access to them could let an outsider run or adapt a model beyond the developer’s safeguards. Stolen inference software or development methods could expose valuable know-how but would not necessarily provide the same ability to reproduce a model <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3" class="footnote-ref">[3]</a><a href="https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas" class="footnote-ref">[7]</a><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a>.
+
+Google said it found no evidence of model tampering or insider involvement, and no evidence that the attacker accessed customer, user or training data or other models, including unreleased systems. It has blocked the attacker and is working with law enforcement to identify them. Google also said it has detected other attempts to access, distill or steal AI-model code <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ" class="footnote-ref">[5]</a><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a>.</p></div>
+
+
+
+
+
+
+
+<p class="sources"><strong>Primary Source:</strong> <a href="https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html">View original article</a></p>
+
+
+
+
+
+
+<blockquote><p>It could bring China closer to the US in the race to lead in AI, or allow a criminal actor to perform cyberattacks with capabilities and a scale they&#x27;ve not had before.</p>
+
+<cite>— Sella Nevo, founding director of the RAND Center on AI, Security, and Technology (Jacaranda FM (AFP))</cite>
+
+</blockquote>
+
+
+
+
+<div class='did-you-know'><p><strong>Did you know:</strong> Google made USB security keys mandatory for employee access in 2017. The following year, it told cybersecurity journalist Brian Krebs that it had seen no reported or confirmed employee account takeovers since introducing the requirement <a href="https://www.pcmag.com/news/hacker-steals-copies-of-code-from-2-recent-google-gemini-ai-models" class="footnote-ref">[16]</a>.</p></div>
+
+
+
+
+<h2>Key Points</h2><ul>
+
+<li>Crypto safeguards: On Dec. 27, Google DeepMind announced safeguards for Carbon and Neon aimed at preventing their use to break widely used cryptographic systems <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNRXl5SXhwT1FIVDJ6RXdaLWxDLXlUOXNCOXdxM0ZOVHl4dU1IclRVaTVOc2J3UlBtR3dUczAzQWxJRWFldGJHRHR3VUIydWJjdHpNWjJYbTNycVVpRlpiSzF4VWwxMzZRdWlrUnhTTVJzU2pQTTFCekJ5dEVrZDA4UHpLVlRuSlFyNE1Yd0FrcHhEcmRWWDRnbWxGcDdTWlgyZWNWZVBFemFLRWNMQ3N3Rzl4Wmk1VWRldXpzb3Rn" class="footnote-ref">[17]</a><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPaFBqZ0Q4a3RXUVdLV3RHT00xUEZpdHNhZ053eFhZcDZRQXZCQTZ5U3pPcFBtcm84RGhNOThfS1JPZk5QajlOWURNRUVEcUI1bnRSUHNUM3Q3YXl6RGNZVFQxY1pYTnR0NUtuS2pSYlJIZW1WWXdCOHE4dktYMUMxdy10ZERoaWF1QTVKcW4tM1RwSlUteENYdkcycnBtU1k" class="footnote-ref">[44]</a>.</li>
+
+<li>Carbon safeguards: Shortly before disclosing the theft, Google said it was adding safeguards to Carbon and Neon against use in breaking common cryptographic schemes <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPaFBqZ0Q4a3RXUVdLV3RHT00xUEZpdHNhZ053eFhZcDZRQXZCQTZ5U3pPcFBtcm84RGhNOThfS1JPZk5QajlOWURNRUVEcUI1bnRSUHNUM3Q3YXl6RGNZVFQxY1pYTnR0NUtuS2pSYlJIZW1WWXdCOHE4dktYMUMxdy10ZERoaWF1QTVKcW4tM1RwSlUteENYdkcycnBtU1k" class="footnote-ref">[44]</a>.</li>
+
+<li>Testing exposure: Security chief George Gerchow warned that test environments can retain broad permissions, long-lived credentials and model files. He said copies may be hard to detect unless downloads were logged <a href="https://venturebeat.com/security/an-attacker-copied-gemini-4-code-from-a-google-test-environment-here-are-3-security-checks-for-yours" class="footnote-ref">[74]</a>.</li>
+
+<li>First disclosed theft: Experts described the incident as the first disclosed theft of AI technology from a major Silicon Valley firm <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a>.</li>
+
+<li>Model access: Google described Carbon as its strongest model for cybersecurity, complex coding and scientific reasoning; it has also restricted access to some advanced models over safety concerns <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQSFB5MzhiRUtDOEFlOGhmR25teGdZR3U1dVljZjNzRmVFWHppcFlZMWxMdm5fNnFiRjdGQUU3Q041NXJjZkktaUtXNEJpd3ViVmR5WmkweDJaUWV3UHE3X0g1Z2x5QTlSQU1TbmhIVzZNTmg0QUFsYk10cldvTjZrTkNhVFM" class="footnote-ref">[25]</a><a href="https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model" class="footnote-ref">[95]</a>.</li>
+
+<li>Distillation trains one model on another model’s responses, rather than directly copying its source code <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPTzRsTm5lVkp1SndjclNLMDdsUEl2aHF6TWstaFJIN1dDQnFQSXMtbUtkVFpua3lNdHhscjV0bGhzQUFKMGhzSk1hbTdsUmVncGNvWjZTY3IxY3RkSFFETmRQUEhkVm44MENZU2RYa1gtcWJLWnJBUEhsSmdjU2NhU0pCX2VjNHBLMzVJVjNNaHpWSlA0SFMzWGZJcUZydFFJNzVEemI0NTdid0hSaW5KeHRxVQ" class="footnote-ref">[13]</a><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ" class="footnote-ref">[5]</a>.</li>
+
+<li>Hydrogen is optimized for speed and efficiency in everyday coding and agentic workflows <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a><a href="https://www.pcmag.com/news/hacker-steals-copies-of-code-from-2-recent-google-gemini-ai-models" class="footnote-ref">[16]</a>.</li>
+
+<li>Mistral incident: French AI company Mistral reported unauthorized access affecting a limited number of Vibe sandboxes created Nov. 3 and 4, with customer code and uploaded files potentially exposed; no connection to Google’s breach has been established <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOOEdPdThhRHNiS1Nqd29TY2ljR0lEYjlUczlsQkdRaEVtUUlEd0U1VV85c0pvM09ESmV4QktlWjdfMndCZkRGY0ZJYk8wOEZyNzJoc01vNGkzc1VlMlZCb2I2dnd5VVNMSlFqZEFVVXI4Z2tHbW44ZUVPakFPWlFlMGJZSXNZUGh2OXZJS0x0eFg3S2tQZ0RWaXRaaXN2WjVYakYwUkw3aw" class="footnote-ref">[10]</a><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1VS2E1Ykwxd3FzcE90NS1JbGp5a0ZteF9Fa19QVHR1TEtlWnJROTRfZEkzdzZ4Mkh2N3JRSkJRRkV2dDFaczNoSl9FVjFNemREZWRZeHJYd2dEZjU1SHlEclhrYThpcERlYWhNOEd3SlRKWlU" class="footnote-ref">[12]</a>.</li>
+
+<li>Wider cyber threat: The FBI warned that the open-source AI system Artex was being used by hackers, including those with low expertise, to target financial services, governments and other sectors <a href="https://www.bbc.co.uk/news/articles/cw3dd82971jgo" class="footnote-ref">[76]</a>.</li>
+
+<li>Attack pace: CrowdStrike reported that AI-enabled cyber intrusions surged more than 9,000% from July through November, while the average time to breach a target in 2026 fell to 27 seconds from 29 minutes in 2025 <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE5udXpNVEpGN3k1aWtLd29TNkt3OWJKM016SmZNdDV1LTlpZml0TXlyWE9PZmRubHg0eHZvTmE5TG5GWlRKMXpnUW01T3hNUUtMQnRfdl9VTnp2a0JsakZnS3dDSXlGdmJSd3dtVVMzZUtWOG5FWGJYMTBn" class="footnote-ref">[20]</a>.</li>
+
+<li>Separate incident: French AI developer Mistral disclosed a separate incident involving testing environments days before Google’s announcement. The incidents have not been shown to be connected <a href="https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach" class="footnote-ref">[59]</a><a href="https://indianexpress.com/article/technology/tech-news-technology/google-breach-gemini-ai-models-what-hackers-stole-11026557/" class="footnote-ref">[54]</a>.</li>
+
+<li>Market reaction: Alphabet shares fell nearly 2% before trimming losses; cybersecurity firms CrowdStrike and Palo Alto Networks rose about 1.5% on Tuesday <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNcHJVN3RXek1YMVRxemduUG11djU0QlNQRUE4dzRnalI4VlJJT0ljSV81REhTT0V4SkdEd3dSQzVKZVRoSzU0Vm9JbU04bUJWYUY2YW5mWThfS2hDUGRKbFd4UnplN1NaalRGWnM4cWxmdFpXMEJoOWdySGpkdG1RdzNTTTFLNjU0Z0RxclR2NncwMU9sRldSUjJWNGVFeUVLcUhFMlhQY9IBrAFBVV95cUxONUk0dUQwYkxmcXhMTlAyU0hjX1Mwd09ZMUV2VkE5a1cyWGZjZlNLSEpYb2ZMVWtPUWlDOTJLelJjUTFmWEVkUDNkT0VDbk0ydHJpajNOclZhM1RrU0lWOThYaUx3OGpRaFBQRm00UFdvcU9uR1FYcUxZcXRtSHNVRW9pQTlVNHBtcWZ0VzVyeENMZElITjdrdXNTckNXTWZCSTB0QVYzU2NubDl0" class="footnote-ref">[4]</a>.</li>
+
+</ul>
+
+
+
+
+<h2>Perspectives</h2>
+
+
+<div class='perspective'><p>Google: Google said frontier AI developers need collective defense and pledged to share threat intelligence, coordinate with partners, restrict misuse and strengthen its safeguards <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ" class="footnote-ref">[5]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ">The Hacker News</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Helen Toner, former OpenAI board member: Toner warned that stolen weights could enable use of the model without safeguards for dangerous applications, including biological-weapons research <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3" class="footnote-ref">[3]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3">Al Jazeera</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>John Watters, head of cybersecurity startup iCOUNTER: Watters warned that if the attacker obtained model weights, they could run a model without its safeguards, potentially enabling criminal use.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://www.business-standard.com/world-news/google-ai-breach-stokes-fears-of-stolen-code-used-as-cyberattacks-126123000139_1.html">Business Standard</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Evan Peña, chief offensive security officer at Armadin: Peña said companies should treat frontier AI labs as top-tier intelligence targets, warning that a complete model could help find vulnerabilities in other products at scale.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://www.business-standard.com/world-news/google-ai-breach-stokes-fears-of-stolen-code-used-as-cyberattacks-126123000139_1.html">Business Standard</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Google: Google said it had seen repeated attempts to access, distill or exfiltrate AI model code and called for companies to share threat intelligence and coordinate defenses <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ" class="footnote-ref">[5]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html">The Hacker News</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Helen Toner, former OpenAI board member: Toner urged Google to clarify whether model weights were taken, warning that their theft could make it possible to use the models without safeguards for dangerous purposes, including biological-weapons research <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3" class="footnote-ref">[3]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3">Al Jazeera</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Bill Howe, co-founder of the Center for Responsible AI Systems and Experiences at the University of Washington: Howe urged a standing independent committee, backed by law, to investigate AI-security incidents quickly <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3" class="footnote-ref">[3]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3">Al Jazeera</a>
+
+
+</p>
+
+</div>
+
+
+
+<div class='perspective'><p>Toby Walsh, artificial-intelligence expert at the University of New South Wales: Walsh questioned why AI companies train models on knowledge about biological weapons and argued that security should include stronger protection for sensitive code, such as hardware keys or air-gapped systems <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3" class="footnote-ref">[3]</a>.</p>
+
+<p><strong>Sources:</strong>
+
+
+<a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3">Al Jazeera</a>
+
+
+</p>
+
+</div>
+
+
+
+
+
+
+<h2>Timeline</h2><ul>
+
+
+<li><strong>March 2023:</strong> Meta LLaMA model weights appeared online after restricted researcher sharing <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTzNxbzZ2YksxYk5HalR4V08xU0dEZVdDWEhDZEQ1UV8xTXN6aThtekZ1Rm1vSEtaTTZwaDNrQW5rMWtvRVhKSTR5T3h1cVdHemg3T1VTUlBoMlphZWxqaVg1V01faFhFWDh1ZjhqempUYWpTZ1kwQmR0WnIwMEYzcTQ2ck9zNU0yWXRQZno3VnYzeTZTakh0OEh6VWhFX1Fab05qN1ZJM094MjBURl8yUHU0ekRmUDNOMjRj" class="footnote-ref">[22]</a></li>
+
+
+
+<li><strong>29 January 2026:</strong> A jury convicted former Google engineer Linwei Ding of trade-secret theft <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTzNxbzZ2YksxYk5HalR4V08xU0dEZVdDWEhDZEQ1UV8xTXN6aThtekZ1Rm1vSEtaTTZwaDNrQW5rMWtvRVhKSTR5T3h1cVdHemg3T1VTUlBoMlphZWxqaVg1V01faFhFWDh1ZjhqempUYWpTZ1kwQmR0WnIwMEYzcTQ2ck9zNU0yWXRQZno3VnYzeTZTakh0OEh6VWhFX1Fab05qN1ZJM094MjBURl8yUHU0ekRmUDNOMjRj" class="footnote-ref">[22]</a></li>
+
+
+
+<li><strong>August 2026:</strong> A judge overturned Ding’s espionage convictions; trade-secret convictions remained <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOSFVHSWZ1LVpVNXlYZDlDZzVWN0ZDWnM4NEtEQm9ZM2pMaVYwcXZTZlUtMDEyUUgxa2twWWRDX0dxSlZIUTJLRmhRNnl4dkJtYjZvTUdnUUYybzV4S1ctR2pTZXZFZllQcW9RLThfZHBScGJYdmlrdF9ObUNQdDhOSkFlamx4RS1oWDZUaWhfZmRkdHdsdXk4aGNkWXQ5b2lRYzg0U2tRckNNU21DT1U4" class="footnote-ref">[26]</a></li>
+
+
+
+<li><strong>24 December 2026:</strong> Intruder began accessing Google’s Gemini testing environment using employee credentials <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a></li>
+
+
+
+<li><strong>27 December 2026:</strong> Google DeepMind announced cryptography safeguards for Carbon and Neon <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNRXl5SXhwT1FIVDJ6RXdaLWxDLXlUOXNCOXdxM0ZOVHl4dU1IclRVaTVOc2J3UlBtR3dUczAzQWxJRWFldGJHRHR3VUIydWJjdHpNWjJYbTNycVVpRlpiSzF4VWwxMzZRdWlrUnhTTVJzU2pQTTFCekJ5dEVrZDA4UHpLVlRuSlFyNE1Yd0FrcHhEcmRWWDRnbWxGcDdTWlgyZWNWZVBFemFLRWNMQ3N3Rzl4Wmk1VWRldXpzb3Rn" class="footnote-ref">[17]</a></li>
+
+
+
+<li><strong>29 December 2026:</strong> Google disclosed the code theft and said law enforcement was investigating <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNcHJVN3RXek1YMVRxemduUG11djU0QlNQRUE4dzRnalI4VlJJT0ljSV81REhTT0V4SkdEd3dSQzVKZVRoSzU0Vm9JbU04bUJWYUY2YW5mWThfS2hDUGRKbFd4UnplN1NaalRGWnM4cWxmdFpXMEJoOWdySGpkdG1RdzNTTTFLNjU0Z0RxclR2NncwMU9sRldSUjJWNGVFeUVLcUhFMlhQY9IBrAFBVV95cUxONUk0dUQwYkxmcXhMTlAyU0hjX1Mwd09ZMUV2VkE5a1cyWGZjZlNLSEpYb2ZMVWtPUWlDOTJLelJjUTFmWEVkUDNkT0VDbk0ydHJpajNOclZhM1RrU0lWOThYaUx3OGpRaFBQRm00UFdvcU9uR1FYcUxZcXRtSHNVRW9pQTlVNHBtcWZ0VzVyeENMZElITjdrdXNTckNXTWZCSTB0QVYzU2NubDl0" class="footnote-ref">[4]</a></li>
+
+
+
+<li><strong>February 2026:</strong> Google reported increased attempts to extract model reasoning capabilities <a href="https://www.firstpost.com/tech/google-gemini-model-code-theft-cyber-intrusion-ai-security-14069800.html" class="footnote-ref">[34]</a></li>
+
+
+
+<li><strong>28 October 2026:</strong> Google announced Gemini 4 Carbon, later targeted in the intrusion <a href="https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/" class="footnote-ref">[70]</a></li>
+
+
+
+<li><strong>24 December 2026:</strong> Intrusion began in a standalone cloud testing environment <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNcENHTUlIOU5ObTFONVR4MVV3X3lKaF81Vk53Yi1vYm5oQk81Z295SjltMDJUaEZ0ZlU4Y1lZenhkQTZEbFVRNGhDRmVBb0FJbUNKVFdTUkd5M3ZrcnNva0VMaDFFMXAtQkNBY2V6c0xsT3JjUS0wVzhEaVhHQXhUcWpyXzE2ZlJHelRXUDBQdWkzQms5SUM4YWZHdmVHaWJ0UXZpN0hqWTFBUk1zOWN3" class="footnote-ref">[11]</a></li>
+
+
+
+<li><strong>25 December 2026:</strong> The intrusion occurred on December 24 and 25 <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ" class="footnote-ref">[5]</a></li>
+
+
+
+<li><strong>29 December 2026:</strong> Google publicly disclosed the theft and said law enforcement was investigating <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPV0J5ZjQ3T3puRkJtYlNuYVBMVU4xY0hxdjBDX1E5ZWNrbGxibFg5ckVhMGctVUpUZW1TMXhfQjRhdEtSRmVZcG5yLTBLX1VNbHNmMTVTVndadmpSeWtHSkJCYVNkWWt0aFM5RWg4R1I0THNtRjgzbjY0NkZMcU9zVHktSkxwcTRfTlh6VDVGUGxHNDJjWlFERFctTk5uQU0xS1c4NjhSY0xzVGtEaFlVV3pyVWdNb19rSnk5a01Xd00" class="footnote-ref">[6]</a></li>
+
+
+
+<li><strong>February 2026:</strong> Google documented a model-extraction campaign using over 100,000 prompts <a href="https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model" class="footnote-ref">[95]</a></li>
+
+
+
+<li><strong>September 2026:</strong> Anthropic said an attacker unsuccessfully targeted AI companies’ pre-release models <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5JM3ZvZnpRQUp4U3pZcVFlVWdDRXZLelVyWUFNMTBJQWRhR2xmckRPTmFkVDF2SVh3OTB6U08zb0IzRHU5RDBsRDk5a1M0T2RQWjI2eHJJMGdRMTdMTFZDeUxuRTZtTWgyUy1kVFNGTWRzQ2s" class="footnote-ref">[2]</a></li>
+
+
+
+<li><strong>24 December 2026:</strong> Intruder accessed the Gemini testing environment using an employee credential vulnerability <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a></li>
+
+
+
+<li><strong>27 December 2026:</strong> Google DeepMind announced new safeguards for Carbon and Neon against encryption-breaking use <a href="https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model" class="footnote-ref">[95]</a></li>
+
+
+
+<li><strong>29 December 2026:</strong> Alphabet disclosed the theft and Google began working with law enforcement <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNcHJVN3RXek1YMVRxemduUG11djU0QlNQRUE4dzRnalI4VlJJT0ljSV81REhTT0V4SkdEd3dSQzVKZVRoSzU0Vm9JbU04bUJWYUY2YW5mWThfS2hDUGRKbFd4UnplN1NaalRGWnM4cWxmdFpXMEJoOWdySGpkdG1RdzNTTTFLNjU0Z0RxclR2NncwMU9sRldSUjJWNGVFeUVLcUhFMlhQY9IBrAFBVV95cUxONUk0dUQwYkxmcXhMTlAyU0hjX1Mwd09ZMUV2VkE5a1cyWGZjZlNLSEpYb2ZMVWtPUWlDOTJLelJjUTFmWEVkUDNkT0VDbk0ydHJpajNOclZhM1RrU0lWOThYaUx3OGpRaFBQRm00UFdvcU9uR1FYcUxZcXRtSHNVRW9pQTlVNHBtcWZ0VzVyeENMZElITjdrdXNTckNXTWZCSTB0QVYzU2NubDl0" class="footnote-ref">[4]</a><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a></li>
+
+
+
+<li><strong>February 2027:</strong> Google, OpenAI and Anthropic executives are scheduled to testify before Congress <a href="https://www.bbc.co.uk/news/articles/cw3dd82971jgo" class="footnote-ref">[76]</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Historical Background</h2><p>Meta initially shared LLaMA with approved researchers under a noncommercial license. Download instructions for the full model later circulated through 4chan and GitHub; the source of the leak was never confirmed, and Meta said it would share the model only with selected researchers afterward <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTzNxbzZ2YksxYk5HalR4V08xU0dEZVdDWEhDZEQ1UV8xTXN6aThtekZ1Rm1vSEtaTTZwaDNrQW5rMWtvRVhKSTR5T3h1cVdHemg3T1VTUlBoMlphZWxqaVg1V01faFhFWDh1ZjhqempUYWpTZ1kwQmR0WnIwMEYzcTQ2ck9zNU0yWXRQZno3VnYzeTZTakh0OEh6VWhFX1Fab05qN1ZJM094MjBURl8yUHU0ekRmUDNOMjRj" class="footnote-ref">[22]</a>. In a separate Google case, former engineer Linwei Ding uploaded more than 2,000 pages about the company’s AI data-center hardware and software, including TPU and GPU systems, to a personal cloud account <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTzNxbzZ2YksxYk5HalR4V08xU0dEZVdDWEhDZEQ1UV8xTXN6aThtekZ1Rm1vSEtaTTZwaDNrQW5rMWtvRVhKSTR5T3h1cVdHemg3T1VTUlBoMlphZWxqaVg1V01faFhFWDh1ZjhqempUYWpTZ1kwQmR0WnIwMEYzcTQ2ck9zNU0yWXRQZno3VnYzeTZTakh0OEh6VWhFX1Fab05qN1ZJM094MjBURl8yUHU0ekRmUDNOMjRj" class="footnote-ref">[22]</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Business Angle</h2>
+<ul><li>The targeted models had been released only weeks earlier, and Reuters reported that stolen material could help a competitor match or leapfrog Google’s development <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy" class="footnote-ref">[9]</a>.</li></ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2>Q&A</h2>
+
+
+<div class='qna'><p><strong>Q:</strong> What kind of AI rules are lawmakers seeking?</p>
+
+<p><strong>A:</strong> The House Energy and Commerce Committee’s incoming chairman, Frank Pallone, said lawmakers are ready to establish strong, enforceable guardrails for AI <a href="https://www.bbc.co.uk/news/articles/cw3dd82971jgo" class="footnote-ref">[76]</a>.</p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<p><strong>Additional Sources:</strong></p><ul>
+
+
+<li><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOUVFkMkV0NmJ5V2RMU3N1S2RQSktXWE1PX2tMSlUzbWlLRXMxWHNRZ0VJbjFrZ004c3dCTzlJSk1wRjJpSkhnM2dCeTh4cGY4VGVCSlhqZ0htLXV4bXFaOXdUa1R1UHpacUQtM0s2b1g0VmNZbnVVaTJFeE1sODJKQWJ2dWYyZDNVRjIyZmJmTDVfMEh1">https://news.google.com/rss/articles/CBMilAFBVV95cUxOUVFkMkV0NmJ5V2RMU3N1S2RQSktXWE1PX2tMSlUzbWlLRXMxWHNRZ0VJbjFrZ004c3dCTzlJSk1wRjJpSkhnM2dCeTh4cGY4VGVCSlhqZ0htLXV4bXFaOXdUa1R1UHpacUQtM0s2b1g0VmNZbnVVaTJFeE1sODJKQWJ2dWYyZDNVRjIyZmJmTDVfMEh1</a></li>
+
+
+
+<li><a href="https://insiderpaper.com/google-hit-by-christmas-cyberattack-hacker-steals-code-from-two-gemini-ai-models/">https://insiderpaper.com/google-hit-by-christmas-cyberattack-hacker-steals-code-from-two-gemini-ai-models/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOOEdPdThhRHNiS1Nqd29TY2ljR0lEYjlUczlsQkdRaEVtUUlEd0U1VV85c0pvM09ESmV4QktlWjdfMndCZkRGY0ZJYk8wOEZyNzJoc01vNGkzc1VlMlZCb2I2dnd5VVNMSlFqZEFVVXI4Z2tHbW44ZUVPakFPWlFlMGJZSXNZUGh2OXZJS0x0eFg3S2tQZ0RWaXRaaXN2WjVYakYwUkw3aw">https://news.google.com/rss/articles/CBMipwFBVV95cUxOOEdPdThhRHNiS1Nqd29TY2ljR0lEYjlUczlsQkdRaEVtUUlEd0U1VV85c0pvM09ESmV4QktlWjdfMndCZkRGY0ZJYk8wOEZyNzJoc01vNGkzc1VlMlZCb2I2dnd5VVNMSlFqZEFVVXI4Z2tHbW44ZUVPakFPWlFlMGJZSXNZUGh2OXZJS0x0eFg3S2tQZ0RWaXRaaXN2WjVYakYwUkw3aw</a></li>
+
+
+
+<li><a href="https://www.androidauthority.com/google-gemini-4-hydrogen-carbon-code-stolen-3750838/">https://www.androidauthority.com/google-gemini-4-hydrogen-carbon-code-stolen-3750838/</a></li>
+
+
+
+<li><a href="https://nairametrics.com/2026/12/30/google-suffers-security-breach-as-hacker-steals-gemini-ai-code-amid-rising-cyberattacks/">https://nairametrics.com/2026/12/30/google-suffers-security-breach-as-hacker-steals-gemini-ai-code-amid-rising-cyberattacks/</a></li>
+
+
+
+<li><a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/">https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE9zamJWbGZoci03STZSYzFLbnh0b0d3bFlaeDRITDZQX2ZuemtSZjdrLVNCVWVnOXJUbDBSNGhjcWpTd3pEZWkzNHlIRmluVWFjeDZ3emR2QQ">https://news.google.com/rss/articles/CBMiV0FVX3lxTE9zamJWbGZoci03STZSYzFLbnh0b0d3bFlaeDRITDZQX2ZuemtSZjdrLVNCVWVnOXJUbDBSNGhjcWpTd3pEZWkzNHlIRmluVWFjeDZ3emR2QQ</a></li>
+
+
+
+<li><a href="https://gizmodo.com/two-of-googles-most-powerful-ai-models-were-hacked-over-christmas-2000858369">https://gizmodo.com/two-of-googles-most-powerful-ai-models-were-hacked-over-christmas-2000858369</a></li>
+
+
+
+<li><a href="https://www.techjuice.pk/gemini-code-theft-carbon-hydrogen-weights/">https://www.techjuice.pk/gemini-code-theft-carbon-hydrogen-weights/</a></li>
+
+
+
+<li><a href="https://www.digitaltrends.com/computing/google-confirms-a-holiday-break-in-hacker-manages-to-steal-code-for-two-gemini-ai-models/">https://www.digitaltrends.com/computing/google-confirms-a-holiday-break-in-hacker-manages-to-steal-code-for-two-gemini-ai-models/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQQkJrYVlPQUNjR2l2NDhIZUxTczhzT1VfdVBPbmVDWXUxMHROQndDQTdkOTFILUctSTlRckc2YVZlOUVPMWtDMERXSmdvOWZyVFlQMlNWN1RZN3ViMnZHRzhFSl8tbGNNUjFtekFHalJZMmoxUzVKNjEyUUh1REJzYmFGOV9saGdQMG96MFlPU2xoSnk2SGc4VEJQVDd0bm1tY2FfTEJTYzBScXg2WTBrVA">https://news.google.com/rss/articles/CBMisAFBVV95cUxQQkJrYVlPQUNjR2l2NDhIZUxTczhzT1VfdVBPbmVDWXUxMHROQndDQTdkOTFILUctSTlRckc2YVZlOUVPMWtDMERXSmdvOWZyVFlQMlNWN1RZN3ViMnZHRzhFSl8tbGNNUjFtekFHalJZMmoxUzVKNjEyUUh1REJzYmFGOV9saGdQMG96MFlPU2xoSnk2SGc4VEJQVDd0bm1tY2FfTEJTYzBScXg2WTBrVA</a></li>
+
+
+
+<li><a href="https://www.bbc.co.uk/news/articles/cw3dd82971jgo">https://www.bbc.co.uk/news/articles/cw3dd82971jgo</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNcHJVN3RXek1YMVRxemduUG11djU0QlNQRUE4dzRnalI4VlJJT0ljSV81REhTT0V4SkdEd3dSQzVKZVRoSzU0Vm9JbU04bUJWYUY2YW5mWThfS2hDUGRKbFd4UnplN1NaalRGWnM4cWxmdFpXMEJoOWdySGpkdG1RdzNTTTFLNjU0Z0RxclR2NncwMU9sRldSUjJWNGVFeUVLcUhFMlhQY9IBrAFBVV95cUxONUk0dUQwYkxmcXhMTlAyU0hjX1Mwd09ZMUV2VkE5a1cyWGZjZlNLSEpYb2ZMVWtPUWlDOTJLelJjUTFmWEVkUDNkT0VDbk0ydHJpajNOclZhM1RrU0lWOThYaUx3OGpRaFBQRm00UFdvcU9uR1FYcUxZcXRtSHNVRW9pQTlVNHBtcWZ0VzVyeENMZElITjdrdXNTckNXTWZCSTB0QVYzU2NubDl0">https://news.google.com/rss/articles/CBMipwFBVV95cUxNcHJVN3RXek1YMVRxemduUG11djU0QlNQRUE4dzRnalI4VlJJT0ljSV81REhTT0V4SkdEd3dSQzVKZVRoSzU0Vm9JbU04bUJWYUY2YW5mWThfS2hDUGRKbFd4UnplN1NaalRGWnM4cWxmdFpXMEJoOWdySGpkdG1RdzNTTTFLNjU0Z0RxclR2NncwMU9sRldSUjJWNGVFeUVLcUhFMlhQY9IBrAFBVV95cUxONUk0dUQwYkxmcXhMTlAyU0hjX1Mwd09ZMUV2VkE5a1cyWGZjZlNLSEpYb2ZMVWtPUWlDOTJLelJjUTFmWEVkUDNkT0VDbk0ydHJpajNOclZhM1RrU0lWOThYaUx3OGpRaFBQRm00UFdvcU9uR1FYcUxZcXRtSHNVRW9pQTlVNHBtcWZ0VzVyeENMZElITjdrdXNTckNXTWZCSTB0QVYzU2NubDl0</a></li>
+
+
+
+<li><a href="https://english.aawsat.com/node/5358219">https://english.aawsat.com/node/5358219</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ">https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ</a></li>
+
+
+
+<li><a href="https://timesofoman.com//article/181010-google-confirms-theft-of-code-from-two-gemini-ai-models-in-cyberattack-no-customer-data-accessed">https://timesofoman.com//article/181010-google-confirms-theft-of-code-from-two-gemini-ai-models-in-cyberattack-no-customer-data-accessed</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxOb0dmX2puWUItTGx2aDZhUms1LVVWN0N5d29naWx6YXFabGx1VlptaDBKNDd2bFVlMUc3Z0VBRE5WRWhwSFBacnFVYVdfQ0ZJc01Zd2h5RDZuOE9WMmtZWmFrZUs3Q2JNTU82WXZqMnEydVljR240NTlLVTdGWmIzajZQZHVrLXlQbTIwM3Nn">https://news.google.com/rss/articles/CBMijgFBVV95cUxOb0dmX2puWUItTGx2aDZhUms1LVVWN0N5d29naWx6YXFabGx1VlptaDBKNDd2bFVlMUc3Z0VBRE5WRWhwSFBacnFVYVdfQ0ZJc01Zd2h5RDZuOE9WMmtZWmFrZUs3Q2JNTU82WXZqMnEydVljR240NTlLVTdGWmIzajZQZHVrLXlQbTIwM3Nn</a></li>
+
+
+
+<li><a href="https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/">https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE03TXVwM3VPLVZpYkVoclRnNWxxMzlTVkIwdDEzRVNVZ2dqaGZfQXlsMzh6bEJHUWNuYU1BdEZ1UDFZZFMwMUcwN1c3TmR0QzhTQXhWa1JDNHdFX1E">https://news.google.com/rss/articles/CBMiW0FVX3lxTE03TXVwM3VPLVZpYkVoclRnNWxxMzlTVkIwdDEzRVNVZ2dqaGZfQXlsMzh6bEJHUWNuYU1BdEZ1UDFZZFMwMUcwN1c3TmR0QzhTQXhWa1JDNHdFX1E</a></li>
+
+
+
+<li><a href="https://futurism.com/artificial-intelligence/google-hacker-stole-ai-models">https://futurism.com/artificial-intelligence/google-hacker-stole-ai-models</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE">https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE</a></li>
+
+
+
+<li><a href="https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/">https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxPWEtSMVFUYk9QdXhxLXNCaDN1RUYyVnFQOFNoSlNWTGxFRC1vR1JmTF9JTXdORk4xek9oajlOXzV4U2NPSXdacDRTT0NzRXB3WFVLcTZnbWdDdmZ1MlVYZVVQdE5tdWlXYU5CU2lSa0U0YUFMQnNodFV6UzRPeHhqblRjOGZSdVNJNkhpSWQwd0Y">https://news.google.com/rss/articles/CBMikAFBVV95cUxPWEtSMVFUYk9QdXhxLXNCaDN1RUYyVnFQOFNoSlNWTGxFRC1vR1JmTF9JTXdORk4xek9oajlOXzV4U2NPSXdacDRTT0NzRXB3WFVLcTZnbWdDdmZ1MlVYZVVQdE5tdWlXYU5CU2lSa0U0YUFMQnNodFV6UzRPeHhqblRjOGZSdVNJNkhpSWQwd0Y</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNRXl5SXhwT1FIVDJ6RXdaLWxDLXlUOXNCOXdxM0ZOVHl4dU1IclRVaTVOc2J3UlBtR3dUczAzQWxJRWFldGJHRHR3VUIydWJjdHpNWjJYbTNycVVpRlpiSzF4VWwxMzZRdWlrUnhTTVJzU2pQTTFCekJ5dEVrZDA4UHpLVlRuSlFyNE1Yd0FrcHhEcmRWWDRnbWxGcDdTWlgyZWNWZVBFemFLRWNMQ3N3Rzl4Wmk1VWRldXpzb3Rn">https://news.google.com/rss/articles/CBMivgFBVV95cUxNRXl5SXhwT1FIVDJ6RXdaLWxDLXlUOXNCOXdxM0ZOVHl4dU1IclRVaTVOc2J3UlBtR3dUczAzQWxJRWFldGJHRHR3VUIydWJjdHpNWjJYbTNycVVpRlpiSzF4VWwxMzZRdWlrUnhTTVJzU2pQTTFCekJ5dEVrZDA4UHpLVlRuSlFyNE1Yd0FrcHhEcmRWWDRnbWxGcDdTWlgyZWNWZVBFemFLRWNMQ3N3Rzl4Wmk1VWRldXpzb3Rn</a></li>
+
+
+
+<li><a href="https://tech.slashdot.org/story/26/12/29/1624237/google-confirms-hacker-stole-code-from-two-gemini-4-ai-models">https://tech.slashdot.org/story/26/12/29/1624237/google-confirms-hacker-stole-code-from-two-gemini-4-ai-models</a></li>
+
+
+
+<li><a href="https://appleinsider.com/articles/26/12/29/google-gemini-models-stolen-in-major-ai-code-breach">https://appleinsider.com/articles/26/12/29/google-gemini-models-stolen-in-major-ai-code-breach</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxOV3Q4OXBnbEs0TVlJUG1JekI5ZDhIeTk0T1NQRjR1NXJ5Y195R1FwUVlpeWJEaVptbTA5ZURpbWd6a3VZbHgteUpoOFIwWThDWkJMdjRZbHZpUWx3ZGtEcW51aW5FYS1aVDRxSlUwZWpfTUtYVGpRUG1MUDRiMDZMdjA2TXpDZUFCYm8xbWcwUkVsWFJrdzdQRlZQLVJGSkU3MkpvbzF5cmI">https://news.google.com/rss/articles/CBMiqAFBVV95cUxOV3Q4OXBnbEs0TVlJUG1JekI5ZDhIeTk0T1NQRjR1NXJ5Y195R1FwUVlpeWJEaVptbTA5ZURpbWd6a3VZbHgteUpoOFIwWThDWkJMdjRZbHZpUWx3ZGtEcW51aW5FYS1aVDRxSlUwZWpfTUtYVGpRUG1MUDRiMDZMdjA2TXpDZUFCYm8xbWcwUkVsWFJrdzdQRlZQLVJGSkU3MkpvbzF5cmI</a></li>
+
+
+
+<li><a href="https://indianexpress.com/article/technology/tech-news-technology/google-breach-gemini-ai-models-what-hackers-stole-11026557/">https://indianexpress.com/article/technology/tech-news-technology/google-breach-gemini-ai-models-what-hackers-stole-11026557/</a></li>
+
+
+
+<li><a href="https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece">https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece</a></li>
+
+
+
+<li><a href="https://www.deccanchronicle.com/artificial-intelligence/google-faces-cyberattack-as-code-of-two-gemini-ai-models-is-stolen-2018597">https://www.deccanchronicle.com/artificial-intelligence/google-faces-cyberattack-as-code-of-two-gemini-ai-models-is-stolen-2018597</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNZ0p4T2hDekUzOG1mTXNQUVhDMkpKVWtrY2hZM3U5bUdnRl9PSG9GTHpaQmlTY1FhY0lxRHpILVdENGhISTZlay10WVRXS2hmWEZmc0dvQUZ5bmNSREE5LWl1SjJpWDdnd1BfQTlhRl9CRm50TFY5VndhUng0TE0zcWphc2JWNzNLb2h2a1V3enFoWHpxM2lhRzQ0b0VzVUVzNW5rWS1QdXRSZHh4">https://news.google.com/rss/articles/CBMirAFBVV95cUxNZ0p4T2hDekUzOG1mTXNQUVhDMkpKVWtrY2hZM3U5bUdnRl9PSG9GTHpaQmlTY1FhY0lxRHpILVdENGhISTZlay10WVRXS2hmWEZmc0dvQUZ5bmNSREE5LWl1SjJpWDdnd1BfQTlhRl9CRm50TFY5VndhUng0TE0zcWphc2JWNzNLb2h2a1V3enFoWHpxM2lhRzQ0b0VzVUVzNW5rWS1QdXRSZHh4</a></li>
+
+
+
+<li><a href="https://tribune.com.pk/story/2648017/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach">https://tribune.com.pk/story/2648017/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQV1BzZFp4MFl6NFlsbUZHMTZXM2FSZVNSTEhYOV9sM1IwTW9mdnpRMkZzaml0bWhkanIzSHEzT05VNHNQTUdjWE9PR1RzWjdxOXpJNDZjbXJRMEd5aE5oSkFYOV9TTFRQZHhYT0MxMHBvUl9HR0RENElaUlg0b3prdHpubVpTRWF4MUpHUXJZeFcxUQ">https://news.google.com/rss/articles/CBMikgFBVV95cUxQV1BzZFp4MFl6NFlsbUZHMTZXM2FSZVNSTEhYOV9sM1IwTW9mdnpRMkZzaml0bWhkanIzSHEzT05VNHNQTUdjWE9PR1RzWjdxOXpJNDZjbXJRMEd5aE5oSkFYOV9TTFRQZHhYT0MxMHBvUl9HR0RENElaUlg0b3prdHpubVpTRWF4MUpHUXJZeFcxUQ</a></li>
+
+
+
+<li><a href="https://www.techmeme.com/261229/p22#a261229p22">https://www.techmeme.com/261229/p22#a261229p22</a></li>
+
+
+
+<li><a href="https://www.pcmag.com/news/hacker-steals-copies-of-code-from-2-recent-google-gemini-ai-models">https://www.pcmag.com/news/hacker-steals-copies-of-code-from-2-recent-google-gemini-ai-models</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy">https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy</a></li>
+
+
+
+<li><a href="https://punchng.com/google-confirms-theft-of-code-from-two-gemini-ai-models/">https://punchng.com/google-confirms-theft-of-code-from-two-gemini-ai-models/</a></li>
+
+
+
+<li><a href="https://mobilesyrup.com/2026/12/29/google-hacker-stole-gemini-code-data-breach/">https://mobilesyrup.com/2026/12/29/google-hacker-stole-gemini-code-data-breach/</a></li>
+
+
+
+<li><a href="https://digitechbytes.com/technology-news-gadgets/the-grinch-gemini-and-the-question-of-ai-weights/">https://digitechbytes.com/technology-news-gadgets/the-grinch-gemini-and-the-question-of-ai-weights/</a></li>
+
+
+
+<li><a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html">https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1VS2E1Ykwxd3FzcE90NS1JbGp5a0ZteF9Fa19QVHR1TEtlWnJROTRfZEkzdzZ4Mkh2N3JRSkJRRkV2dDFaczNoSl9FVjFNemREZWRZeHJYd2dEZjU1SHlEclhrYThpcERlYWhNOEd3SlRKWlU">https://news.google.com/rss/articles/CBMic0FVX3lxTE1VS2E1Ykwxd3FzcE90NS1JbGp5a0ZteF9Fa19QVHR1TEtlWnJROTRfZEkzdzZ4Mkh2N3JRSkJRRkV2dDFaczNoSl9FVjFNemREZWRZeHJYd2dEZjU1SHlEclhrYThpcERlYWhNOEd3SlRKWlU</a></li>
+
+
+
+<li><a href="https://www.hurriyetdailynews.com/google-says-hacker-accessed-code-from-two-ai-models-231182">https://www.hurriyetdailynews.com/google-says-hacker-accessed-code-from-two-ai-models-231182</a></li>
+
+
+
+<li><a href="https://news.abplive.com/technology/google-confirms-cyberattack-on-gemini-models-says-hacker-copied-ai-code-1882238">https://news.abplive.com/technology/google-confirms-cyberattack-on-gemini-models-says-hacker-copied-ai-code-1882238</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3">https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3</a></li>
+
+
+
+<li><a href="https://www.business-standard.com/world-news/google-reports-cyber-intrusion-hacker-copies-code-from-2-gemini-ai-models-126122901372_1.html">https://www.business-standard.com/world-news/google-reports-cyber-intrusion-hacker-copies-code-from-2-gemini-ai-models-126122901372_1.html</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOVFJvbzFjZXVjSDVLUU9FSHVyd2RyOHZiN2x0ZXRfR2xMZ2pFYk5ueWthck9XMDI4Zi1tbmhnbE1uMVFsYXNCUFl2UDhRNmVhbFFpVXYzV2JKRWViMlhnUHBWWkNwbHRST1ItUzR6WkVwQ0dHdzIzUS1vbXRma044Z2VmOWZDallDVVhVM0FyeURDOHhKUUdnOUdCTE9hZGdhOUg5bWV6ZjJjT2RWSmc">https://news.google.com/rss/articles/CBMirgFBVV95cUxOVFJvbzFjZXVjSDVLUU9FSHVyd2RyOHZiN2x0ZXRfR2xMZ2pFYk5ueWthck9XMDI4Zi1tbmhnbE1uMVFsYXNCUFl2UDhRNmVhbFFpVXYzV2JKRWViMlhnUHBWWkNwbHRST1ItUzR6WkVwQ0dHdzIzUS1vbXRma044Z2VmOWZDallDVVhVM0FyeURDOHhKUUdnOUdCTE9hZGdhOUg5bWV6ZjJjT2RWSmc</a></li>
+
+
+
+<li><a href="https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach">https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPV0J5ZjQ3T3puRkJtYlNuYVBMVU4xY0hxdjBDX1E5ZWNrbGxibFg5ckVhMGctVUpUZW1TMXhfQjRhdEtSRmVZcG5yLTBLX1VNbHNmMTVTVndadmpSeWtHSkJCYVNkWWt0aFM5RWg4R1I0THNtRjgzbjY0NkZMcU9zVHktSkxwcTRfTlh6VDVGUGxHNDJjWlFERFctTk5uQU0xS1c4NjhSY0xzVGtEaFlVV3pyVWdNb19rSnk5a01Xd00">https://news.google.com/rss/articles/CBMiwAFBVV95cUxPV0J5ZjQ3T3puRkJtYlNuYVBMVU4xY0hxdjBDX1E5ZWNrbGxibFg5ckVhMGctVUpUZW1TMXhfQjRhdEtSRmVZcG5yLTBLX1VNbHNmMTVTVndadmpSeWtHSkJCYVNkWWt0aFM5RWg4R1I0THNtRjgzbjY0NkZMcU9zVHktSkxwcTRfTlh6VDVGUGxHNDJjWlFERFctTk5uQU0xS1c4NjhSY0xzVGtEaFlVV3pyVWdNb19rSnk5a01Xd00</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPaFBqZ0Q4a3RXUVdLV3RHT00xUEZpdHNhZ053eFhZcDZRQXZCQTZ5U3pPcFBtcm84RGhNOThfS1JPZk5QajlOWURNRUVEcUI1bnRSUHNUM3Q3YXl6RGNZVFQxY1pYTnR0NUtuS2pSYlJIZW1WWXdCOHE4dktYMUMxdy10ZERoaWF1QTVKcW4tM1RwSlUteENYdkcycnBtU1k">https://news.google.com/rss/articles/CBMinwFBVV95cUxPaFBqZ0Q4a3RXUVdLV3RHT00xUEZpdHNhZ053eFhZcDZRQXZCQTZ5U3pPcFBtcm84RGhNOThfS1JPZk5QajlOWURNRUVEcUI1bnRSUHNUM3Q3YXl6RGNZVFQxY1pYTnR0NUtuS2pSYlJIZW1WWXdCOHE4dktYMUMxdy10ZERoaWF1QTVKcW4tM1RwSlUteENYdkcycnBtU1k</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNcENHTUlIOU5ObTFONVR4MVV3X3lKaF81Vk53Yi1vYm5oQk81Z295SjltMDJUaEZ0ZlU4Y1lZenhkQTZEbFVRNGhDRmVBb0FJbUNKVFdTUkd5M3ZrcnNva0VMaDFFMXAtQkNBY2V6c0xsT3JjUS0wVzhEaVhHQXhUcWpyXzE2ZlJHelRXUDBQdWkzQms5SUM4YWZHdmVHaWJ0UXZpN0hqWTFBUk1zOWN3">https://news.google.com/rss/articles/CBMirwFBVV95cUxNcENHTUlIOU5ObTFONVR4MVV3X3lKaF81Vk53Yi1vYm5oQk81Z295SjltMDJUaEZ0ZlU4Y1lZenhkQTZEbFVRNGhDRmVBb0FJbUNKVFdTUkd5M3ZrcnNva0VMaDFFMXAtQkNBY2V6c0xsT3JjUS0wVzhEaVhHQXhUcWpyXzE2ZlJHelRXUDBQdWkzQms5SUM4YWZHdmVHaWJ0UXZpN0hqWTFBUk1zOWN3</a></li>
+
+
+
+<li><a href="https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas">https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas</a></li>
+
+
+
+<li><a href="https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model">https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQSFB5MzhiRUtDOEFlOGhmR25teGdZR3U1dVljZjNzRmVFWHppcFlZMWxMdm5fNnFiRjdGQUU3Q041NXJjZkktaUtXNEJpd3ViVmR5WmkweDJaUWV3UHE3X0g1Z2x5QTlSQU1TbmhIVzZNTmg0QUFsYk10cldvTjZrTkNhVFM">https://news.google.com/rss/articles/CBMihAFBVV95cUxQSFB5MzhiRUtDOEFlOGhmR25teGdZR3U1dVljZjNzRmVFWHppcFlZMWxMdm5fNnFiRjdGQUU3Q041NXJjZkktaUtXNEJpd3ViVmR5WmkweDJaUWV3UHE3X0g1Z2x5QTlSQU1TbmhIVzZNTmg0QUFsYk10cldvTjZrTkNhVFM</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPejhacGdsQ1RuZlF6ZWhCaUxPd0JGeEFPMDVrZlZCWUlGdG11QjdlY0VQUy1aVHE0TXFTQ1VmS0ZWSU1DOHMyX25SUlZZc0NudUcwTzhPWEU4S1V1UFdyZGdSQ2V6UDBpWVRYbmRJMnVDdW1xUDBVSkY1dlEyeDNaTExmdlZuTXo3M2lvZGI4Zjc2VDhacUgxTWtXMlB6cXBXeVZhbHZDc1Q">https://news.google.com/rss/articles/CBMiqAFBVV95cUxPejhacGdsQ1RuZlF6ZWhCaUxPd0JGeEFPMDVrZlZCWUlGdG11QjdlY0VQUy1aVHE0TXFTQ1VmS0ZWSU1DOHMyX25SUlZZc0NudUcwTzhPWEU4S1V1UFdyZGdSQ2V6UDBpWVRYbmRJMnVDdW1xUDBVSkY1dlEyeDNaTExmdlZuTXo3M2lvZGI4Zjc2VDhacUgxTWtXMlB6cXBXeVZhbHZDc1Q</a></li>
+
+
+
+<li><a href="https://vnexpress.net/google-bi-danh-cap-ma-nguon-hai-mo-hinh-ai-gemini-5161743.html">https://vnexpress.net/google-bi-danh-cap-ma-nguon-hai-mo-hinh-ai-gemini-5161743.html</a></li>
+
+
+
+<li><a href="https://www.neowin.net/news/beyond-distillation-hackers-directly-steal-googles-gemini-ai-model-code/">https://www.neowin.net/news/beyond-distillation-hackers-directly-steal-googles-gemini-ai-model-code/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5JM3ZvZnpRQUp4U3pZcVFlVWdDRXZLelVyWUFNMTBJQWRhR2xmckRPTmFkVDF2SVh3OTB6U08zb0IzRHU5RDBsRDk5a1M0T2RQWjI2eHJJMGdRMTdMTFZDeUxuRTZtTWgyUy1kVFNGTWRzQ2s">https://news.google.com/rss/articles/CBMic0FVX3lxTE5JM3ZvZnpRQUp4U3pZcVFlVWdDRXZLelVyWUFNMTBJQWRhR2xmckRPTmFkVDF2SVh3OTB6U08zb0IzRHU5RDBsRDk5a1M0T2RQWjI2eHJJMGdRMTdMTFZDeUxuRTZtTWgyUy1kVFNGTWRzQ2s</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaGR2aGYwd3RXWlJJS1RFd1BOMlhjU2VJRVlYQ3FWckdCSWFRNXhMOVhoVW1GbjkzSGFuUGJ5SlFHTUprTDRFMl9xdE9kTjFHcFBaZmY0R3VIdTVXYjhRUFpHQkRXZ0pwRGpKTWJVRVhPMjAxSlM4eXZEMDhjb0tKbjBHSlppeXZMN0NvNUNYZkJqTkZGbzJBMnlvZEZBdE1ORWduUHd0UFFPSXl3bUpmOUt1dUprSDFIc2ZtZjQxblpKUkHSAcsBQVVfeXFMUE5yV2wwUFZaV1ZYSmhEZTktMEl0bFRJbTNrdDFaeGRoRVhoYmNYU3NlQmNJUm11NDBLQ21wRXlzMm1sZDFfRE5YQVF2NW41akNXYWFRNXpqajJlNFBQR2E0LWw1dE1nc3RUOHhRbHI1a0JqaHBKdkhwalhLU3hBN2xTQjZNbFdFTDFYbS1UMU1kRWFUcGt6cDdCRHZBNzhaSEdnbmxOdkw1VGZnUG14RWZ4ZTJmTm9XektsUEpaMjR1M3J1TlExRnpVdUU">https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaGR2aGYwd3RXWlJJS1RFd1BOMlhjU2VJRVlYQ3FWckdCSWFRNXhMOVhoVW1GbjkzSGFuUGJ5SlFHTUprTDRFMl9xdE9kTjFHcFBaZmY0R3VIdTVXYjhRUFpHQkRXZ0pwRGpKTWJVRVhPMjAxSlM4eXZEMDhjb0tKbjBHSlppeXZMN0NvNUNYZkJqTkZGbzJBMnlvZEZBdE1ORWduUHd0UFFPSXl3bUpmOUt1dUprSDFIc2ZtZjQxblpKUkHSAcsBQVVfeXFMUE5yV2wwUFZaV1ZYSmhEZTktMEl0bFRJbTNrdDFaeGRoRVhoYmNYU3NlQmNJUm11NDBLQ21wRXlzMm1sZDFfRE5YQVF2NW41akNXYWFRNXpqajJlNFBQR2E0LWw1dE1nc3RUOHhRbHI1a0JqaHBKdkhwalhLU3hBN2xTQjZNbFdFTDFYbS1UMU1kRWFUcGt6cDdCRHZBNzhaSEdnbmxOdkw1VGZnUG14RWZ4ZTJmTm9XektsUEpaMjR1M3J1TlExRnpVdUU</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFBuTE94RmFRZXBjMW5KZnRib2VvUk9FY0ZqWS1FQ1llcWl1ZllGbWViaW1jR01nZGVFTzF0ekNEeGl2dDZTcGlwVTZPcEttMXBQdUtsOGFydkttZTdnUFNjY2lORi1wVzdoOVlWTm5vaHhiaVR2NVdv">https://news.google.com/rss/articles/CBMid0FVX3lxTFBuTE94RmFRZXBjMW5KZnRib2VvUk9FY0ZqWS1FQ1llcWl1ZllGbWViaW1jR01nZGVFTzF0ekNEeGl2dDZTcGlwVTZPcEttMXBQdUtsOGFydkttZTdnUFNjY2lORi1wVzdoOVlWTm5vaHhiaVR2NVdv</a></li>
+
+
+
+<li><a href="https://www.freepressjournal.in/tech/google-discloses-cyberattack-hacker-steals-code-from-two-gemini-4-ai-models">https://www.freepressjournal.in/tech/google-discloses-cyberattack-hacker-steals-code-from-two-gemini-4-ai-models</a></li>
+
+
+
+<li><a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html">https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html</a></li>
+
+
+
+<li><a href="https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54">https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE5udXpNVEpGN3k1aWtLd29TNkt3OWJKM016SmZNdDV1LTlpZml0TXlyWE9PZmRubHg0eHZvTmE5TG5GWlRKMXpnUW01T3hNUUtMQnRfdl9VTnp2a0JsakZnS3dDSXlGdmJSd3dtVVMzZUtWOG5FWGJYMTBn">https://news.google.com/rss/articles/CBMiekFVX3lxTE5udXpNVEpGN3k1aWtLd29TNkt3OWJKM016SmZNdDV1LTlpZml0TXlyWE9PZmRubHg0eHZvTmE5TG5GWlRKMXpnUW01T3hNUUtMQnRfdl9VTnp2a0JsakZnS3dDSXlGdmJSd3dtVVMzZUtWOG5FWGJYMTBn</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPUnlFTGdCN0gtaXhuR2YtYUtVUkk0WEtid3pCdmU4VUgxOWFSTzkyWkJ1VFJLSm1qVkZGN29wMGxhUjFTUGsySmkxdHRNaHcyNGIwMDhyYld2bHlhZkVXR0dhRmpscm9uYVNMc2ZaQkVsNmZPMnRxaHMxbGFRQjV2OUlPcWJDUDNhRzh1SmVJenFST1BsenRyVlNidEFpU1k">https://news.google.com/rss/articles/CBMinwFBVV95cUxPUnlFTGdCN0gtaXhuR2YtYUtVUkk0WEtid3pCdmU4VUgxOWFSTzkyWkJ1VFJLSm1qVkZGN29wMGxhUjFTUGsySmkxdHRNaHcyNGIwMDhyYld2bHlhZkVXR0dhRmpscm9uYVNMc2ZaQkVsNmZPMnRxaHMxbGFRQjV2OUlPcWJDUDNhRzh1SmVJenFST1BsenRyVlNidEFpU1k</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxOLXNDNGNERnpwUlphamtjaXFEc2x5Vi15YjRybVdGSmdWdW50Y1JBMHdEVktsS2J4dlgwc1ozNXg1WlduUTlmZlhVbWJzYlN6QnktU2V4Z2Z1OGlmMHVTOUdhTVhVWEtyWTVicFhRc3NHTS1zeE11MmQtemZ0MDlHVzVsUkFkUGtKem1EUFhVRQ">https://news.google.com/rss/articles/CBMijwFBVV95cUxOLXNDNGNERnpwUlphamtjaXFEc2x5Vi15YjRybVdGSmdWdW50Y1JBMHdEVktsS2J4dlgwc1ozNXg1WlduUTlmZlhVbWJzYlN6QnktU2V4Z2Z1OGlmMHVTOUdhTVhVWEtyWTVicFhRc3NHTS1zeE11MmQtemZ0MDlHVzVsUkFkUGtKem1EUFhVRQ</a></li>
+
+
+
+<li><a href="https://betanews.com/article/hackers-steal-google-gemini-4-ai-model-code/">https://betanews.com/article/hackers-steal-google-gemini-4-ai-model-code/</a></li>
+
+
+
+<li><a href="https://www.investors.com/news/technology/google-stock-cyberattack-gemini-code-stolen/">https://www.investors.com/news/technology/google-stock-cyberattack-gemini-code-stolen/</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxNWmVDek8xdU5BS094WUxKYjFuRkdXcTdJTnBtcklva243cUlzbENjZnJBVFVzSnI1QUFnb3VnRExEUE84LXozeU5vV19mZXhQOGlrSmNENGwyOVFCYW4waEVGUHdLbFVIYVpzTGc1dFlIcDY4eUNvbW5uaUlQaXJHbi1DZ1otb3hWTDFDTE1pY2hrdm8">https://news.google.com/rss/articles/CBMikwFBVV95cUxNWmVDek8xdU5BS094WUxKYjFuRkdXcTdJTnBtcklva243cUlzbENjZnJBVFVzSnI1QUFnb3VnRExEUE84LXozeU5vV19mZXhQOGlrSmNENGwyOVFCYW4waEVGUHdLbFVIYVpzTGc1dFlIcDY4eUNvbW5uaUlQaXJHbi1DZ1otb3hWTDFDTE1pY2hrdm8</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPTzRsTm5lVkp1SndjclNLMDdsUEl2aHF6TWstaFJIN1dDQnFQSXMtbUtkVFpua3lNdHhscjV0bGhzQUFKMGhzSk1hbTdsUmVncGNvWjZTY3IxY3RkSFFETmRQUEhkVm44MENZU2RYa1gtcWJLWnJBUEhsSmdjU2NhU0pCX2VjNHBLMzVJVjNNaHpWSlA0SFMzWGZJcUZydFFJNzVEemI0NTdid0hSaW5KeHRxVQ">https://news.google.com/rss/articles/CBMiswFBVV95cUxPTzRsTm5lVkp1SndjclNLMDdsUEl2aHF6TWstaFJIN1dDQnFQSXMtbUtkVFpua3lNdHhscjV0bGhzQUFKMGhzSk1hbTdsUmVncGNvWjZTY3IxY3RkSFFETmRQUEhkVm44MENZU2RYa1gtcWJLWnJBUEhsSmdjU2NhU0pCX2VjNHBLMzVJVjNNaHpWSlA0SFMzWGZJcUZydFFJNzVEemI0NTdid0hSaW5KeHRxVQ</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBMSWJxZVhBdHlNZFJFVXBlazlmVTFPeE5jRHFFYXhOT2xpOGJKX05peTNjb2YyUkd1QlFQSXRLYUVKZlphODZnVUlrdUcwYlkwWmF4NUVyNWhrYnVONHVId1dpbHlzdjV5Snk4QmNUNVhvNnJWNE5lUFdhcnQ">https://news.google.com/rss/articles/CBMifEFVX3lxTFBMSWJxZVhBdHlNZFJFVXBlazlmVTFPeE5jRHFFYXhOT2xpOGJKX05peTNjb2YyUkd1QlFQSXRLYUVKZlphODZnVUlrdUcwYlkwWmF4NUVyNWhrYnVONHVId1dpbHlzdjV5Snk4QmNUNVhvNnJWNE5lUFdhcnQ</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOMENydnF2MzRyMVo2eENvX1NMdy0tWWFaVWJKdkJGNXBSV1NUUDVHbE5neFNlSzByZzc1S2FLNFlJbnJ2dnBqNEJ2c0FlWGdwRlFoQjdEQmV1MnA3RXJYX1g0aXJ5MGp2aDR4OGtGWXBwbERpQW1WQVdEZlgtV3ZoTmVDbTZmZGxVWXQzdTZldUl1QnVQelg3cFdUSElFUWxUc1hhWmRWZw">https://news.google.com/rss/articles/CBMipwFBVV95cUxOMENydnF2MzRyMVo2eENvX1NMdy0tWWFaVWJKdkJGNXBSV1NUUDVHbE5neFNlSzByZzc1S2FLNFlJbnJ2dnBqNEJ2c0FlWGdwRlFoQjdEQmV1MnA3RXJYX1g0aXJ5MGp2aDR4OGtGWXBwbERpQW1WQVdEZlgtV3ZoTmVDbTZmZGxVWXQzdTZldUl1QnVQelg3cFdUSElFUWxUc1hhWmRWZw</a></li>
+
+
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQaTJMblkyM09fbWZPakZtUDY0QkYzMDJyeDdHUFp4TmU1cUE5eVlEdkhZSXdZd1NGaVNwNzVtNXFtbWZPMDBQWE5NXzhVV09Va01VV2xSNS1fZ1hBeFJUUDJWTlFRWHpiVnJkcDJWVUlGaVY4NnFReTl3emxNcFhLX2lmRUsxdzRsMDJOUWVzSUlhNkJfZV81c2N3">https://news.google.com/rss/articles/CBMimgFBVV95cUxQaTJMblkyM09fbWZPakZtUDY0QkYzMDJyeDdHUFp4TmU1cUE5eVlEdkhZSXdZd1NGaVNwNzVtNXFtbWZPMDBQWE5NXzhVV09Va01VV2xSNS1fZ1hBeFJUUDJWTlFRWHpiVnJkcDJWVUlGaVY4NnFReTl3emxNcFhLX2lmRUsxdzRsMDJOUWVzSUlhNkJfZV81c2N3</a></li>
+
+
+
+<li><a href="https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/">https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/</a></li>
+
+
+
+<li><a href="https://www.techinasia.com/news/google-reports-theft-code-2-gemini-ai-models">https://www.techinasia.com/news/google-reports-theft-code-2-gemini-ai-models</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcDdob3UtT3lTcGg5QnZhVDgzWHF1dFc3dUFWem9HcFlfb1RXRUxfMDBSNV91TENBN09SWFItd0hPaDByRjB3MWZIaE41WlFNLWVfZTEwRThSTTM0VlVGSlBuWFEzZDB2LXpOX2V3c3RVWVZfVTJ2a0lsX2JCTk9uZm9QNXpNaWV0bUhJSTViQ1MtbEVsNklCbU1laUhmLU9FdGlJcWtaUUV0QdIBrwFBVV95cUxNLWcwbENWbExOTURnWi1YUEVQTkJ0ekN5Uzd5QzVPaFBaTnBCNmdYTmc5Z3kwek1wY1JudF9raUlTX01VdjVHcjdualBDbndQVk9IZFp6RzA5ZTZZbFBjbWViQ0FkdkNHVjZTRHpkYTR1LXBsQzhnVlp1YW1XdkQxTllDeW5uME5fSndVRGgydmk4T3RlejVNVF82elZBY05CaW9rVnd2M2lXdTRfNDRz">https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcDdob3UtT3lTcGg5QnZhVDgzWHF1dFc3dUFWem9HcFlfb1RXRUxfMDBSNV91TENBN09SWFItd0hPaDByRjB3MWZIaE41WlFNLWVfZTEwRThSTTM0VlVGSlBuWFEzZDB2LXpOX2V3c3RVWVZfVTJ2a0lsX2JCTk9uZm9QNXpNaWV0bUhJSTViQ1MtbEVsNklCbU1laUhmLU9FdGlJcWtaUUV0QdIBrwFBVV95cUxNLWcwbENWbExOTURnWi1YUEVQTkJ0ekN5Uzd5QzVPaFBaTnBCNmdYTmc5Z3kwek1wY1JudF9raUlTX01VdjVHcjdualBDbndQVk9IZFp6RzA5ZTZZbFBjbWViQ0FkdkNHVjZTRHpkYTR1LXBsQzhnVlp1YW1XdkQxTllDeW5uME5fSndVRGgydmk4T3RlejVNVF82elZBY05CaW9rVnd2M2lXdTRfNDRz</a></li>
+
+
+
+<li><a href="https://www.tori.ng/news/329464/hacker-breaks-into-google-ai-system-and-steals-sec.html">https://www.tori.ng/news/329464/hacker-breaks-into-google-ai-system-and-steals-sec.html</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBaTTQwRlB0bE5ZUGxTM1ZyLVk3U0NtajJITVFxZ25XOWR0eUtucWd6empTRDZpbER6dDAyZmxWUEs1V3Jyd0VLUjBUUDV4YVJLQVpiS3FrY1p0NE0">https://news.google.com/rss/articles/CBMiW0FVX3lxTFBaTTQwRlB0bE5ZUGxTM1ZyLVk3U0NtajJITVFxZ25XOWR0eUtucWd6empTRDZpbER6dDAyZmxWUEs1V3Jyd0VLUjBUUDV4YVJLQVpiS3FrY1p0NE0</a></li>
+
+
+
+<li><a href="https://www.rediff.com/news/report/googles-gemini-ai-models-hit-by-cyberattack-versions-of-code-stolen/20261230.htm">https://www.rediff.com/news/report/googles-gemini-ai-models-hit-by-cyberattack-versions-of-code-stolen/20261230.htm</a></li>
+
+
+
+<li><a href="https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach">https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach</a></li>
+
+
+
+<li><a href="https://www.businessinsider.com/google-hack-christmas-gemini-4-ai-models-code-copies-2026-12">https://www.businessinsider.com/google-hack-christmas-gemini-4-ai-models-code-copies-2026-12</a></li>
+
+
+
+<li><a href="https://www.cbsnews.com/news/alphabet-gemini-code-stolen-cloud-breach/">https://www.cbsnews.com/news/alphabet-gemini-code-stolen-cloud-breach/</a></li>
+
+
+
+<li><a href="https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/">https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/</a></li>
+
+
+
+<li><a href="https://www.androidheadlines.com/2026/12/google-confirms-gemini-4-hydrogen-carbon-code-breach.html">https://www.androidheadlines.com/2026/12/google-confirms-gemini-4-hydrogen-carbon-code-breach.html</a></li>
+
+
+
+<li><a href="https://www.business-standard.com/world-news/google-ai-breach-stokes-fears-of-stolen-code-used-as-cyberattacks-126123000139_1.html">https://www.business-standard.com/world-news/google-ai-breach-stokes-fears-of-stolen-code-used-as-cyberattacks-126123000139_1.html</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX0xLN25SbnVBUkdUX3NNQ251WEFFXzR1QzQzQkc3SUdYdzg1TFdCMEF2S2RrQW1RTFlxLTJNSnNqZS1NNkxlSWJtSnZpQTQ0akZZSGtkX1FkVEQ3S20tNEwyT1h5LUhfMnp1bWpseExCX0lING9CMU94RUcwTTRrMEY5OGRvZnhUQVA0YS1Oenp0djFWeUo5SkdWQVJ1LVpOUzA2d3JCQzhQUQ">https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX0xLN25SbnVBUkdUX3NNQ251WEFFXzR1QzQzQkc3SUdYdzg1TFdCMEF2S2RrQW1RTFlxLTJNSnNqZS1NNkxlSWJtSnZpQTQ0akZZSGtkX1FkVEQ3S20tNEwyT1h5LUhfMnp1bWpseExCX0lING9CMU94RUcwTTRrMEY5OGRvZnhUQVA0YS1Oenp0djFWeUo5SkdWQVJ1LVpOUzA2d3JCQzhQUQ</a></li>
+
+
+
+<li><a href="https://venturebeat.com/security/an-attacker-copied-gemini-4-code-from-a-google-test-environment-here-are-3-security-checks-for-yours">https://venturebeat.com/security/an-attacker-copied-gemini-4-code-from-a-google-test-environment-here-are-3-security-checks-for-yours</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTzNxbzZ2YksxYk5HalR4V08xU0dEZVdDWEhDZEQ1UV8xTXN6aThtekZ1Rm1vSEtaTTZwaDNrQW5rMWtvRVhKSTR5T3h1cVdHemg3T1VTUlBoMlphZWxqaVg1V01faFhFWDh1ZjhqempUYWpTZ1kwQmR0WnIwMEYzcTQ2ck9zNU0yWXRQZno3VnYzeTZTakh0OEh6VWhFX1Fab05qN1ZJM094MjBURl8yUHU0ekRmUDNOMjRj">https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTzNxbzZ2YksxYk5HalR4V08xU0dEZVdDWEhDZEQ1UV8xTXN6aThtekZ1Rm1vSEtaTTZwaDNrQW5rMWtvRVhKSTR5T3h1cVdHemg3T1VTUlBoMlphZWxqaVg1V01faFhFWDh1ZjhqempUYWpTZ1kwQmR0WnIwMEYzcTQ2ck9zNU0yWXRQZno3VnYzeTZTakh0OEh6VWhFX1Fab05qN1ZJM094MjBURl8yUHU0ekRmUDNOMjRj</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOSFVHSWZ1LVpVNXlYZDlDZzVWN0ZDWnM4NEtEQm9ZM2pMaVYwcXZTZlUtMDEyUUgxa2twWWRDX0dxSlZIUTJLRmhRNnl4dkJtYjZvTUdnUUYybzV4S1ctR2pTZXZFZllQcW9RLThfZHBScGJYdmlrdF9ObUNQdDhOSkFlamx4RS1oWDZUaWhfZmRkdHdsdXk4aGNkWXQ5b2lRYzg0U2tRckNNU21DT1U4">https://news.google.com/rss/articles/CBMirwFBVV95cUxOSFVHSWZ1LVpVNXlYZDlDZzVWN0ZDWnM4NEtEQm9ZM2pMaVYwcXZTZlUtMDEyUUgxa2twWWRDX0dxSlZIUTJLRmhRNnl4dkJtYjZvTUdnUUYybzV4S1ctR2pTZXZFZllQcW9RLThfZHBScGJYdmlrdF9ObUNQdDhOSkFlamx4RS1oWDZUaWhfZmRkdHdsdXk4aGNkWXQ5b2lRYzg0U2tRckNNU21DT1U4</a></li>
+
+
+
+<li><a href="https://www.firstpost.com/tech/google-gemini-model-code-theft-cyber-intrusion-ai-security-14069800.html">https://www.firstpost.com/tech/google-gemini-model-code-theft-cyber-intrusion-ai-security-14069800.html</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPc2xRUmlkVFZWd3NHMGhBbXJaWUczVVl3ZGxFUGw3aVN1ZTZ5SUNNUXdiRXJPbnkwbHphak5MdmFqcU9qcnB6Q3p6TWZNZU1CMXJlMnJqcjRqcVZWN2xGbGQtRlpfUjVsVkk5eHhvbWg1bVh4aWhHbDRRQWdzd25yczR6SGExeUx0QWREcEs3YjNwemQzRlpj">https://news.google.com/rss/articles/CBMilwFBVV95cUxPc2xRUmlkVFZWd3NHMGhBbXJaWUczVVl3ZGxFUGw3aVN1ZTZ5SUNNUXdiRXJPbnkwbHphak5MdmFqcU9qcnB6Q3p6TWZNZU1CMXJlMnJqcjRqcVZWN2xGbGQtRlpfUjVsVkk5eHhvbWg1bVh4aWhHbDRRQWdzd25yczR6SGExeUx0QWREcEs3YjNwemQzRlpj</a></li>
+
+
+
+<li><a href="https://www.semafor.com/article/12/29/2026/google-says-some-gemini-code-stolen">https://www.semafor.com/article/12/29/2026/google-says-some-gemini-code-stolen</a></li>
+
+
+
+<li><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNUmJqMWFkSzV5S1dKazhpUkJpcXVXcG5EaTJrVUR4RC1tZDFzQy1DMFJXT1FQajBsLUtxNUV3U3dqRVF5dWYtdG5IOFh4SGRPbjdJWW50WXlmMFdOUUFwY1BvTjdkTFZWcVNvbzFwaG5QQkM0Q1FYQ3dyMU1IVEppdU1MLUVHcmFYSEVFaVhtdUhIYzdWajF5dWZ3M2xxSG44OHhwdHduXzZ1UDZ3UGxrZS1CMnZYYTdkOVRLQnVVeHRYRWN3aFE">https://news.google.com/rss/articles/CBMixgFBVV95cUxNUmJqMWFkSzV5S1dKazhpUkJpcXVXcG5EaTJrVUR4RC1tZDFzQy1DMFJXT1FQajBsLUtxNUV3U3dqRVF5dWYtdG5IOFh4SGRPbjdJWW50WXlmMFdOUUFwY1BvTjdkTFZWcVNvbzFwaG5QQkM0Q1FYQ3dyMU1IVEppdU1MLUVHcmFYSEVFaVhtdUhIYzdWajF5dWZ3M2xxSG44OHhwdHduXzZ1UDZ3UGxrZS1CMnZYYTdkOVRLQnVVeHRYRWN3aFE</a></li>
+
+
+
+<li><a href="https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581">https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581</a></li>
+
+
+
+<li><a href="https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/">https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/</a></li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>Sources:</strong> nytimes.com, barrons.com, ft.com, gizmodo.com, theguardian.com, reuters.com, yahoo.com, slashdot.org, cbsnews.com, firstpost.com, cnbc.com, indianexpress.com, aa.com.tr, macrumors.com, pcmag.com, engadget.com, thehackernews.com, nacionale.com, bleepingcomputer.com, independent.co.uk, aawsat.com, bloomberg.com, claimsjournal.com, aljazeera.com, cryptopolitan.com, khaama.com, futurism.com, observatorioblockchain.com, securityaffairs.com, bbc.com, sky.com, nairametrics.com, koreadaily.com, business-standard.com, businesstimes.com.sg, deccanchronicle.com, freepressjournal.in, abplive.com, jacarandafm.com, interestingengineering.com, foxbusiness.com, journalrecord.com, rediff.com, turkiyetoday.com, tori.ng, thehindubusinessline.com, appleinsider.com, sofx.com, betanews.com, vnexpress.net, slashdot.org, thehackernews.com, bleepingcomputer.com, firstpost.com, betanews.com, appleinsider.com, scmp.com, dawn.com, nytimes.com, pcmag.com, mobilesyrup.com, gizmodo.com, engadget.com, neowin.net, theguardian.com, securityweek.com, macrumors.com, androidheadlines.com, digitaltrends.com, insiderpaper.com, techinasia.com, techjuice.pk, indianexpress.com, futurism.com, 9to5google.com, theregister.com, androidauthority.com, digitechbytes.com, venturebeat.com, cnet.com, bbc.co.uk, techmeme.com, aawsat.com, cnbc.com, nairametrics.com, freepressjournal.in, aa.com.tr, yahoo.com, punchng.com, aljazeera.com, semafor.com, journalrecord.com, claimsjournal.com, afr.com, sofx.com, business-standard.com, investors.com, rediff.com, ndtv.com, turkiyetoday.com, thedesk.net, timesofoman.com, nypost.com, hurriyetdailynews.com, pymnts.com, tribune.com.pk, vnexpress.net, dealroom.co, nasdaq.com, ft.com, reuters.com, cnbc.com, nytimes.com, firstpost.com, businessinsider.com, cbsnews.com, macrumors.com, bbc.co.uk, nairametrics.com, aawsat.com, decrypt.co, thehackernews.com, yahoo.com, ndtv.com, aa.com.tr, aljazeera.com, claimsjournal.com</p>
+
+
+
+
+
+
+
+
+
+<p class='metadata'><strong>Metadata:</strong> Cluster #4, 50 unique domains, 55 articles</p>
+
+
+
+
+    <details>
+        <summary>View Full JSON Data</summary>
+        <pre><code>{
+  "articles": [
+    {
+      "author": "Kate Conger and Dustin Volz",
+      "date": "2026-12-29T19:17:00.000Z",
+      "domain": "nytimes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+      "title": "Google Says Attacker Stole Code From Two Gemini A.I. Models"
+    },
+    {
+      "date": "2026-12-30T06:00:55.000Z",
+      "domain": "claimsjournal.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5JM3ZvZnpRQUp4U3pZcVFlVWdDRXZLelVyWUFNMTBJQWRhR2xmckRPTmFkVDF2SVh3OTB6U08zb0IzRHU5RDBsRDk5a1M0T2RQWjI2eHJJMGdRMTdMTFZDeUxuRTZtTWgyUy1kVFNGTWRzQ2s",
+      "title": "Google System Breached by Hacker Who Stole Gemini AI Code"
+    },
+    {
+      "date": "2026-12-30T06:07:25.000Z",
+      "domain": "aljazeera.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3",
+      "title": "Google says hackers stole code from Gemini AI models"
+    },
+    {
+      "date": "2026-12-29T16:11:44.000Z",
+      "domain": "cnbc.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNcHJVN3RXek1YMVRxemduUG11djU0QlNQRUE4dzRnalI4VlJJT0ljSV81REhTT0V4SkdEd3dSQzVKZVRoSzU0Vm9JbU04bUJWYUY2YW5mWThfS2hDUGRKbFd4UnplN1NaalRGWnM4cWxmdFpXMEJoOWdySGpkdG1RdzNTTTFLNjU0Z0RxclR2NncwMU9sRldSUjJWNGVFeUVLcUhFMlhQY9IBrAFBVV95cUxONUk0dUQwYkxmcXhMTlAyU0hjX1Mwd09ZMUV2VkE5a1cyWGZjZlNLSEpYb2ZMVWtPUWlDOTJLelJjUTFmWEVkUDNkT0VDbk0ydHJpajNOclZhM1RrU0lWOThYaUx3OGpRaFBQRm00UFdvcU9uR1FYcUxZcXRtSHNVRW9pQTlVNHBtcWZ0VzVyeENMZElITjdrdXNTckNXTWZCSTB0QVYzU2NubDl0",
+      "title": "Google says attacker stole code of Gemini AI models in cyber breach"
+    },
+    {
+      "date": "2026-12-29T16:11:00.000Z",
+      "domain": "thehackernews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ",
+      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack"
+    },
+    {
+      "date": "2026-12-29T15:15:00.000Z",
+      "domain": "theguardian.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPV0J5ZjQ3T3puRkJtYlNuYVBMVU4xY0hxdjBDX1E5ZWNrbGxibFg5ckVhMGctVUpUZW1TMXhfQjRhdEtSRmVZcG5yLTBLX1VNbHNmMTVTVndadmpSeWtHSkJCYVNkWWt0aFM5RWg4R1I0THNtRjgzbjY0NkZMcU9zVHktSkxwcTRfTlh6VDVGUGxHNDJjWlFERFctTk5uQU0xS1c4NjhSY0xzVGtEaFlVV3pyVWdNb19rSnk5a01Xd00",
+      "title": "Cyber-attackers steal code linked to Google\u2019s Gemini AI models"
+    },
+    {
+      "author": "hulahoof",
+      "date": "2026-12-30T03:03:39.000Z",
+      "domain": "theguardian.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+      "title": "Cyber-attackers steal code linked to Google\u0027s Gemini AI models"
+    },
+    {
+      "date": "2026-12-29T15:26:00.000Z",
+      "domain": "cnbc.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQkJrYVlPQUNjR2l2NDhIZUxTczhzT1VfdVBPbmVDWXUxMHROQndDQTdkOTFILUctSTlRckc2YVZlOUVPMWtDMERXSmdvOWZyVFlQMlNWN1RZN3ViMnZHRzhFSl8tbGNNUjFtekFHalJZMmoxUzVKNjEyUUh1REJzYmFGOV9saGdQMG96MFlPU2xoSnk2SGc4VEJQVDd0bm1tY2FfTEJTYzBScXg2WTBrVA",
+      "title": "Hackers steal code for two Gemini AI models in cyberattack on Google"
+    },
+    {
+      "date": "2026-12-29T22:13:28.000Z",
+      "domain": "reuters.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy",
+      "title": "Google says hacker stole code of two Gemini AI models in data breach"
+    },
+    {
+      "date": "2026-12-30T04:20:07.000Z",
+      "domain": "cryptopolitan.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOEdPdThhRHNiS1Nqd29TY2ljR0lEYjlUczlsQkdRaEVtUUlEd0U1VV85c0pvM09ESmV4QktlWjdfMndCZkRGY0ZJYk8wOEZyNzJoc01vNGkzc1VlMlZCb2I2dnd5VVNMSlFqZEFVVXI4Z2tHbW44ZUVPakFPWlFlMGJZSXNZUGh2OXZJS0x0eFg3S2tQZ0RWaXRaaXN2WjVYakYwUkw3aw",
+      "title": "Gemini 4 code theft puts AI lab security in question after Mistral breach"
+    },
+    {
+      "date": "2026-12-29T15:00:16.000Z",
+      "domain": "bleepingcomputer.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcENHTUlIOU5ObTFONVR4MVV3X3lKaF81Vk53Yi1vYm5oQk81Z295SjltMDJUaEZ0ZlU4Y1lZenhkQTZEbFVRNGhDRmVBb0FJbUNKVFdTUkd5M3ZrcnNva0VMaDFFMXAtQkNBY2V6c0xsT3JjUS0wVzhEaVhHQXhUcWpyXzE2ZlJHelRXUDBQdWkzQms5SUM4YWZHdmVHaWJ0UXZpN0hqWTFBUk1zOWN3",
+      "title": "Google confirms hackers stole Gemini 4 AI model code in breach"
+    },
+    {
+      "date": "2026-12-29T18:22:50.000Z",
+      "domain": "khaama.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1VS2E1Ykwxd3FzcE90NS1JbGp5a0ZteF9Fa19QVHR1TEtlWnJROTRfZEkzdzZ4Mkh2N3JRSkJRRkV2dDFaczNoSl9FVjFNemREZWRZeHJYd2dEZjU1SHlEclhrYThpcERlYWhNOEd3SlRKWlU",
+      "title": "Google and Mistral both report breaches of AI testing systems, Gemini code stolen"
+    },
+    {
+      "date": "2026-12-29T14:39:05.000Z",
+      "domain": "yahoo.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTzRsTm5lVkp1SndjclNLMDdsUEl2aHF6TWstaFJIN1dDQnFQSXMtbUtkVFpua3lNdHhscjV0bGhzQUFKMGhzSk1hbTdsUmVncGNvWjZTY3IxY3RkSFFETmRQUEhkVm44MENZU2RYa1gtcWJLWnJBUEhsSmdjU2NhU0pCX2VjNHBLMzVJVjNNaHpWSlA0SFMzWGZJcUZydFFJNzVEemI0NTdid0hSaW5KeHRxVQ",
+      "title": "Google says hacker stole code from 2 Gemini AI models"
+    },
+    {
+      "author": "Frank Landymore",
+      "date": "2026-12-29T19:28:39.000Z",
+      "domain": "futurism.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://futurism.com/artificial-intelligence/google-hacker-stole-ai-models",
+      "title": "Google Says Hacker Broke Into a Testing Environment and Stole the Source Code to Two Advanced AI Models, in the First Known Case of an AI Theft From a Frontier Lab"
+    },
+    {
+      "author": "Webb Wright",
+      "date": "2026-12-29T21:30:28.000Z",
+      "domain": "gizmodo.com",
+      "image": "https://kagiproxy.com/img/frWbff5je4xM4ql-EmoUc0v5RCRrARQYk9Rr0UhLq4FK1UpIu2Ayor2RtNxNQVh-rMPh4Sh140Z2ixWXrV7A4kC1boYDY4dl51oXtr8amYoT-dcR-mKzkA",
+      "image_caption": "",
+      "link": "https://gizmodo.com/two-of-googles-most-powerful-ai-models-were-hacked-over-christmas-2000858369",
+      "title": "Two of Google\u2019s Most Powerful AI Models Were Hacked Over Christmas"
+    },
+    {
+      "date": "2026-12-29T19:51:21.000Z",
+      "domain": "pcmag.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.pcmag.com/news/hacker-steals-copies-of-code-from-2-recent-google-gemini-ai-models",
+      "title": "Hacker Steals \u0027Copies of Code\u0027 From 2 Recent Google Gemini AI Models"
+    },
+    {
+      "date": "2026-12-29T19:11:23.000Z",
+      "domain": "observatorioblockchain.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRXl5SXhwT1FIVDJ6RXdaLWxDLXlUOXNCOXdxM0ZOVHl4dU1IclRVaTVOc2J3UlBtR3dUczAzQWxJRWFldGJHRHR3VUIydWJjdHpNWjJYbTNycVVpRlpiSzF4VWwxMzZRdWlrUnhTTVJzU2pQTTFCekJ5dEVrZDA4UHpLVlRuSlFyNE1Yd0FrcHhEcmRWWDRnbWxGcDdTWlgyZWNWZVBFemFLRWNMQ3N3Rzl4Wmk1VWRldXpzb3Rn",
+      "title": "Google suffers a cyberattack against its Gemini artificial intelligence"
+    },
+    {
+      "date": "2026-12-30T00:48:00.000Z",
+      "domain": "macrumors.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBMSWJxZVhBdHlNZFJFVXBlazlmVTFPeE5jRHFFYXhOT2xpOGJKX05peTNjb2YyUkd1QlFQSXRLYUVKZlphODZnVUlrdUcwYlkwWmF4NUVyNWhrYnVONHVId1dpbHlzdjV5Snk4QmNUNVhvNnJWNE5lUFdhcnQ",
+      "title": "Hacker Stole Google Gemini AI Code"
+    },
+    {
+      "date": "2026-12-30T01:32:00.000Z",
+      "domain": "bloomberg.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE",
+      "title": "Google AI Hack Stokes Fears of Stolen Code Used as Cyberweapons"
+    },
+    {
+      "date": "2026-12-29T16:15:00.000Z",
+      "domain": "cbsnews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5udXpNVEpGN3k1aWtLd29TNkt3OWJKM016SmZNdDV1LTlpZml0TXlyWE9PZmRubHg0eHZvTmE5TG5GWlRKMXpnUW01T3hNUUtMQnRfdl9VTnp2a0JsakZnS3dDSXlGdmJSd3dtVVMzZUtWOG5FWGJYMTBn",
+      "title": "Hacker stole code from 2 of Google\u0027s Gemini AI models"
+    },
+    {
+      "date": "2026-12-29T22:08:55.000Z",
+      "domain": "securityaffairs.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcDdob3UtT3lTcGg5QnZhVDgzWHF1dFc3dUFWem9HcFlfb1RXRUxfMDBSNV91TENBN09SWFItd0hPaDByRjB3MWZIaE41WlFNLWVfZTEwRThSTTM0VlVGSlBuWFEzZDB2LXpOX2V3c3RVWVZfVTJ2a0lsX2JCTk9uZm9QNXpNaWV0bUhJSTViQ1MtbEVsNklCbU1laUhmLU9FdGlJcWtaUUV0QdIBrwFBVV95cUxNLWcwbENWbExOTURnWi1YUEVQTkJ0ekN5Uzd5QzVPaFBaTnBCNmdYTmc5Z3kwek1wY1JudF9raUlTX01VdjVHcjdualBDbndQVk9IZFp6RzA5ZTZZbFBjbWViQ0FkdkNHVjZTRHpkYTR1LXBsQzhnVlp1YW1XdkQxTllDeW5uME5fSndVRGgydmk4T3RlejVNVF82elZBY05CaW9rVnd2M2lXdTRfNDRz",
+      "title": "Hackers Breach Google Testing Environment and Steal Gemini Code"
+    },
+    {
+      "date": "2026-12-29T23:42:18.000Z",
+      "domain": "nacionale.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTzNxbzZ2YksxYk5HalR4V08xU0dEZVdDWEhDZEQ1UV8xTXN6aThtekZ1Rm1vSEtaTTZwaDNrQW5rMWtvRVhKSTR5T3h1cVdHemg3T1VTUlBoMlphZWxqaVg1V01faFhFWDh1ZjhqempUYWpTZ1kwQmR0WnIwMEYzcTQ2ck9zNU0yWXRQZno3VnYzeTZTakh0OEh6VWhFX1Fab05qN1ZJM094MjBURl8yUHU0ekRmUDNOMjRj",
+      "title": "Has an AI model been stolen before the Gemini hack? The LLaMA leak, the Google engineer case and Mistral"
+    },
+    {
+      "date": "2026-12-30T03:43:45.000Z",
+      "domain": "bbc.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE03TXVwM3VPLVZpYkVoclRnNWxxMzlTVkIwdDEzRVNVZ2dqaGZfQXlsMzh6bEJHUWNuYU1BdEZ1UDFZZFMwMUcwN1c3TmR0QzhTQXhWa1JDNHdFX1E",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack"
+    },
+    {
+      "date": "2026-12-30T01:54:32.000Z",
+      "domain": "sky.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQV1BzZFp4MFl6NFlsbUZHMTZXM2FSZVNSTEhYOV9sM1IwTW9mdnpRMkZzaml0bWhkanIzSHEzT05VNHNQTUdjWE9PR1RzWjdxOXpJNDZjbXJRMEd5aE5oSkFYOV9TTFRQZHhYT0MxMHBvUl9HR0RENElaUlg0b3prdHpubVpTRWF4MUpHUXJZeFcxUQ",
+      "title": "Code stolen from advanced AI model as Google hacked"
+    },
+    {
+      "date": "2026-12-29T19:11:29.000Z",
+      "domain": "ft.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSFB5MzhiRUtDOEFlOGhmR25teGdZR3U1dVljZjNzRmVFWHppcFlZMWxMdm5fNnFiRjdGQUU3Q041NXJjZkktaUtXNEJpd3ViVmR5WmkweDJaUWV3UHE3X0g1Z2x5QTlSQU1TbmhIVzZNTmg0QUFsYk10cldvTjZrTkNhVFM",
+      "title": "FBI investigates theft of Google\u2019s state of the art AI model"
+    },
+    {
+      "date": "2026-12-29T20:33:27.000Z",
+      "domain": "nacionale.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOSFVHSWZ1LVpVNXlYZDlDZzVWN0ZDWnM4NEtEQm9ZM2pMaVYwcXZTZlUtMDEyUUgxa2twWWRDX0dxSlZIUTJLRmhRNnl4dkJtYjZvTUdnUUYybzV4S1ctR2pTZXZFZllQcW9RLThfZHBScGJYdmlrdF9ObUNQdDhOSkFlamx4RS1oWDZUaWhfZmRkdHdsdXk4aGNkWXQ5b2lRYzg0U2tRckNNU21DT1U4",
+      "title": "Is the FBI investigating the Google Gemini hack? Google reported it to the bureau, the FT says"
+    },
+    {
+      "author": "Samuel Daniel",
+      "date": "2026-12-30T06:12:29.000Z",
+      "domain": "nairametrics.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://nairametrics.com/2026/12/30/google-suffers-security-breach-as-hacker-steals-gemini-ai-code-amid-rising-cyberattacks/",
+      "title": "Google suffers security breach as hacker steals Gemini AI code amid rising cyberattacks"
+    },
+    {
+      "date": "2026-12-30T01:15:01.000Z",
+      "domain": "koreadaily.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9zamJWbGZoci03STZSYzFLbnh0b0d3bFlaeDRITDZQX2ZuemtSZjdrLVNCVWVnOXJUbDBSNGhjcWpTd3pEZWkzNHlIRmluVWFjeDZ3emR2QQ",
+      "title": "Gemini AI hacking \u2014 Google AI Source Code Breached in Cyber Attack"
+    },
+    {
+      "author": "Bloomberg",
+      "date": "2026-12-30T03:37:56.000Z",
+      "domain": "business-standard.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.business-standard.com/world-news/google-ai-breach-stokes-fears-of-stolen-code-used-as-cyberattacks-126123000139_1.html",
+      "title": "Google AI breach stokes fears of stolen code used as cyberattacks"
+    },
+    {
+      "date": "2026-12-29T22:24:00.000Z",
+      "domain": "businesstimes.com.sg",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOV3Q4OXBnbEs0TVlJUG1JekI5ZDhIeTk0T1NQRjR1NXJ5Y195R1FwUVlpeWJEaVptbTA5ZURpbWd6a3VZbHgteUpoOFIwWThDWkJMdjRZbHZpUWx3ZGtEcW51aW5FYS1aVDRxSlUwZWpfTUtYVGpRUG1MUDRiMDZMdjA2TXpDZUFCYm8xbWcwUkVsWFJrdzdQRlZQLVJGSkU3MkpvbzF5cmI",
+      "title": "Google system breached by hacker who stole Gemini AI code"
+    },
+    {
+      "author": "author",
+      "date": "2026-12-29T17:41:43.000Z",
+      "domain": "aawsat.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://english.aawsat.com/node/5358219",
+      "title": "Google Says Hacker Stole Code of 2 Gemini AI Models in Data Breach"
+    },
+    {
+      "date": "2026-12-29T20:15:00.000Z",
+      "domain": "independent.co.uk",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQaTJMblkyM09fbWZPakZtUDY0QkYzMDJyeDdHUFp4TmU1cUE5eVlEdkhZSXdZd1NGaVNwNzVtNXFtbWZPMDBQWE5NXzhVV09Va01VV2xSNS1fZ1hBeFJUUDJWTlFRWHpiVnJkcDJWVUlGaVY4NnFReTl3emxNcFhLX2lmRUsxdzRsMDJOUWVzSUlhNkJfZV81c2N3",
+      "title": "Google hackers steal code linked to Gemini AI in cyber attack"
+    },
+    {
+      "date": "2026-12-29T17:20:44.000Z",
+      "domain": "aa.com.tr",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOVFJvbzFjZXVjSDVLUU9FSHVyd2RyOHZiN2x0ZXRfR2xMZ2pFYk5ueWthck9XMDI4Zi1tbmhnbE1uMVFsYXNCUFl2UDhRNmVhbFFpVXYzV2JKRWViMlhnUHBWWkNwbHRST1ItUzR6WkVwQ0dHdzIzUS1vbXRma044Z2VmOWZDallDVVhVM0FyeURDOHhKUUdnOUdCTE9hZGdhOUg5bWV6ZjJjT2RWSmc",
+      "title": "Google says attacker stole code from 2 Gemini AI models in cyberattack"
+    },
+    {
+      "author": "Shriyansh.Garg",
+      "date": "2026-12-29T16:36:10.000Z",
+      "domain": "firstpost.com",
+      "image": "https://kagiproxy.com/img/hbOoN4QU9F2GQ8setfX1qt6nquI6R2UIFWj9ao8S6i5AxXQE_3phxRjEHXPqHRce4lYzcP0CgbAT9MXq_wg5hbDNg9eu0hJ45COtM0egKQjB8Pg4_KRP0IXIKTNLpk0tGHb0FkNAFco6itka_6VzCq248_sZ9VlQW9izmG7Woj4",
+      "image_caption": "",
+      "link": "https://www.firstpost.com/tech/google-gemini-model-code-theft-cyber-intrusion-ai-security-14069800.html",
+      "title": "Google\u0027s Gemini models hit by cyber intrusion: Hackers obtain code from two AI models"
+    },
+    {
+      "author": "Smitha N",
+      "date": "2026-12-30T01:33:19.000Z",
+      "domain": "deccanchronicle.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.deccanchronicle.com/artificial-intelligence/google-faces-cyberattack-as-code-of-two-gemini-ai-models-is-stolen-2018597",
+      "title": "Google Faces Cyberattack as Code of Two Gemini AI Models is Stolen"
+    },
+    {
+      "author": "Tasneem Kanchwala",
+      "date": "2026-12-30T05:48:46.000Z",
+      "domain": "freepressjournal.in",
+      "image": "https://kagiproxy.com/img/cJJwBKUwbS1AmxeWc7D1FG3wTr0oMnyL-xd0qHiXB7SpaDe3NUVEf35oEioEn-RVwJYgcZZe4OhA0pzTKz4HWVgdm_mV4dJk9xzuE7gKoRBgTBk874DvIz7d1i7qY1OT3zmHURhnA7WtfvWS34uyt-eZbZZWDzgoElvVHiGzE5qw",
+      "image_caption": "Gemini Cyberattack: Google Says Attacker Stole Code Of Two AI Models",
+      "link": "https://www.freepressjournal.in/tech/google-discloses-cyberattack-hacker-steals-code-from-two-gemini-4-ai-models",
+      "title": "Google Discloses Cyberattack, Hacker Steals Code From Two Gemini 4 AI Models"
+    },
+    {
+      "date": "2026-12-29T15:44:07.000Z",
+      "domain": "abplive.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.abplive.com/technology/google-confirms-cyberattack-on-gemini-models-says-hacker-copied-ai-code-1882238",
+      "title": "Google Confirms Cyberattack On Gemini Models, Says Hacker Copied AI Code"
+    },
+    {
+      "date": "2026-12-30T06:21:00.000Z",
+      "domain": "jacarandafm.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUVFkMkV0NmJ5V2RMU3N1S2RQSktXWE1PX2tMSlUzbWlLRXMxWHNRZ0VJbjFrZ004c3dCTzlJSk1wRjJpSkhnM2dCeTh4cGY4VGVCSlhqZ0htLXV4bXFaOXdUa1R1UHpacUQtM0s2b1g0VmNZbnVVaTJFeE1sODJKQWJ2dWYyZDNVRjIyZmJmTDVfMEh1",
+      "title": "Google says hacker accessed code from two AI models"
+    },
+    {
+      "date": "2026-12-29T23:45:00.000Z",
+      "domain": "barrons.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWmVDek8xdU5BS094WUxKYjFuRkdXcTdJTnBtcklva243cUlzbENjZnJBVFVzSnI1QUFnb3VnRExEUE84LXozeU5vV19mZXhQOGlrSmNENGwyOVFCYW4waEVGUHdLbFVIYVpzTGc1dFlIcDY4eUNvbW5uaUlQaXJHbi1DZ1otb3hWTDFDTE1pY2hrdm8",
+      "title": "Google Says Hacker Accessed Code From Two AI Models"
+    },
+    {
+      "author": "Press Trust of India",
+      "date": "2026-12-30T02:19:29.000Z",
+      "domain": "business-standard.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.business-standard.com/world-news/google-reports-cyber-intrusion-hacker-copies-code-from-2-gemini-ai-models-126122901372_1.html",
+      "title": "Google reports cyber intrusion, hacker copies code from 2 Gemini AI models"
+    },
+    {
+      "date": "2026-12-29T22:36:00.000Z",
+      "domain": "interestingengineering.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOLXNDNGNERnpwUlphamtjaXFEc2x5Vi15YjRybVdGSmdWdW50Y1JBMHdEVktsS2J4dlgwc1ozNXg1WlduUTlmZlhVbWJzYlN6QnktU2V4Z2Z1OGlmMHVTOUdhTVhVWEtyWTVicFhRc3NHTS1zeE11MmQtemZ0MDlHVzVsUkFkUGtKem1EUFhVRQ",
+      "title": "Hackers steal Google\u2019s Gemini code in first reported AI theft at major US firm"
+    },
+    {
+      "date": "2026-12-29T17:45:41.000Z",
+      "domain": "foxbusiness.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBaTTQwRlB0bE5ZUGxTM1ZyLVk3U0NtajJITVFxZ25XOWR0eUtucWd6empTRDZpbER6dDAyZmxWUEs1V3Jyd0VLUjBUUDV4YVJLQVpiS3FrY1p0NE0",
+      "title": "Google Gemini code theft raises questions about security of powerful AI models"
+    },
+    {
+      "date": "2026-12-29T18:44:04.000Z",
+      "domain": "journalrecord.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWEtSMVFUYk9QdXhxLXNCaDN1RUYyVnFQOFNoSlNWTGxFRC1vR1JmTF9JTXdORk4xek9oajlOXzV4U2NPSXdacDRTT0NzRXB3WFVLcTZnbWdDdmZ1MlVYZVVQdE5tdWlXYU5CU2lSa0U0YUFMQnNodFV6UzRPeHhqblRjOGZSdVNJNkhpSWQwd0Y",
+      "title": "Google says hacker stole code from two Gemini AI models"
+    },
+    {
+      "date": "2026-12-29T16:10:24.000Z",
+      "domain": "engadget.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaFBqZ0Q4a3RXUVdLV3RHT00xUEZpdHNhZ053eFhZcDZRQXZCQTZ5U3pPcFBtcm84RGhNOThfS1JPZk5QajlOWURNRUVEcUI1bnRSUHNUM3Q3YXl6RGNZVFQxY1pYTnR0NUtuS2pSYlJIZW1WWXdCOHE4dktYMUMxdy10ZERoaWF1QTVKcW4tM1RwSlUteENYdkcycnBtU1k",
+      "title": "Google Says A Hacker Stole Code From Two Of Its Gemini AI Models"
+    },
+    {
+      "author": "Senjo M R",
+      "date": "2026-12-29T19:59:47.000Z",
+      "domain": "rediff.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.rediff.com/news/report/googles-gemini-ai-models-hit-by-cyberattack-versions-of-code-stolen/20261230.htm",
+      "title": "Google Gemini AI models code stolen in cloud security breach"
+    },
+    {
+      "date": "2026-12-29T19:49:51.000Z",
+      "domain": "turkiyetoday.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUmJqMWFkSzV5S1dKazhpUkJpcXVXcG5EaTJrVUR4RC1tZDFzQy1DMFJXT1FQajBsLUtxNUV3U3dqRVF5dWYtdG5IOFh4SGRPbjdJWW50WXlmMFdOUUFwY1BvTjdkTFZWcVNvbzFwaG5QQkM0Q1FYQ3dyMU1IVEppdU1MLUVHcmFYSEVFaVhtdUhIYzdWajF5dWZ3M2xxSG44OHhwdHduXzZ1UDZ3UGxrZS1CMnZYYTdkOVRLQnVVeHRYRWN3aFE",
+      "title": "Hacker steals code from two of Google\u0027s Gemini 4 AI models in cloud testing breach"
+    },
+    {
+      "date": "2026-12-30T06:44:23.000Z",
+      "domain": "tori.ng",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.tori.ng/news/329464/hacker-breaks-into-google-ai-system-and-steals-sec.html",
+      "title": "Hacker Breaks Into Google AI System and Steals Secret Code"
+    },
+    {
+      "date": "2026-12-30T03:21:06.000Z",
+      "domain": "thehindubusinessline.com",
+      "image": "https://kagiproxy.com/img/Idu1nyQaLoYDlLUHR1Yz4mhJ7Y4uVFZ_1XG66hpUzjfIUbr7lVbI9EMuLTeWWAIMlpZzNYjFxDfmu3CjIL0ESlZ4DKsMlz6HEpcBPZ97U2FeOS8yM-c93N1skP6s2pextTqVwuNY-rpfI44rx7oAJJPb78qvj6ii6m7BtkmLzMYLQD70N6XyaN60t8lXKY48eTh7s_nYWYMgPhKLxpEk_Qu75gNDipJxZ0MmvsqQZnwwtQl3qg04W4jnTW4ROOA6Q0MtdizPNQ",
+      "image_caption": "",
+      "link": "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece",
+      "title": "Google Gemini AI code stolen in cyberattack, raising fears of more sophisticated hacks"
+    },
+    {
+      "author": "Malcolm Owen",
+      "date": "2026-12-29T20:45:32.000Z",
+      "domain": "appleinsider.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://appleinsider.com/articles/26/12/29/google-gemini-models-stolen-in-major-ai-code-breach",
+      "title": "Google Gemini models stolen in major AI code breach"
+    },
+    {
+      "date": "2026-12-30T03:59:22.000Z",
+      "domain": "sofx.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPejhacGdsQ1RuZlF6ZWhCaUxPd0JGeEFPMDVrZlZCWUlGdG11QjdlY0VQUy1aVHE0TXFTQ1VmS0ZWSU1DOHMyX25SUlZZc0NudUcwTzhPWEU4S1V1UFdyZGdSQ2V6UDBpWVRYbmRJMnVDdW1xUDBVSkY1dlEyeDNaTExmdlZuTXo3M2lvZGI4Zjc2VDhacUgxTWtXMlB6cXBXeVZhbHZDc1Q",
+      "title": "Google Says Intruder Stole Code From Two Gemini 4 Models, Including Cyber-Focused AI"
+    },
+    {
+      "date": "2026-12-29T14:52:00.000Z",
+      "domain": "cnbc.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUnlFTGdCN0gtaXhuR2YtYUtVUkk0WEtid3pCdmU4VUgxOWFSTzkyWkJ1VFJLSm1qVkZGN29wMGxhUjFTUGsySmkxdHRNaHcyNGIwMDhyYld2bHlhZkVXR0dhRmpscm9uYVNMc2ZaQkVsNmZPMnRxaHMxbGFRQjV2OUlPcWJDUDNhRzh1SmVJenFST1BsenRyVlNidEFpU1k",
+      "title": "Google says attacker stole code of two Gemini AI models"
+    },
+    {
+      "author": "Sofia Elizabella Wyci\u015blik-Wilson",
+      "date": "2026-12-29T18:23:37.000Z",
+      "domain": "betanews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://betanews.com/article/hackers-steal-google-gemini-4-ai-model-code/",
+      "title": "Google confirms Gemini 4 AI model code stolen in cyberattack"
+    },
+    {
+      "date": "2026-12-30T03:57:31.000Z",
+      "domain": "vnexpress.net",
+      "image": "",
+      "image_caption": "",
+      "link": "https://vnexpress.net/google-bi-danh-cap-ma-nguon-hai-mo-hinh-ai-gemini-5161743.html",
+      "title": "Google b\u1ecb \u0111\u00e1nh c\u1eafp m\u00e3 ngu\u1ed3n hai m\u00f4 h\u00ecnh AI Gemini"
+    },
+    {
+      "date": "2026-12-30T05:52:04.000Z",
+      "domain": "indianexpress.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://indianexpress.com/article/technology/tech-news-technology/google-breach-gemini-ai-models-what-hackers-stole-11026557/",
+      "title": "Hackers break into Google Gemini\u2019s AI testing environment: Here\u2019s what they stole"
+    },
+    {
+      "author": "BeauHD",
+      "date": "2026-12-29T17:00:00.000Z",
+      "domain": "slashdot.org",
+      "image": "",
+      "image_caption": "",
+      "link": "https://tech.slashdot.org/story/26/12/29/1624237/google-confirms-hacker-stole-code-from-two-gemini-4-ai-models",
+      "title": "Google Confirms Hacker Stole Code From Two Gemini 4 AI Models"
+    },
+    {
+      "author": "The Hacker News",
+      "date": "2026-12-29T16:11:48.000Z",
+      "domain": "thehackernews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack"
+    },
+    {
+      "author": "Lawrence Abrams",
+      "date": "2026-12-29T15:00:16.000Z",
+      "domain": "bleepingcomputer.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+      "title": "Google confirms hackers stole Gemini 4 AI model code in breach"
+    },
+    {
+      "author": "Reuters",
+      "date": "2026-12-29T20:56:01.000Z",
+      "domain": "scmp.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
+      "title": "Google says hacker stole code from 2 Gemini AI models in data breach"
+    },
+    {
+      "author": "Reuters",
+      "date": "2026-12-29T17:27:37.000Z",
+      "domain": "dawn.com",
+      "image": "https://kagiproxy.com/img/hFa53r20DxwAO42N7OXkFq65oUPMpBp6ocKL2cTda9V5Zwd5YvCfarCpViq9uBcolFpG-mXXVyA4MRNlp6UteslcL9tcAxOjDn3s89TJtpgm",
+      "image_caption": "Google Gemini lettering, during the opening of Google\u0027s new Artificial Intelligence (AI) centre in Berlin, Germany, March 5, 2026. \u2014 Reuters",
+      "link": "https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+      "title": "Google says hacker stole code of two Gemini AI models in data breach"
+    },
+    {
+      "author": "Bradly Shankar",
+      "date": "2026-12-29T20:01:46.000Z",
+      "domain": "mobilesyrup.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://mobilesyrup.com/2026/12/29/google-hacker-stole-gemini-code-data-breach/",
+      "title": "Google says hacker stole Gemini code in data breach"
+    },
+    {
+      "author": "Igor Bonifacic",
+      "date": "2026-12-29T16:10:24.000Z",
+      "domain": "engadget.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+      "title": "Google says a hacker stole code from two of its Gemini AI models"
+    },
+    {
+      "author": "Pradeep Viswanathan",
+      "date": "2026-12-29T16:20:01.000Z",
+      "domain": "neowin.net",
+      "image": "https://kagiproxy.com/img/zkByHUFisT8cxQU9-6pAT6-oPvO3-5e4HtjfkoFkbMNj4Lr9XpEo5gq_66PIBORDx010_FzvXoMYT0tYP64ez09R10Wma7fnv-LN_kVeCphogbsrkg0f0j5D0JzCjSVwyQOMqUEajlyv4UPgt7V-5Lc",
+      "image_caption": "",
+      "link": "https://www.neowin.net/news/beyond-distillation-hackers-directly-steal-googles-gemini-ai-model-code/",
+      "title": "Beyond distillation: Hackers directly steal Google\u0027s Gemini AI model code"
+    },
+    {
+      "author": "Eduard Kovacs",
+      "date": "2026-12-29T17:58:28.000Z",
+      "domain": "securityweek.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+      "title": "Google Working to Identify Hacker Who Stole Gemini AI Code"
+    },
+    {
+      "author": "Juli Clover",
+      "date": "2026-12-30T00:48:39.000Z",
+      "domain": "macrumors.com",
+      "image": "https://kagiproxy.com/img/HWSWGjv5qUwPO3k-3X6Y9UrsDMXBzT5OBtwJUYeSLH6_bzeu_kFxlqkpvWmlEPyBS_gNzHQTdv5yBxx4pXjHsqBLVX-zkrPzq6MA2GVK1CEtI0hqFN3r41eM7g-2xKxKf7r06fDCoiJKlw",
+      "image_caption": "",
+      "link": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/",
+      "title": "Hacker Stole Google Gemini AI Code"
+    },
+    {
+      "author": "Jean Leon",
+      "date": "2026-12-29T17:01:58.000Z",
+      "domain": "androidheadlines.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.androidheadlines.com/2026/12/google-confirms-gemini-4-hydrogen-carbon-code-breach.html",
+      "title": "Google Confirms an Attacker Stole Gemini 4 Hydrogen and Carbon Code in a Holiday Breach"
+    },
+    {
+      "author": "Shimon Das",
+      "date": "2026-12-29T18:39:35.000Z",
+      "domain": "digitaltrends.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.digitaltrends.com/computing/google-confirms-a-holiday-break-in-hacker-manages-to-steal-code-for-two-gemini-ai-models/",
+      "title": "Google confirms a holiday break-in, hacker manages to steal code for two Gemini AI models"
+    },
+    {
+      "author": "Brendan Taylor",
+      "date": "2026-12-29T15:54:43.000Z",
+      "domain": "insiderpaper.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://insiderpaper.com/google-hit-by-christmas-cyberattack-hacker-steals-code-from-two-gemini-ai-models/",
+      "title": "Google Hit by Christmas Cyberattack, Hacker Steals Code From Two Gemini AI Models"
+    },
+    {
+      "author": "Naomi Li Gan",
+      "date": "2026-12-30T01:27:21.000Z",
+      "domain": "techinasia.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.techinasia.com/news/google-reports-theft-code-2-gemini-ai-models",
+      "title": "Google reports theft of code from 2 Gemini AI models"
+    },
+    {
+      "author": "Abdul Wasay",
+      "date": "2026-12-30T04:20:42.000Z",
+      "domain": "techjuice.pk",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.techjuice.pk/gemini-code-theft-carbon-hydrogen-weights/",
+      "title": "Hackers Just Stole Gemini 4 Carbon and Hydrogen Code From Google"
+    },
+    {
+      "author": "Abner Li",
+      "date": "2026-12-29T15:57:12.000Z",
+      "domain": "9to5google.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/",
+      "title": "Google suffers \u2018cyber intrusion\u2019 over Christmas, Gemini Carbon \u0026 Hydrogen code stolen"
+    },
+    {
+      "author": "Matt Rosoff",
+      "date": "2026-12-29T23:24:30.000Z",
+      "domain": "theregister.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
+      "title": "Google cries thief as attacker steals code from two AI models"
+    },
+    {
+      "author": "Akshay Gangwar",
+      "date": "2026-12-30T06:38:50.000Z",
+      "domain": "androidauthority.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.androidauthority.com/google-gemini-4-hydrogen-carbon-code-stolen-3750838/",
+      "title": "Google says an attacker made off with Gemini 4 Hydrogen and Carbon code"
+    },
+    {
+      "author": "Digitech Bytes",
+      "date": "2026-12-30T06:31:44.000Z",
+      "domain": "digitechbytes.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://digitechbytes.com/technology-news-gadgets/the-grinch-gemini-and-the-question-of-ai-weights/",
+      "title": "The Grinch, Gemini, And The Question Of AI Weights"
+    },
+    {
+      "author": "Louis Columbus",
+      "date": "2026-12-29T23:15:51.000Z",
+      "domain": "venturebeat.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://venturebeat.com/security/an-attacker-copied-gemini-4-code-from-a-google-test-environment-here-are-3-security-checks-for-yours",
+      "title": "An attacker copied Gemini 4 code from a Google test environment. Here are 3 security checks for yours."
+    },
+    {
+      "author": "Blake Stimac",
+      "date": "2026-12-29T18:34:30.000Z",
+      "domain": "cnet.com",
+      "image": "https://kagiproxy.com/img/Es-gC2ZsPSIbRhDWfMaYvBymnWmLhspq_iGJQOpzz_6o37UFcvlFXrvnHCrvzDTooWNNcOqQYZIvKmFwM3PYSAcgVRhv_xy0ZH_0obVPcRuEdIAZGdvhS2slDrElR4yL3TI1KLulhoT0XpJz8aAR1M-p1UnRErzVlw",
+      "image_caption": "",
+      "link": "https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/",
+      "title": "Gemini 4 Code Stolen in Christmas Cyberattack"
+    },
+    {
+      "date": "2026-12-30T03:43:45.000Z",
+      "domain": "bbc.co.uk",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack"
+    },
+    {
+      "date": "2026-12-29T22:25:02.000Z",
+      "domain": "techmeme.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.techmeme.com/261229/p22#a261229p22",
+      "title": "Google is working with the FBI on the theft of Gemini 4 Carbon and Hydrogen code; a source says the models would be \"hard\" to recreate from the stolen copies (Financial Times)"
+    },
+    {
+      "date": "2026-12-29T21:08:46.000Z",
+      "domain": "cnbc.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+      "title": "Google says attacker stole code of Gemini AI models in cyber breach"
+    },
+    {
+      "author": "Tosin Oyediran",
+      "date": "2026-12-30T06:49:03.000Z",
+      "domain": "punchng.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://punchng.com/google-confirms-theft-of-code-from-two-gemini-ai-models/",
+      "title": "Google confirms theft of code from two Gemini AI models"
+    },
+    {
+      "author": "Brendan Ruberry",
+      "date": "2026-12-29T22:26:24.000Z",
+      "domain": "semafor.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.semafor.com/article/12/29/2026/google-says-some-gemini-code-stolen",
+      "title": "Google says some Gemini code stolen"
+    },
+    {
+      "date": "2026-12-29T16:57:00.000Z",
+      "domain": "afr.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMENydnF2MzRyMVo2eENvX1NMdy0tWWFaVWJKdkJGNXBSV1NUUDVHbE5neFNlSzByZzc1S2FLNFlJbnJ2dnBqNEJ2c0FlWGdwRlFoQjdEQmV1MnA3RXJYX1g0aXJ5MGp2aDR4OGtGWXBwbERpQW1WQVdEZlgtV3ZoTmVDbTZmZGxVWXQzdTZldUl1QnVQelg3cFdUSElFUWxUc1hhWmRWZw",
+      "title": "Google system breached by hacker who stole Gemini AI code"
+    },
+    {
+      "author": "Ryan Deffenbaugh",
+      "date": "2026-12-29T16:37:43.000Z",
+      "domain": "investors.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.investors.com/news/technology/google-stock-cyberattack-gemini-code-stolen/",
+      "title": "Google Says Attacker Stole Code From Two Gemini AI Models In Christmas Cyberattack"
+    },
+    {
+      "date": "2026-12-29T14:33:46.000Z",
+      "domain": "ndtv.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaGR2aGYwd3RXWlJJS1RFd1BOMlhjU2VJRVlYQ3FWckdCSWFRNXhMOVhoVW1GbjkzSGFuUGJ5SlFHTUprTDRFMl9xdE9kTjFHcFBaZmY0R3VIdTVXYjhRUFpHQkRXZ0pwRGpKTWJVRVhPMjAxSlM4eXZEMDhjb0tKbjBHSlppeXZMN0NvNUNYZkJqTkZGbzJBMnlvZEZBdE1ORWduUHd0UFFPSXl3bUpmOUt1dUprSDFIc2ZtZjQxblpKUkHSAcsBQVVfeXFMUE5yV2wwUFZaV1ZYSmhEZTktMEl0bFRJbTNrdDFaeGRoRVhoYmNYU3NlQmNJUm11NDBLQ21wRXlzMm1sZDFfRE5YQVF2NW41akNXYWFRNXpqajJlNFBQR2E0LWw1dE1nc3RUOHhRbHI1a0JqaHBKdkhwalhLU3hBN2xTQjZNbFdFTDFYbS1UMU1kRWFUcGt6cDdCRHZBNzhaSEdnbmxOdkw1VGZnUG14RWZ4ZTJmTm9XektsUEpaMjR1M3J1TlExRnpVdUU",
+      "title": "Google Says Gemini AI Models\u0027 Code Stolen. Hacker Used Employee Credential"
+    },
+    {
+      "date": "2026-12-29T19:30:19.000Z",
+      "domain": "thedesk.net",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBuTE94RmFRZXBjMW5KZnRib2VvUk9FY0ZqWS1FQ1llcWl1ZllGbWViaW1jR01nZGVFTzF0ekNEeGl2dDZTcGlwVTZPcEttMXBQdUtsOGFydkttZTdnUFNjY2lORi1wVzdoOVlWTm5vaHhiaVR2NVdv",
+      "title": "Google says hacker stole source code from Gemini models"
+    },
+    {
+      "author": "Times of Oman",
+      "date": "2026-12-30T01:35:50.000Z",
+      "domain": "timesofoman.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://timesofoman.com//article/181010-google-confirms-theft-of-code-from-two-gemini-ai-models-in-cyberattack-no-customer-data-accessed",
+      "title": "Google confirms theft of code from two Gemini AI models in cyberattack; no customer data accessed"
+    },
+    {
+      "date": "2026-12-29T18:09:00.000Z",
+      "domain": "nypost.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZ0p4T2hDekUzOG1mTXNQUVhDMkpKVWtrY2hZM3U5bUdnRl9PSG9GTHpaQmlTY1FhY0lxRHpILVdENGhISTZlay10WVRXS2hmWEZmc0dvQUZ5bmNSREE5LWl1SjJpWDdnd1BfQTlhRl9CRm50TFY5VndhUng0TE0zcWphc2JWNzNLb2h2a1V3enFoWHpxM2lhRzQ0b0VzVUVzNW5rWS1QdXRSZHh4",
+      "title": "Google says hacker stole code of two widely available Gemini AI models in data breach"
+    },
+    {
+      "date": "2026-12-30T06:33:45.000Z",
+      "domain": "hurriyetdailynews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.hurriyetdailynews.com/google-says-hacker-accessed-code-from-two-ai-models-231182",
+      "title": "Google says hacker accessed code from two AI models"
+    },
+    {
+      "date": "2026-12-29T21:19:43.000Z",
+      "domain": "pymnts.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPc2xRUmlkVFZWd3NHMGhBbXJaWUczVVl3ZGxFUGw3aVN1ZTZ5SUNNUXdiRXJPbnkwbHphak5MdmFqcU9qcnB6Q3p6TWZNZU1CMXJlMnJqcjRqcVZWN2xGbGQtRlpfUjVsVkk5eHhvbWg1bVh4aWhHbDRRQWdzd25yczR6SGExeUx0QWREcEs3YjNwemQzRlpj",
+      "title": "Google Says Hackers Stole Code From Gemini Models"
+    },
+    {
+      "author": "Reuters",
+      "date": "2026-12-29T10:27:04.000Z",
+      "domain": "tribune.com.pk",
+      "image": "",
+      "image_caption": "",
+      "link": "https://tribune.com.pk/story/2648017/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+      "title": "Google says attacker stole code of two Gemini AI models in data breach"
+    },
+    {
+      "date": "2026-12-29T19:58:41.000Z",
+      "domain": "dealroom.co",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX0xLN25SbnVBUkdUX3NNQ251WEFFXzR1QzQzQkc3SUdYdzg1TFdCMEF2S2RrQW1RTFlxLTJNSnNqZS1NNkxlSWJtSnZpQTQ0akZZSGtkX1FkVEQ3S20tNEwyT1h5LUhfMnp1bWpseExCX0lING9CMU94RUcwTTRrMEY5OGRvZnhUQVA0YS1Oenp0djFWeUo5SkdWQVJ1LVpOUzA2d3JCQzhQUQ",
+      "title": "Google says a hacker stole code from two Gemini AI models over Christmas"
+    },
+    {
+      "date": "2026-12-30T06:42:00.000Z",
+      "domain": "nasdaq.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOb0dmX2puWUItTGx2aDZhUms1LVVWN0N5d29naWx6YXFabGx1VlptaDBKNDd2bFVlMUc3Z0VBRE5WRWhwSFBacnFVYVdfQ0ZJc01Zd2h5RDZuOE9WMmtZWmFrZUs3Q2JNTU82WXZqMnEydVljR240NTlLVTdGWmIzajZQZHVrLXlQbTIwM3Nn",
+      "title": "Google Says Hacker Accessed Code From Two Gemini AI Models"
+    },
+    {
+      "author": "Brent D. Griffiths",
+      "date": "2026-12-29T16:05:10.000Z",
+      "domain": "businessinsider.com",
+      "image": "https://kagiproxy.com/img/KR21YKPKpxlvsMgsUk9ha1nOwnk7S_CKR8-pKRuxWiNY8V37c_Nn4D7dUfCD27U5TbfI18CCDbAoEnxHDvQYEvghh1Oo2cNubzAT7BjmtMEnr-UouKk",
+      "image_caption": "",
+      "link": "https://www.businessinsider.com/google-hack-christmas-gemini-4-ai-models-code-copies-2026-12",
+      "title": "Google says code from two of its AI models was stolen in Christmas hack"
+    },
+    {
+      "date": "2026-12-29T16:15:00.000Z",
+      "domain": "cbsnews.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.cbsnews.com/news/alphabet-gemini-code-stolen-cloud-breach/",
+      "title": "Hacker stole code from 2 of Google\u0027s Gemini AI models"
+    },
+    {
+      "date": "2026-12-29T19:11:29.000Z",
+      "domain": "ft.com",
+      "image": "",
+      "image_caption": "",
+      "link": "https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54",
+      "title": "FBI investigates theft of Google\u2019s state of the art AI model"
+    },
+    {
+      "author": "Jose Antonio Lanz",
+      "date": "2026-12-29T20:34:57.000Z",
+      "domain": "decrypt.co",
+      "image": "https://kagiproxy.com/img/IN3igMElDYctC2SHIua0Rko06ydE_UPjEep3Lxtu82KpAuU3ydjd18EEnrMfelB4vhzSwZ41URufMtQPPykjxJyxZ0sSfxr8oNCp5bpwMEIOyJTzJlFuqLz4lZQH1E3XtF3UFNgmwaoXWW5yPNE",
+      "image_caption": "",
+      "link": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
+      "title": "FBI Investigates Hack That Stole Code From Google\u2019s Most Powerful AI Model"
+    }
+  ],
+  "business_angle": [
+    "The targeted models had been released only weeks earlier, and Reuters reported that stolen material could help a competitor match or leapfrog Google\u2019s development [reuters.com#1]."
+  ],
+  "category": "AI",
+  "cluster_number": 4,
+  "did_you_know": "Google made USB security keys mandatory for employee access in 2017. The following year, it told cybersecurity journalist Brian Krebs that it had seen no reported or confirmed employee account takeovers since introducing the requirement [pcmag.com#1].",
+  "domains": [
+    {
+      "favicon": "/api/favicon-proxy?domain=nytimes.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "nytimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=barrons.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "barrons.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ft.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "ft.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=gizmodo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "gizmodo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=theguardian.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "theguardian.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=reuters.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "reuters.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=yahoo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "yahoo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=slashdot.org\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "slashdot.org"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cbsnews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "cbsnews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=firstpost.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "firstpost.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cnbc.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "cnbc.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=indianexpress.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "indianexpress.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aa.com.tr\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aa.com.tr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=macrumors.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "macrumors.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=pcmag.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "pcmag.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=engadget.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "engadget.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thehackernews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thehackernews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nacionale.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "nacionale.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=bleepingcomputer.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "bleepingcomputer.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=independent.co.uk\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "independent.co.uk"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aawsat.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aawsat.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=bloomberg.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "bloomberg.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=claimsjournal.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "claimsjournal.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aljazeera.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aljazeera.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cryptopolitan.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "cryptopolitan.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=khaama.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "khaama.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=futurism.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "futurism.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=observatorioblockchain.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "observatorioblockchain.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=securityaffairs.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "securityaffairs.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=bbc.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "bbc.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=sky.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "sky.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nairametrics.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "nairametrics.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=koreadaily.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "koreadaily.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=business-standard.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "business-standard.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=businesstimes.com.sg\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "businesstimes.com.sg"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=deccanchronicle.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "deccanchronicle.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=freepressjournal.in\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "freepressjournal.in"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=abplive.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "abplive.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=jacarandafm.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "jacarandafm.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=interestingengineering.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "interestingengineering.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=foxbusiness.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "foxbusiness.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=journalrecord.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "journalrecord.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=rediff.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "rediff.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=turkiyetoday.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "turkiyetoday.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=tori.ng\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "tori.ng"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thehindubusinessline.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "thehindubusinessline.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=appleinsider.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "appleinsider.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=sofx.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "sofx.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=betanews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "betanews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=vnexpress.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "vnexpress.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=slashdot.org\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "slashdot.org"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thehackernews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thehackernews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=bleepingcomputer.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "bleepingcomputer.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=firstpost.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "firstpost.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=betanews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "betanews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=appleinsider.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "appleinsider.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=scmp.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "scmp.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=dawn.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "dawn.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nytimes.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "nytimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=pcmag.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "pcmag.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=mobilesyrup.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "mobilesyrup.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=gizmodo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "gizmodo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=engadget.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "engadget.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=neowin.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "neowin.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=theguardian.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "theguardian.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=securityweek.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "securityweek.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=macrumors.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "macrumors.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=androidheadlines.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "androidheadlines.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=digitaltrends.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "digitaltrends.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=insiderpaper.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "insiderpaper.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techinasia.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "techinasia.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techjuice.pk\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techjuice.pk"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=indianexpress.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "indianexpress.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=futurism.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "futurism.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=9to5google.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "9to5google.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=theregister.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "theregister.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=androidauthority.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "androidauthority.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=digitechbytes.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "digitechbytes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=venturebeat.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "venturebeat.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cnet.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "cnet.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=bbc.co.uk\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "bbc.co.uk"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=techmeme.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "techmeme.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aawsat.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aawsat.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cnbc.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "cnbc.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nairametrics.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "nairametrics.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=freepressjournal.in\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "freepressjournal.in"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aa.com.tr\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aa.com.tr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=yahoo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "yahoo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=punchng.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "punchng.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aljazeera.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aljazeera.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=semafor.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "semafor.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=journalrecord.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "journalrecord.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=claimsjournal.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "claimsjournal.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=afr.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "afr.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=sofx.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "sofx.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=business-standard.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "business-standard.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=investors.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "investors.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=rediff.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "rediff.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ndtv.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ndtv.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=turkiyetoday.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "turkiyetoday.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thedesk.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thedesk.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=timesofoman.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "timesofoman.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nypost.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "nypost.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=hurriyetdailynews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "hurriyetdailynews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=pymnts.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "pymnts.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=tribune.com.pk\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "tribune.com.pk"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=vnexpress.net\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "vnexpress.net"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=dealroom.co\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "dealroom.co"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nasdaq.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "nasdaq.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ft.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "ft.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=reuters.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "reuters.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cnbc.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "cnbc.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nytimes.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "nytimes.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=firstpost.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "firstpost.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=businessinsider.com\u0026quality=fast",
+      "isPaywalled": true,
+      "name": "businessinsider.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=cbsnews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "cbsnews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=macrumors.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "macrumors.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=bbc.co.uk\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "bbc.co.uk"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=nairametrics.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "nairametrics.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aawsat.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aawsat.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=decrypt.co\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "decrypt.co"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=thehackernews.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "thehackernews.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=yahoo.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "yahoo.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=ndtv.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "ndtv.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aa.com.tr\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aa.com.tr"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=aljazeera.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "aljazeera.com"
+    },
+    {
+      "favicon": "/api/favicon-proxy?domain=claimsjournal.com\u0026quality=fast",
+      "isPaywalled": false,
+      "name": "claimsjournal.com"
+    }
+  ],
+  "economic_implications": "",
+  "emoji": "\ud83d\udd10",
+  "feed_category": "AI, Technology, Business",
+  "future_outlook": "",
+  "geopolitical_context": "",
+  "heading_level": 1,
+  "historical_background": "Meta initially shared LLaMA with approved researchers under a noncommercial license. Download instructions for the full model later circulated through 4chan and GitHub; the source of the leak was never confirmed, and Meta said it would share the model only with selected researchers afterward [nacionale.com#1]. In a separate Google case, former engineer Linwei Ding uploaded more than 2,000 pages about the company\u2019s AI data-center hardware and software, including TPU and GPU systems, to a personal cloud account [nacionale.com#1].",
+  "humanitarian_impact": "",
+  "industry_impact": [],
+  "international_reactions": [],
+  "item_category": "Ai Security",
+  "key_players": [],
+  "location": "",
+  "number_of_titles": 55,
+  "perspectives": [
+    {
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ"
+        }
+      ],
+      "text": "Google: Google said frontier AI developers need collective defense and pledged to share threat intelligence, coordinate with partners, restrict misuse and strengthen its safeguards [thehackernews.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3"
+        }
+      ],
+      "text": "Helen Toner, former OpenAI board member: Toner warned that stolen weights could enable use of the model without safeguards for dangerous applications, including biological-weapons research [aljazeera.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Business Standard",
+          "url": "https://www.business-standard.com/world-news/google-ai-breach-stokes-fears-of-stolen-code-used-as-cyberattacks-126123000139_1.html"
+        }
+      ],
+      "text": "John Watters, head of cybersecurity startup iCOUNTER: Watters warned that if the attacker obtained model weights, they could run a model without its safeguards, potentially enabling criminal use."
+    },
+    {
+      "sources": [
+        {
+          "name": "Business Standard",
+          "url": "https://www.business-standard.com/world-news/google-ai-breach-stokes-fears-of-stolen-code-used-as-cyberattacks-126123000139_1.html"
+        }
+      ],
+      "text": "Evan Pe\u00f1a, chief offensive security officer at Armadin: Pe\u00f1a said companies should treat frontier AI labs as top-tier intelligence targets, warning that a complete model could help find vulnerabilities in other products at scale."
+    },
+    {
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        }
+      ],
+      "text": "Google: Google said it had seen repeated attempts to access, distill or exfiltrate AI model code and called for companies to share threat intelligence and coordinate defenses [thehackernews.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3"
+        }
+      ],
+      "text": "Helen Toner, former OpenAI board member: Toner urged Google to clarify whether model weights were taken, warning that their theft could make it possible to use the models without safeguards for dangerous purposes, including biological-weapons research [aljazeera.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3"
+        }
+      ],
+      "text": "Bill Howe, co-founder of the Center for Responsible AI Systems and Experiences at the University of Washington: Howe urged a standing independent committee, backed by law, to investigate AI-security incidents quickly [aljazeera.com#1]."
+    },
+    {
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3"
+        }
+      ],
+      "text": "Toby Walsh, artificial-intelligence expert at the University of New South Wales: Walsh questioned why AI companies train models on knowledge about biological weapons and argued that security should include stronger protection for sensitive code, such as hardware keys or air-gapped systems [aljazeera.com#1]."
+    }
+  ],
+  "primary_image": {
+    "caption": "Google Gemini lettering, during the opening of Google\u0027s new Artificial Intelligence (AI) centre in Berlin, Germany, March 5, 2026. \u2014 Reuters",
+    "credit": "dawn.com",
+    "link": "https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+    "url": "https://kagiproxy.com/img/P9neiDYbqUYGMa6fBwNKUbnjTQmQzFVOeC6T4PChLm10GmzhQBg5fYr2CHlIL5ScqkZjDel8aUU7YPh_fgGMGRoG4ucRfVbdnm0TkwUd6_gK"
+  },
+  "published": "2026-12-30T12:00:11.765Z",
+  "quote": "It could bring China closer to the US in the race to lead in AI, or allow a criminal actor to perform cyberattacks with capabilities and a scale they\u0027ve not had before.",
+  "quote_attribution": "Jacaranda FM (AFP)",
+  "quote_author": "Sella Nevo, founding director of the RAND Center on AI, Security, and Technology",
+  "scientific_significance": [],
+  "secondary_image": null,
+  "source_urls": [
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUVFkMkV0NmJ5V2RMU3N1S2RQSktXWE1PX2tMSlUzbWlLRXMxWHNRZ0VJbjFrZ004c3dCTzlJSk1wRjJpSkhnM2dCeTh4cGY4VGVCSlhqZ0htLXV4bXFaOXdUa1R1UHpacUQtM0s2b1g0VmNZbnVVaTJFeE1sODJKQWJ2dWYyZDNVRjIyZmJmTDVfMEh1",
+    "https://insiderpaper.com/google-hit-by-christmas-cyberattack-hacker-steals-code-from-two-gemini-ai-models/",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOEdPdThhRHNiS1Nqd29TY2ljR0lEYjlUczlsQkdRaEVtUUlEd0U1VV85c0pvM09ESmV4QktlWjdfMndCZkRGY0ZJYk8wOEZyNzJoc01vNGkzc1VlMlZCb2I2dnd5VVNMSlFqZEFVVXI4Z2tHbW44ZUVPakFPWlFlMGJZSXNZUGh2OXZJS0x0eFg3S2tQZ0RWaXRaaXN2WjVYakYwUkw3aw",
+    "https://www.androidauthority.com/google-gemini-4-hydrogen-carbon-code-stolen-3750838/",
+    "https://nairametrics.com/2026/12/30/google-suffers-security-breach-as-hacker-steals-gemini-ai-code-amid-rising-cyberattacks/",
+    "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+    "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9zamJWbGZoci03STZSYzFLbnh0b0d3bFlaeDRITDZQX2ZuemtSZjdrLVNCVWVnOXJUbDBSNGhjcWpTd3pEZWkzNHlIRmluVWFjeDZ3emR2QQ",
+    "https://gizmodo.com/two-of-googles-most-powerful-ai-models-were-hacked-over-christmas-2000858369",
+    "https://www.techjuice.pk/gemini-code-theft-carbon-hydrogen-weights/",
+    "https://www.digitaltrends.com/computing/google-confirms-a-holiday-break-in-hacker-manages-to-steal-code-for-two-gemini-ai-models/",
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQkJrYVlPQUNjR2l2NDhIZUxTczhzT1VfdVBPbmVDWXUxMHROQndDQTdkOTFILUctSTlRckc2YVZlOUVPMWtDMERXSmdvOWZyVFlQMlNWN1RZN3ViMnZHRzhFSl8tbGNNUjFtekFHalJZMmoxUzVKNjEyUUh1REJzYmFGOV9saGdQMG96MFlPU2xoSnk2SGc4VEJQVDd0bm1tY2FfTEJTYzBScXg2WTBrVA",
+    "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxNcHJVN3RXek1YMVRxemduUG11djU0QlNQRUE4dzRnalI4VlJJT0ljSV81REhTT0V4SkdEd3dSQzVKZVRoSzU0Vm9JbU04bUJWYUY2YW5mWThfS2hDUGRKbFd4UnplN1NaalRGWnM4cWxmdFpXMEJoOWdySGpkdG1RdzNTTTFLNjU0Z0RxclR2NncwMU9sRldSUjJWNGVFeUVLcUhFMlhQY9IBrAFBVV95cUxONUk0dUQwYkxmcXhMTlAyU0hjX1Mwd09ZMUV2VkE5a1cyWGZjZlNLSEpYb2ZMVWtPUWlDOTJLelJjUTFmWEVkUDNkT0VDbk0ydHJpajNOclZhM1RrU0lWOThYaUx3OGpRaFBQRm00UFdvcU9uR1FYcUxZcXRtSHNVRW9pQTlVNHBtcWZ0VzVyeENMZElITjdrdXNTckNXTWZCSTB0QVYzU2NubDl0",
+    "https://english.aawsat.com/node/5358219",
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcGVkNzJXWUUxTHVwSzZRRlVRWW9ZWG01Ry1CX3A3dnNYaWVaUHI5aUlocUMzNE9TZVFqMExFSExPa2lPb0JzMXNDdVRGZVpqc0U2SXNsTHN6X3RDSmVYSUVQZ2RuM0RYcGI1QkhRWUdtWjc2ZGZYTV9ma3VKWExfemhnRQ",
+    "https://timesofoman.com//article/181010-google-confirms-theft-of-code-from-two-gemini-ai-models-in-cyberattack-no-customer-data-accessed",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxOb0dmX2puWUItTGx2aDZhUms1LVVWN0N5d29naWx6YXFabGx1VlptaDBKNDd2bFVlMUc3Z0VBRE5WRWhwSFBacnFVYVdfQ0ZJc01Zd2h5RDZuOE9WMmtZWmFrZUs3Q2JNTU82WXZqMnEydVljR240NTlLVTdGWmIzajZQZHVrLXlQbTIwM3Nn",
+    "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE03TXVwM3VPLVZpYkVoclRnNWxxMzlTVkIwdDEzRVNVZ2dqaGZfQXlsMzh6bEJHUWNuYU1BdEZ1UDFZZFMwMUcwN1c3TmR0QzhTQXhWa1JDNHdFX1E",
+    "https://futurism.com/artificial-intelligence/google-hacker-stole-ai-models",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE",
+    "https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/",
+    "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWEtSMVFUYk9QdXhxLXNCaDN1RUYyVnFQOFNoSlNWTGxFRC1vR1JmTF9JTXdORk4xek9oajlOXzV4U2NPSXdacDRTT0NzRXB3WFVLcTZnbWdDdmZ1MlVYZVVQdE5tdWlXYU5CU2lSa0U0YUFMQnNodFV6UzRPeHhqblRjOGZSdVNJNkhpSWQwd0Y",
+    "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRXl5SXhwT1FIVDJ6RXdaLWxDLXlUOXNCOXdxM0ZOVHl4dU1IclRVaTVOc2J3UlBtR3dUczAzQWxJRWFldGJHRHR3VUIydWJjdHpNWjJYbTNycVVpRlpiSzF4VWwxMzZRdWlrUnhTTVJzU2pQTTFCekJ5dEVrZDA4UHpLVlRuSlFyNE1Yd0FrcHhEcmRWWDRnbWxGcDdTWlgyZWNWZVBFemFLRWNMQ3N3Rzl4Wmk1VWRldXpzb3Rn",
+    "https://tech.slashdot.org/story/26/12/29/1624237/google-confirms-hacker-stole-code-from-two-gemini-4-ai-models",
+    "https://appleinsider.com/articles/26/12/29/google-gemini-models-stolen-in-major-ai-code-breach",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOV3Q4OXBnbEs0TVlJUG1JekI5ZDhIeTk0T1NQRjR1NXJ5Y195R1FwUVlpeWJEaVptbTA5ZURpbWd6a3VZbHgteUpoOFIwWThDWkJMdjRZbHZpUWx3ZGtEcW51aW5FYS1aVDRxSlUwZWpfTUtYVGpRUG1MUDRiMDZMdjA2TXpDZUFCYm8xbWcwUkVsWFJrdzdQRlZQLVJGSkU3MkpvbzF5cmI",
+    "https://indianexpress.com/article/technology/tech-news-technology/google-breach-gemini-ai-models-what-hackers-stole-11026557/",
+    "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-code-stolen-in-cyberattack-raising-fears-of-more-sophisticated-hacks/article71871195.ece",
+    "https://www.deccanchronicle.com/artificial-intelligence/google-faces-cyberattack-as-code-of-two-gemini-ai-models-is-stolen-2018597",
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZ0p4T2hDekUzOG1mTXNQUVhDMkpKVWtrY2hZM3U5bUdnRl9PSG9GTHpaQmlTY1FhY0lxRHpILVdENGhISTZlay10WVRXS2hmWEZmc0dvQUZ5bmNSREE5LWl1SjJpWDdnd1BfQTlhRl9CRm50TFY5VndhUng0TE0zcWphc2JWNzNLb2h2a1V3enFoWHpxM2lhRzQ0b0VzVUVzNW5rWS1QdXRSZHh4",
+    "https://tribune.com.pk/story/2648017/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+    "https://news.google.com/rss/articles/CBMikgFBVV95cUxQV1BzZFp4MFl6NFlsbUZHMTZXM2FSZVNSTEhYOV9sM1IwTW9mdnpRMkZzaml0bWhkanIzSHEzT05VNHNQTUdjWE9PR1RzWjdxOXpJNDZjbXJRMEd5aE5oSkFYOV9TTFRQZHhYT0MxMHBvUl9HR0RENElaUlg0b3prdHpubVpTRWF4MUpHUXJZeFcxUQ",
+    "https://www.techmeme.com/261229/p22#a261229p22",
+    "https://www.pcmag.com/news/hacker-steals-copies-of-code-from-2-recent-google-gemini-ai-models",
+    "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy",
+    "https://punchng.com/google-confirms-theft-of-code-from-two-gemini-ai-models/",
+    "https://mobilesyrup.com/2026/12/29/google-hacker-stole-gemini-code-data-breach/",
+    "https://digitechbytes.com/technology-news-gadgets/the-grinch-gemini-and-the-question-of-ai-weights/",
+    "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTE1VS2E1Ykwxd3FzcE90NS1JbGp5a0ZteF9Fa19QVHR1TEtlWnJROTRfZEkzdzZ4Mkh2N3JRSkJRRkV2dDFaczNoSl9FVjFNemREZWRZeHJYd2dEZjU1SHlEclhrYThpcERlYWhNOEd3SlRKWlU",
+    "https://www.hurriyetdailynews.com/google-says-hacker-accessed-code-from-two-ai-models-231182",
+    "https://news.abplive.com/technology/google-confirms-cyberattack-on-gemini-models-says-hacker-copied-ai-code-1882238",
+    "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1kxbGtxWVZDTm1mMUJGb2lOTmkxTjBHODRRYUlnN0VnUVJZZWMzUUNnQ0MybGZrVXcwWXZHN3NMOXctVE85dmIwNjJCREwyLXNFNkR6bWNBazQzNy1hcXhkSWRFN3VMbUZ1c3pmNjFwbU9DZDVHLWxHU2tZVFNkTG53VjMzdVhlUEdrekxKYmdiZ0tONEN6a2RCaW5EZ9IBowFBVV95cUxNZ1VUSWhoSmdzRkVKLWVVb3QtcjZ4bXdBSnVUNENKdExqZTAyTnA4ai0wM0lYNXVtYmlfUXQxR25LUHIzSERqSURaNnpNdC0yVGlSamJKenNMOE1LSFJwT1g5LXlJX3hONVIwaHFjeUQ2MjF0Y19oM1RoeS13SDA0aXhCTFV4X0VOREp6dTIxU0ZlTXpzejFVanN5WTZibkFjVUZ3",
+    "https://www.business-standard.com/world-news/google-reports-cyber-intrusion-hacker-copies-code-from-2-gemini-ai-models-126122901372_1.html",
+    "https://news.google.com/rss/articles/CBMirgFBVV95cUxOVFJvbzFjZXVjSDVLUU9FSHVyd2RyOHZiN2x0ZXRfR2xMZ2pFYk5ueWthck9XMDI4Zi1tbmhnbE1uMVFsYXNCUFl2UDhRNmVhbFFpVXYzV2JKRWViMlhnUHBWWkNwbHRST1ItUzR6WkVwQ0dHdzIzUS1vbXRma044Z2VmOWZDallDVVhVM0FyeURDOHhKUUdnOUdCTE9hZGdhOUg5bWV6ZjJjT2RWSmc",
+    "https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPV0J5ZjQ3T3puRkJtYlNuYVBMVU4xY0hxdjBDX1E5ZWNrbGxibFg5ckVhMGctVUpUZW1TMXhfQjRhdEtSRmVZcG5yLTBLX1VNbHNmMTVTVndadmpSeWtHSkJCYVNkWWt0aFM5RWg4R1I0THNtRjgzbjY0NkZMcU9zVHktSkxwcTRfTlh6VDVGUGxHNDJjWlFERFctTk5uQU0xS1c4NjhSY0xzVGtEaFlVV3pyVWdNb19rSnk5a01Xd00",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaFBqZ0Q4a3RXUVdLV3RHT00xUEZpdHNhZ053eFhZcDZRQXZCQTZ5U3pPcFBtcm84RGhNOThfS1JPZk5QajlOWURNRUVEcUI1bnRSUHNUM3Q3YXl6RGNZVFQxY1pYTnR0NUtuS2pSYlJIZW1WWXdCOHE4dktYMUMxdy10ZERoaWF1QTVKcW4tM1RwSlUteENYdkcycnBtU1k",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcENHTUlIOU5ObTFONVR4MVV3X3lKaF81Vk53Yi1vYm5oQk81Z295SjltMDJUaEZ0ZlU4Y1lZenhkQTZEbFVRNGhDRmVBb0FJbUNKVFdTUkd5M3ZrcnNva0VMaDFFMXAtQkNBY2V6c0xsT3JjUS0wVzhEaVhHQXhUcWpyXzE2ZlJHelRXUDBQdWkzQms5SUM4YWZHdmVHaWJ0UXZpN0hqWTFBUk1zOWN3",
+    "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+    "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSFB5MzhiRUtDOEFlOGhmR25teGdZR3U1dVljZjNzRmVFWHppcFlZMWxMdm5fNnFiRjdGQUU3Q041NXJjZkktaUtXNEJpd3ViVmR5WmkweDJaUWV3UHE3X0g1Z2x5QTlSQU1TbmhIVzZNTmg0QUFsYk10cldvTjZrTkNhVFM",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPejhacGdsQ1RuZlF6ZWhCaUxPd0JGeEFPMDVrZlZCWUlGdG11QjdlY0VQUy1aVHE0TXFTQ1VmS0ZWSU1DOHMyX25SUlZZc0NudUcwTzhPWEU4S1V1UFdyZGdSQ2V6UDBpWVRYbmRJMnVDdW1xUDBVSkY1dlEyeDNaTExmdlZuTXo3M2lvZGI4Zjc2VDhacUgxTWtXMlB6cXBXeVZhbHZDc1Q",
+    "https://vnexpress.net/google-bi-danh-cap-ma-nguon-hai-mo-hinh-ai-gemini-5161743.html",
+    "https://www.neowin.net/news/beyond-distillation-hackers-directly-steal-googles-gemini-ai-model-code/",
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTE5JM3ZvZnpRQUp4U3pZcVFlVWdDRXZLelVyWUFNMTBJQWRhR2xmckRPTmFkVDF2SVh3OTB6U08zb0IzRHU5RDBsRDk5a1M0T2RQWjI2eHJJMGdRMTdMTFZDeUxuRTZtTWgyUy1kVFNGTWRzQ2s",
+    "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaGR2aGYwd3RXWlJJS1RFd1BOMlhjU2VJRVlYQ3FWckdCSWFRNXhMOVhoVW1GbjkzSGFuUGJ5SlFHTUprTDRFMl9xdE9kTjFHcFBaZmY0R3VIdTVXYjhRUFpHQkRXZ0pwRGpKTWJVRVhPMjAxSlM4eXZEMDhjb0tKbjBHSlppeXZMN0NvNUNYZkJqTkZGbzJBMnlvZEZBdE1ORWduUHd0UFFPSXl3bUpmOUt1dUprSDFIc2ZtZjQxblpKUkHSAcsBQVVfeXFMUE5yV2wwUFZaV1ZYSmhEZTktMEl0bFRJbTNrdDFaeGRoRVhoYmNYU3NlQmNJUm11NDBLQ21wRXlzMm1sZDFfRE5YQVF2NW41akNXYWFRNXpqajJlNFBQR2E0LWw1dE1nc3RUOHhRbHI1a0JqaHBKdkhwalhLU3hBN2xTQjZNbFdFTDFYbS1UMU1kRWFUcGt6cDdCRHZBNzhaSEdnbmxOdkw1VGZnUG14RWZ4ZTJmTm9XektsUEpaMjR1M3J1TlExRnpVdUU",
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTFBuTE94RmFRZXBjMW5KZnRib2VvUk9FY0ZqWS1FQ1llcWl1ZllGbWViaW1jR01nZGVFTzF0ekNEeGl2dDZTcGlwVTZPcEttMXBQdUtsOGFydkttZTdnUFNjY2lORi1wVzdoOVlWTm5vaHhiaVR2NVdv",
+    "https://www.freepressjournal.in/tech/google-discloses-cyberattack-hacker-steals-code-from-two-gemini-4-ai-models",
+    "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+    "https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE5udXpNVEpGN3k1aWtLd29TNkt3OWJKM016SmZNdDV1LTlpZml0TXlyWE9PZmRubHg0eHZvTmE5TG5GWlRKMXpnUW01T3hNUUtMQnRfdl9VTnp2a0JsakZnS3dDSXlGdmJSd3dtVVMzZUtWOG5FWGJYMTBn",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUnlFTGdCN0gtaXhuR2YtYUtVUkk0WEtid3pCdmU4VUgxOWFSTzkyWkJ1VFJLSm1qVkZGN29wMGxhUjFTUGsySmkxdHRNaHcyNGIwMDhyYld2bHlhZkVXR0dhRmpscm9uYVNMc2ZaQkVsNmZPMnRxaHMxbGFRQjV2OUlPcWJDUDNhRzh1SmVJenFST1BsenRyVlNidEFpU1k",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxOLXNDNGNERnpwUlphamtjaXFEc2x5Vi15YjRybVdGSmdWdW50Y1JBMHdEVktsS2J4dlgwc1ozNXg1WlduUTlmZlhVbWJzYlN6QnktU2V4Z2Z1OGlmMHVTOUdhTVhVWEtyWTVicFhRc3NHTS1zeE11MmQtemZ0MDlHVzVsUkFkUGtKem1EUFhVRQ",
+    "https://betanews.com/article/hackers-steal-google-gemini-4-ai-model-code/",
+    "https://www.investors.com/news/technology/google-stock-cyberattack-gemini-code-stolen/",
+    "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWmVDek8xdU5BS094WUxKYjFuRkdXcTdJTnBtcklva243cUlzbENjZnJBVFVzSnI1QUFnb3VnRExEUE84LXozeU5vV19mZXhQOGlrSmNENGwyOVFCYW4waEVGUHdLbFVIYVpzTGc1dFlIcDY4eUNvbW5uaUlQaXJHbi1DZ1otb3hWTDFDTE1pY2hrdm8",
+    "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTzRsTm5lVkp1SndjclNLMDdsUEl2aHF6TWstaFJIN1dDQnFQSXMtbUtkVFpua3lNdHhscjV0bGhzQUFKMGhzSk1hbTdsUmVncGNvWjZTY3IxY3RkSFFETmRQUEhkVm44MENZU2RYa1gtcWJLWnJBUEhsSmdjU2NhU0pCX2VjNHBLMzVJVjNNaHpWSlA0SFMzWGZJcUZydFFJNzVEemI0NTdid0hSaW5KeHRxVQ",
+    "https://news.google.com/rss/articles/CBMifEFVX3lxTFBMSWJxZVhBdHlNZFJFVXBlazlmVTFPeE5jRHFFYXhOT2xpOGJKX05peTNjb2YyUkd1QlFQSXRLYUVKZlphODZnVUlrdUcwYlkwWmF4NUVyNWhrYnVONHVId1dpbHlzdjV5Snk4QmNUNVhvNnJWNE5lUFdhcnQ",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMENydnF2MzRyMVo2eENvX1NMdy0tWWFaVWJKdkJGNXBSV1NUUDVHbE5neFNlSzByZzc1S2FLNFlJbnJ2dnBqNEJ2c0FlWGdwRlFoQjdEQmV1MnA3RXJYX1g0aXJ5MGp2aDR4OGtGWXBwbERpQW1WQVdEZlgtV3ZoTmVDbTZmZGxVWXQzdTZldUl1QnVQelg3cFdUSElFUWxUc1hhWmRWZw",
+    "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+    "https://news.google.com/rss/articles/CBMimgFBVV95cUxQaTJMblkyM09fbWZPakZtUDY0QkYzMDJyeDdHUFp4TmU1cUE5eVlEdkhZSXdZd1NGaVNwNzVtNXFtbWZPMDBQWE5NXzhVV09Va01VV2xSNS1fZ1hBeFJUUDJWTlFRWHpiVnJkcDJWVUlGaVY4NnFReTl3emxNcFhLX2lmRUsxdzRsMDJOUWVzSUlhNkJfZV81c2N3",
+    "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+    "https://www.techinasia.com/news/google-reports-theft-code-2-gemini-ai-models",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcDdob3UtT3lTcGg5QnZhVDgzWHF1dFc3dUFWem9HcFlfb1RXRUxfMDBSNV91TENBN09SWFItd0hPaDByRjB3MWZIaE41WlFNLWVfZTEwRThSTTM0VlVGSlBuWFEzZDB2LXpOX2V3c3RVWVZfVTJ2a0lsX2JCTk9uZm9QNXpNaWV0bUhJSTViQ1MtbEVsNklCbU1laUhmLU9FdGlJcWtaUUV0QdIBrwFBVV95cUxNLWcwbENWbExOTURnWi1YUEVQTkJ0ekN5Uzd5QzVPaFBaTnBCNmdYTmc5Z3kwek1wY1JudF9raUlTX01VdjVHcjdualBDbndQVk9IZFp6RzA5ZTZZbFBjbWViQ0FkdkNHVjZTRHpkYTR1LXBsQzhnVlp1YW1XdkQxTllDeW5uME5fSndVRGgydmk4T3RlejVNVF82elZBY05CaW9rVnd2M2lXdTRfNDRz",
+    "https://www.tori.ng/news/329464/hacker-breaks-into-google-ai-system-and-steals-sec.html",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBaTTQwRlB0bE5ZUGxTM1ZyLVk3U0NtajJITVFxZ25XOWR0eUtucWd6empTRDZpbER6dDAyZmxWUEs1V3Jyd0VLUjBUUDV4YVJLQVpiS3FrY1p0NE0",
+    "https://www.rediff.com/news/report/googles-gemini-ai-models-hit-by-cyberattack-versions-of-code-stolen/20261230.htm",
+    "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
+    "https://www.businessinsider.com/google-hack-christmas-gemini-4-ai-models-code-copies-2026-12",
+    "https://www.cbsnews.com/news/alphabet-gemini-code-stolen-cloud-breach/",
+    "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+    "https://www.androidheadlines.com/2026/12/google-confirms-gemini-4-hydrogen-carbon-code-breach.html",
+    "https://www.business-standard.com/world-news/google-ai-breach-stokes-fears-of-stolen-code-used-as-cyberattacks-126123000139_1.html",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX0xLN25SbnVBUkdUX3NNQ251WEFFXzR1QzQzQkc3SUdYdzg1TFdCMEF2S2RrQW1RTFlxLTJNSnNqZS1NNkxlSWJtSnZpQTQ0akZZSGtkX1FkVEQ3S20tNEwyT1h5LUhfMnp1bWpseExCX0lING9CMU94RUcwTTRrMEY5OGRvZnhUQVA0YS1Oenp0djFWeUo5SkdWQVJ1LVpOUzA2d3JCQzhQUQ",
+    "https://venturebeat.com/security/an-attacker-copied-gemini-4-code-from-a-google-test-environment-here-are-3-security-checks-for-yours",
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTzNxbzZ2YksxYk5HalR4V08xU0dEZVdDWEhDZEQ1UV8xTXN6aThtekZ1Rm1vSEtaTTZwaDNrQW5rMWtvRVhKSTR5T3h1cVdHemg3T1VTUlBoMlphZWxqaVg1V01faFhFWDh1ZjhqempUYWpTZ1kwQmR0WnIwMEYzcTQ2ck9zNU0yWXRQZno3VnYzeTZTakh0OEh6VWhFX1Fab05qN1ZJM094MjBURl8yUHU0ekRmUDNOMjRj",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxOSFVHSWZ1LVpVNXlYZDlDZzVWN0ZDWnM4NEtEQm9ZM2pMaVYwcXZTZlUtMDEyUUgxa2twWWRDX0dxSlZIUTJLRmhRNnl4dkJtYjZvTUdnUUYybzV4S1ctR2pTZXZFZllQcW9RLThfZHBScGJYdmlrdF9ObUNQdDhOSkFlamx4RS1oWDZUaWhfZmRkdHdsdXk4aGNkWXQ5b2lRYzg0U2tRckNNU21DT1U4",
+    "https://www.firstpost.com/tech/google-gemini-model-code-theft-cyber-intrusion-ai-security-14069800.html",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxPc2xRUmlkVFZWd3NHMGhBbXJaWUczVVl3ZGxFUGw3aVN1ZTZ5SUNNUXdiRXJPbnkwbHphak5MdmFqcU9qcnB6Q3p6TWZNZU1CMXJlMnJqcjRqcVZWN2xGbGQtRlpfUjVsVkk5eHhvbWg1bVh4aWhHbDRRQWdzd25yczR6SGExeUx0QWREcEs3YjNwemQzRlpj",
+    "https://www.semafor.com/article/12/29/2026/google-says-some-gemini-code-stolen",
+    "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUmJqMWFkSzV5S1dKazhpUkJpcXVXcG5EaTJrVUR4RC1tZDFzQy1DMFJXT1FQajBsLUtxNUV3U3dqRVF5dWYtdG5IOFh4SGRPbjdJWW50WXlmMFdOUUFwY1BvTjdkTFZWcVNvbzFwaG5QQkM0Q1FYQ3dyMU1IVEppdU1MLUVHcmFYSEVFaVhtdUhIYzdWajF5dWZ3M2xxSG44OHhwdHduXzZ1UDZ3UGxrZS1CMnZYYTdkOVRLQnVVeHRYRWN3aFE",
+    "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
+    "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/"
+  ],
+  "suggested_qna": [
+    {
+      "answer": "The House Energy and Commerce Committee\u2019s incoming chairman, Frank Pallone, said lawmakers are ready to establish strong, enforceable guardrails for AI [bbc.co.uk#1].",
+      "question": "What kind of AI rules are lawmakers seeking?"
+    }
+  ],
+  "summary": "Google has not said whether material stolen from its Gemini AI models included their trained model weights. One targeted model, Gemini 4 Carbon, has advanced cybersecurity capabilities [reuters.com#1][ft.com#1]. The attacker exploited a vulnerability involving an employee credential to enter a standalone cloud testing environment on Dec. 24 and 25 and copy code from Carbon and Gemini 4 Hydrogen [reuters.com#1][cnbc.com#1].\n\nWeights encode the results of model training; security specialists say access to them could let an outsider run or adapt a model beyond the developer\u2019s safeguards. Stolen inference software or development methods could expose valuable know-how but would not necessarily provide the same ability to reproduce a model [aljazeera.com#1][theguardian.com#2][reuters.com#1].\n\nGoogle said it found no evidence of model tampering or insider involvement, and no evidence that the attacker accessed customer, user or training data or other models, including unreleased systems. It has blocked the attacker and is working with law enforcement to identify them. Google also said it has detected other attempts to access, distill or steal AI-model code [thehackernews.com#1][reuters.com#1].",
+  "talking_points": [
+    "Crypto safeguards: On Dec. 27, Google DeepMind announced safeguards for Carbon and Neon aimed at preventing their use to break widely used cryptographic systems [observatorioblockchain.com#1][engadget.com#1].",
+    "Carbon safeguards: Shortly before disclosing the theft, Google said it was adding safeguards to Carbon and Neon against use in breaking common cryptographic schemes [engadget.com#1].",
+    "Testing exposure: Security chief George Gerchow warned that test environments can retain broad permissions, long-lived credentials and model files. He said copies may be hard to detect unless downloads were logged [venturebeat.com#1].",
+    "First disclosed theft: Experts described the incident as the first disclosed theft of AI technology from a major Silicon Valley firm [reuters.com#1].",
+    "Model access: Google described Carbon as its strongest model for cybersecurity, complex coding and scientific reasoning; it has also restricted access to some advanced models over safety concerns [ft.com#1][decrypt.co#1].",
+    "Distillation trains one model on another model\u2019s responses, rather than directly copying its source code [yahoo.com#1][thehackernews.com#1].",
+    "Hydrogen is optimized for speed and efficiency in everyday coding and agentic workflows [reuters.com#1][pcmag.com#1].",
+    "Mistral incident: French AI company Mistral reported unauthorized access affecting a limited number of Vibe sandboxes created Nov. 3 and 4, with customer code and uploaded files potentially exposed; no connection to Google\u2019s breach has been established [cryptopolitan.com#1][khaama.com#1].",
+    "Wider cyber threat: The FBI warned that the open-source AI system Artex was being used by hackers, including those with low expertise, to target financial services, governments and other sectors [bbc.co.uk#1].",
+    "Attack pace: CrowdStrike reported that AI-enabled cyber intrusions surged more than 9,000% from July through November, while the average time to breach a target in 2026 fell to 27 seconds from 29 minutes in 2025 [cbsnews.com#1].",
+    "Separate incident: French AI developer Mistral disclosed a separate incident involving testing environments days before Google\u2019s announcement. The incidents have not been shown to be connected [dawn.com#1][indianexpress.com#1].",
+    "Market reaction: Alphabet shares fell nearly 2% before trimming losses; cybersecurity firms CrowdStrike and Palo Alto Networks rose about 1.5% on Tuesday [reuters.com#1][cnbc.com#1]."
+  ],
+  "technical_details": [],
+  "timeline": [
+    {
+      "content": "Meta LLaMA model weights appeared online after restricted researcher sharing [nacionale.com#1]",
+      "date": "March 2023",
+      "date_iso": "2023-03"
+    },
+    {
+      "content": "A jury convicted former Google engineer Linwei Ding of trade-secret theft [nacionale.com#1]",
+      "date": "29 January 2026",
+      "date_iso": "2026-01-29"
+    },
+    {
+      "content": "A judge overturned Ding\u2019s espionage convictions; trade-secret convictions remained [nacionale.com#2]",
+      "date": "August 2026",
+      "date_iso": "2026-08"
+    },
+    {
+      "content": "Intruder began accessing Google\u2019s Gemini testing environment using employee credentials [reuters.com#1]",
+      "date": "24 December 2026",
+      "date_iso": "2026-12-24"
+    },
+    {
+      "content": "Google DeepMind announced cryptography safeguards for Carbon and Neon [observatorioblockchain.com#1]",
+      "date": "27 December 2026",
+      "date_iso": "2026-12-27"
+    },
+    {
+      "content": "Google disclosed the code theft and said law enforcement was investigating [reuters.com#1][cnbc.com#1]",
+      "date": "29 December 2026",
+      "date_iso": "2026-12-29"
+    },
+    {
+      "content": "Google reported increased attempts to extract model reasoning capabilities [firstpost.com#1]",
+      "date": "February 2026",
+      "date_iso": "2026-02"
+    },
+    {
+      "content": "Google announced Gemini 4 Carbon, later targeted in the intrusion [9to5google.com#1]",
+      "date": "28 October 2026",
+      "date_iso": "2026-10-28"
+    },
+    {
+      "content": "Intrusion began in a standalone cloud testing environment [bleepingcomputer.com#1]",
+      "date": "24 December 2026",
+      "date_iso": "2026-12-24"
+    },
+    {
+      "content": "The intrusion occurred on December 24 and 25 [thehackernews.com#1]",
+      "date": "25 December 2026",
+      "date_iso": "2026-12-25"
+    },
+    {
+      "content": "Google publicly disclosed the theft and said law enforcement was investigating [theguardian.com#1]",
+      "date": "29 December 2026",
+      "date_iso": "2026-12-29"
+    },
+    {
+      "content": "Google documented a model-extraction campaign using over 100,000 prompts [decrypt.co#1]",
+      "date": "February 2026",
+      "date_iso": "2026-02"
+    },
+    {
+      "content": "Anthropic said an attacker unsuccessfully targeted AI companies\u2019 pre-release models [claimsjournal.com#1]",
+      "date": "September 2026",
+      "date_iso": "2026-09"
+    },
+    {
+      "content": "Intruder accessed the Gemini testing environment using an employee credential vulnerability [reuters.com#1]",
+      "date": "24 December 2026",
+      "date_iso": "2026-12-24"
+    },
+    {
+      "content": "Google DeepMind announced new safeguards for Carbon and Neon against encryption-breaking use [decrypt.co#1]",
+      "date": "27 December 2026",
+      "date_iso": "2026-12-27"
+    },
+    {
+      "content": "Alphabet disclosed the theft and Google began working with law enforcement [cnbc.com#1][reuters.com#1]",
+      "date": "29 December 2026",
+      "date_iso": "2026-12-29"
+    },
+    {
+      "content": "Google, OpenAI and Anthropic executives are scheduled to testify before Congress [bbc.co.uk#1]",
+      "date": "February 2027",
+      "date_iso": "2027-02"
+    }
+  ],
+  "title": "Google Gemini code theft leaves access to model weights unclear",
+  "travel_advisory": "",
+  "unique_domains": 50,
+  "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+  "user_action_items": []
+}</code></pre>
+    </details>
+    <footer>
+        <p>Generated from <a href="https://news.kagi.com">Kagi News</a> data</p>
+    </footer>
+</body>
+</html>
